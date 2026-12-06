@@ -313,6 +313,11 @@
     .nx-products-hero__device {
       position: static;
       width: 100% !important;
+      /* Flex items default to min-width: auto — without this, the Smart
+         Store mockup's own min-width (sidebar + KPI tiles + chart) forces
+         this whole flex item wider than the viewport instead of just
+         scrolling inside its frame's own nx-scroll-x body. */
+      min-width: 0;
     }
     .nx-products-hero__device--phone {
       max-width: 220px;

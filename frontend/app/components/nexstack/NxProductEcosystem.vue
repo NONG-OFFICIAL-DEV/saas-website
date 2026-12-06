@@ -1,81 +1,244 @@
 <template>
-  <section class="nx-section nx-ecosystem">
+  <section id="ecosystem" class="nx-section nx-ecosystem">
     <div class="nx-container">
       <div class="nx-ecosystem__head nx-reveal">
-        <span class="nx-mono">Product ecosystem</span>
-        <h2 class="nx-ecosystem__title">Different products. <span class="nx-ecosystem__accent">One vision.</span></h2>
-        <p class="nx-ecosystem__lead">
-          Every Nexstack product is built on the same foundation — the same quality, the same
-          design language, and the same commitment to making business operations simpler.
+        <div>
+          <span class="nx-mono">Product ecosystem</span>
+          <h2 class="nx-ecosystem__title">
+            <span>Different products.</span>
+            <span>One vision.</span>
+          </h2>
+        </div>
+        <p class="nx-ecosystem__side">
+          Every Nexstack product stands on its own — but each one shares the same account
+          foundation, the same design language, and the same support team.
         </p>
       </div>
 
-      <div class="nx-ecosystem__diagram-wrap nx-reveal nx-scroll-x">
-        <svg
-          class="nx-ecosystem__diagram"
-          viewBox="0 0 800 300"
-          role="img"
-          aria-label="Diagram showing Smart Store, Menu, Photo Studio and future products all connected to the central Nexstack ecosystem"
-        >
-          <g stroke="var(--nx-line)" stroke-width="1.5">
-            <line x1="400" y1="150" x2="170" y2="60" />
-            <line x1="400" y1="150" x2="630" y2="60" />
-            <line x1="400" y1="150" x2="170" y2="240" />
-            <line x1="400" y1="150" x2="630" y2="240" />
-          </g>
+      <div class="nx-ecosystem__diagram nx-reveal">
+        <ul class="nx-ecosystem__nodes">
+          <li v-for="node in nodes" :key="node.label" class="nx-ecosystem__node">
+            <div class="nx-ecosystem__box" :class="{ 'is-dashed': node.dashed }">
+              <span class="nx-ecosystem__icon" aria-hidden="true">
+                <NxProductIcon :id="node.icon" />
+              </span>
+              <strong class="nx-ecosystem__box-name">{{ node.label }}</strong>
+              <span v-if="node.sub" class="nx-mono nx-ecosystem__box-sub">{{ node.sub }}</span>
+              <span v-else class="nx-ecosystem__box-sub">{{ node.tag }}</span>
+            </div>
+            <div class="nx-ecosystem__connector" aria-hidden="true">
+              <span class="nx-ecosystem__dot" />
+            </div>
+          </li>
+        </ul>
 
-          <circle cx="400" cy="150" r="54" fill="none" stroke="var(--nx-orange)" stroke-width="1.5" />
-          <text x="400" y="155" text-anchor="middle" font-size="15" font-weight="700" fill="var(--nx-ink)">
-            Nexstack
-          </text>
-
-          <g v-for="node in nodes" :key="node.label">
-            <circle :cx="node.x" :cy="node.y" r="40" fill="none" stroke="var(--nx-ink)" stroke-width="1.5" />
-            <text :x="node.x" :y="node.y + 4" text-anchor="middle" font-size="12.5" fill="var(--nx-ink)">
-              {{ node.label }}
-            </text>
-          </g>
-        </svg>
+        <div class="nx-ecosystem__bar">
+          <span class="nx-mono nx-ecosystem__bar-label"
+            >Nexstack platform · shared by every product</span
+          >
+          <div class="nx-ecosystem__bar-items">
+            <span>One account</span>
+            <span>One design language</span>
+            <span>One support team</span>
+            <span class="nx-ecosystem__bar-accent">Built to connect</span>
+          </div>
+        </div>
       </div>
+
+      <p class="nx-mono nx-ecosystem__note">
+        Shared foundations shown are the product vision. [CONFIRM: which capabilities are shared
+        today]
+      </p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
   const nodes = [
-    { label: 'Smart Store', x: 170, y: 60 },
-    { label: 'Menu', x: 630, y: 60 },
-    { label: 'Photo Studio', x: 170, y: 240 },
-    { label: 'More', x: 630, y: 240 }
+    { label: 'Smart Store', icon: 'smart-store', tag: 'POS · Inventory' },
+    { label: 'Menu', icon: 'menu', tag: 'QR menus' },
+    { label: 'Photo Studio', icon: 'photo-studio', tag: 'Bookings' },
+    { label: 'Next product', icon: 'future', sub: 'COMING SOON', dashed: true }
   ]
 </script>
 
 <style scoped>
   .nx-ecosystem__head {
-    max-width: 640px;
-    margin: 0 auto 56px;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 56px;
   }
   .nx-ecosystem__title {
-    font-size: clamp(1.75rem, 4vw, 2.75rem);
-    margin: 10px 0 20px;
+    font-size: clamp(1.75rem, 6vw, 6rem);
+    line-height: 0.96;
+    margin: 10px 0 0;
   }
-  .nx-ecosystem__accent {
-    color: var(--nx-orange);
+  .nx-ecosystem__title span {
+    display: block;
   }
-  .nx-ecosystem__lead {
-    margin: 0 auto;
-    max-width: 52ch;
+  .nx-ecosystem__side {
+    color: var(--nx-mute);
+    font-size: 17px;
+    max-width: 40ch;
   }
 
-  .nx-ecosystem__diagram-wrap {
-    max-width: 800px;
+  .nx-ecosystem__diagram {
+    max-width: 900px;
     margin: 0 auto;
   }
-  .nx-ecosystem__diagram {
-    display: block;
+
+  .nx-ecosystem__nodes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nx-ecosystem__node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nx-ecosystem__box {
     width: 100%;
-    min-width: 560px;
-    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 12px;
+    border: 1.5px solid var(--nx-ink);
+    border-radius: 12px;
+    background: var(--nx-surface);
+    text-align: center;
+    transition:
+      transform 300ms ease,
+      border-color 300ms ease;
+  }
+  .nx-ecosystem__box:hover {
+    transform: translateY(-4px);
+    border-color: var(--nx-orange);
+  }
+  .nx-ecosystem__box.is-dashed {
+    border-style: dashed;
+    border-color: var(--nx-line);
+    background: transparent;
+  }
+
+  .nx-ecosystem__icon {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    color: var(--nx-orange);
+  }
+  .nx-ecosystem__icon :deep(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .nx-ecosystem__box.is-dashed .nx-ecosystem__icon {
+    color: var(--nx-mute);
+  }
+
+  .nx-ecosystem__box-name {
+    font-family: var(--nx-font-heading);
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--nx-ink);
+  }
+  .nx-ecosystem__box.is-dashed .nx-ecosystem__box-name {
+    color: var(--nx-mute);
+  }
+  .nx-ecosystem__box-sub {
+    font-size: 12px;
+    color: var(--nx-mute);
+  }
+
+  .nx-ecosystem__connector {
+    position: relative;
+    width: 100%;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+  }
+  .nx-ecosystem__connector::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--nx-line);
+  }
+  .nx-ecosystem__dot {
+    position: absolute;
+    bottom: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--nx-orange);
+  }
+
+  .nx-ecosystem__bar {
+    background: var(--nx-ink);
+    border-radius: 12px;
+    padding: 20px 24px 24px;
+  }
+  .nx-ecosystem__bar-label {
+    display: block;
+    text-align: center;
+    color: var(--nx-cream);
+    opacity: 0.7;
+    margin-bottom: 16px;
+  }
+  .nx-ecosystem__bar-items {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+  .nx-ecosystem__bar-items span {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--nx-cream);
+  }
+  .nx-ecosystem__bar-accent {
+    color: color-mix(in srgb, var(--nx-orange) 55%, var(--nx-cream)) !important;
+  }
+
+  .nx-ecosystem__note {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .nx-ecosystem__bar-items {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 12px;
+    }
+  }
+
+  /* Below this width the nodes stack one-per-row, which would leave each
+     connector line pointing at nothing but the next box instead of the
+     shared bar — drop the connectors rather than draw a misleading line,
+     the stacked order and the paragraph above already say "these connect
+     to the platform below". */
+  @media (max-width: 640px) {
+    .nx-ecosystem__head {
+      grid-template-columns: 1fr;
+    }
+    .nx-ecosystem__nodes {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nx-ecosystem__connector {
+      display: none;
+    }
+    .nx-ecosystem__bar-items {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -1,7 +1,10 @@
 <template>
   <section class="nx-section nx-custom-cta">
     <div class="nx-container nx-custom-cta__inner nx-reveal">
-      <h2 class="nx-custom-cta__title">Need something beyond ready-made software?</h2>
+      <span class="nx-mono">Custom solutions</span>
+      <h2 class="nx-custom-cta__title">
+        Need something beyond <span class="nx-custom-cta__accent">ready-made</span> software?
+      </h2>
       <p class="nx-custom-cta__lead">
         We also design and develop custom digital solutions tailored to your business.
       </p>
@@ -15,12 +18,16 @@
 <style scoped>
   .nx-custom-cta__inner {
     text-align: center;
-    max-width: 640px;
+    max-width: 760px;
   }
 
   .nx-custom-cta__title {
-    font-size: clamp(1.75rem, 4.5vw, 3rem);
-    margin: 0 0 18px;
+    font-size: clamp(2rem, 7vw, 7rem);
+    line-height: 1;
+    margin: 14px 0 20px;
+  }
+  .nx-custom-cta__accent {
+    color: var(--nx-orange);
   }
 
   .nx-custom-cta__lead {

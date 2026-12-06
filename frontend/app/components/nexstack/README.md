@@ -81,6 +81,28 @@ pattern (a route-matching `isActive()` check) for any new top-level page.
    `pages/solutions/index.vue` both iterate `services` automatically — no
    further wiring needed there.
 
+## Adding a new product (All Products page)
+
+1. Add an entry to `app/config/products.ts`'s `products` array — `number`
+   (next two-digit index), `categories` (an array — a product can belong to
+   more than one), `status`, `features`, and `href`. This alone makes it
+   show up in the navbar's Products dropdown and the `/products` directory
+   list/search/filters — nothing else to wire up for those two.
+2. It will **not** automatically get a featured showcase — `NxFeaturedProducts.vue`
+   places `NxFeaturedLarge`/`NxFeaturedTile`/`NxFutureRow` by hand per
+   product, deliberately, so each tile can look meaningfully different (see
+   "Products page specifically" below for why). Decide whether it deserves
+   `NxFeaturedLarge` (full-width editorial) or an `NxFeaturedTile` (pick
+   `span: 5` or `7` so the 12-column grid still totals 12 per row), build a
+   small bespoke `#preview` mockup for it reusing `NxBrowserFrame` /
+   `NxPhoneFrame` / `NxTabletFrame`, and add it alongside the existing ones.
+3. Add a matching icon case to `NxProductIcon.vue` (its `id` prop) — used by
+   both the navbar dropdown and the directory rows.
+4. If it's a real, available product, point `href` at its real product page
+   (`/products/<slug>`); if it doesn't have one yet, point it at a relevant
+   on-page anchor instead (see how `menu` points at `/#menu`) rather than a
+   dead link.
+
 ## Grid items and `min-width: 0`
 
 Any two-column layout here (`NxServiceDetail`, `NxProjectRow`) wraps its
@@ -175,36 +197,75 @@ with no horizontal scroll (not just "does it look okay at 1440").
 
 ### Products (All Products) page specifically
 
-- **Replaces the previous page entirely.** `/products` (the index/hub) was
-  previously a CMS-driven grid backed by `stores/products.ts` /
-  `services/cms/products.ts` and the Laravel `products` table — still there,
-  still editable from `/admin/products`, just not rendered by this page
-  anymore. **`pages/products/[slug].vue` (individual product detail pages,
-  e.g. `/products/nexstack-pos`) is untouched** — only the listing/index
-  page was replaced.
-- **Product data lives in `app/config/products.ts`** (`products` + a
-  `categories` list), same shape/rationale as `config/services.ts`. Menu's
-  `status` is `'coming-soon'` and its `href` points at `/#menu` (the home
-  page's anchor), consistent with every other page on the site treating it
-  as not-yet-launched with no real product page — not re-litigated here.
-  "Future Products" is a `placeholder: true` entry with no real preview
-  (`NxFutureProductPreview.vue`, a dashed box) and no real features list.
-- **Filtering/sorting/search live in one component, `NxProductsCatalog.vue`**
-  (covers brief sections 2 "Product discovery" and 3 "Featured products"
-  together) — they're presented as two sections visually but share one
-  `<script setup>`'s reactive state, since the filter bar only makes sense
-  wired directly to the grid it controls. Transitions use Vue's
-  `<TransitionGroup>` (fade + slight rise, 300ms) — CSS only, no JS
-  animation library.
-- **`NxProductCard` takes a `size: 'large' | 'small'` prop** to satisfy "mix
-  of large editorial showcases and smaller cards... do not make every card
-  identical" — Smart Store is the one `large` (text+preview side by side,
-  full width), Menu/Photo Studio/Future Products are `small` (preview on
-  top, stacked card). Each product's interface-preview mockup is its own
-  small component (`NxSmartStoreCardPreview.vue`, etc.) reusing
-  `NxBrowserFrame`/`NxPhoneFrame`, following the same per-product-preview
-  pattern as the home page and Solutions page.
-- Dynamic preview/category-icon components (`previewComponents` in
-  `NxProductsCatalog.vue`, `NxProductIcon.vue`'s `kind`-style `id` prop) use
-  the same explicit-import-not-`resolveComponent()` pattern documented
-  above for the Solutions page's service previews.
+This page was built twice in the same session — a first pass, then a much
+more detailed brief that superseded it. The notes below describe the
+**current, rebuilt** version. The original `NxProductsCatalog.vue` /
+`NxProductCard.vue` / per-product `Nx*CardPreview.vue` files from the first
+pass were deleted outright rather than left as dead code.
+
+- **Replaces the previous CMS-driven page entirely**, same as before —
+  `/products` (the index/hub) was a grid backed by `stores/products.ts` /
+  `services/cms/products.ts` and the Laravel `products` table, still there
+  and still editable from `/admin/products`, just not rendered here.
+  **`pages/products/[slug].vue` (individual product detail pages) is
+  untouched.**
+- **Single source of truth: `app/config/products.ts`.** Each `Product` now
+  has a `categories` *array* (Smart Store is both Business Management and
+  Restaurant & Retail; Photo Studio is Creative & Studio and Business
+  Management) and a `status` of `'available' | 'early-access' |
+  'coming-soon'`. The navbar's Products dropdown (`NxNavbar.vue`), the
+  directory, and the featured section all read from this one file — adding
+  a product to the array alone makes it show up in the nav dropdown and the
+  directory immediately; it does **not** automatically get a featured
+  tile/showcase (see below).
+- **Filtering lives in `useProductFilter()`** (`app/composables/`, Nuxt
+  auto-imports this directory), not inside a component — `category`,
+  `availability`, `search`, `sort` refs plus a derived `rows` computed of
+  `{ product, visible, order }` for every product, always, in the original
+  array order. **Rows are never removed from the DOM** — `NxDirectoryRow`
+  renders every product and collapses non-matching ones via
+  `max-height/opacity/padding` transitions (550ms) driven by a `.is-hidden`
+  class, with `:inert="!visible"` so a collapsed row's "Explore" link can't
+  take keyboard focus. Sort is applied via CSS `order`, not array
+  re-ordering, so the collapse transitions don't also have to animate a
+  reflow.
+- **Featured section is hand-assembled per product, not data-driven** —
+  `NxFeaturedProducts.vue` directly places one `NxFeaturedLarge` (Smart
+  Store, hardcoded), two `NxFeaturedTile`s (Menu `span=5`, Photo Studio
+  `span=7`, in one 12-column ruled grid), and one `NxFutureRow`. This is
+  deliberate: the brief requires each tile to look meaningfully different
+  (cropped-phone vs. calendar vs. dashed placeholder), which doesn't fit a
+  generic data-driven loop. Adding a 5th real product means writing its own
+  featured tile/showcase by hand, the same way Smart Store/Menu/Photo
+  Studio/Future Products each were.
+- **The hero's device composition uses real branded mockups**, not generic
+  placeholders — the desktop frame is literally the same Smart Store
+  sidebar+KPIs+`NxSalesChart` markup as `NxFeaturedLarge`'s preview (just
+  reused inline, not extracted into a shared component, since each needs
+  slightly different sizing), the tablet is a condensed Photo Studio week
+  calendar, and the phone is a Menu screen.
+- **The `min-width: 0` grid/flex trap (see note above) showed up three
+  separate times** in this rebuild — the hero's mobile device stack (a flex
+  column), `NxFeaturedTile` (a grid item in the 12-col featured grid), and
+  defensively added to `NxFeaturedLarge`'s two columns and `NxFutureRow`
+  too. Each was caught by actually measuring `document.documentElement
+  .scrollWidth` at 390px in a real headless-Chrome pass, not by eyeballing
+  a screenshot — a naive "does any element's rect exceed the viewport"
+  check produces false positives for anything correctly scrolling inside
+  its own `.nx-scroll-x` container, so when chasing this bug, isolate the
+  real offender by toggling `display: none` on sections/children and
+  re-checking `scrollWidth`, not by scanning every element's bounding rect.
+- **Footer columns deviation**: this brief's footer section lists
+  "Products, Solutions, Resources, Company" columns, but the actual shared
+  `NxFooter.vue` (reused as-is, per "reuse the Navbar and Footer from the
+  home page") has "Services, Products, Company, Resources" — its real
+  content, built for the home/Solutions/About pages. Not changed for this
+  page specifically, since the footer is shared across every redesigned
+  page and this brief's column list wasn't treated as a mandate to diverge
+  per-page.
+- `NxNavbar.vue`'s Products dropdown is now generated from
+  `config/products.ts` (filtering out the `'future'` placeholder) instead
+  of being hardcoded — fixed a latent bug in the process: the Menu link was
+  a bare `#menu` anchor, which only resolves correctly on the home page;
+  it's now `/#menu` everywhere (also fixed in `NxFooter.vue`'s Products
+  column).

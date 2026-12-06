@@ -3,9 +3,10 @@
     <NxNavbar />
     <main>
       <NxProductsHero />
-      <NxProductsCatalog />
+      <NxProductDirectory />
+      <NxFeaturedProducts />
       <NxProductEcosystem />
-      <NxProductsWhy />
+      <NxPrincipleColumns />
       <NxCustomSolutionsCta />
     </main>
     <NxFooter />
