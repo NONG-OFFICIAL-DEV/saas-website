@@ -23,7 +23,14 @@ export default defineNuxtConfig({
   // @mdi/font stays (see Icon.vue) — the app's own ~90 icon call sites keep
   // Material Design Icons rather than switching icon sets, so the visual
   // design doesn't shift as part of this Tailwind/shadcn-vue migration.
-  css: ['@mdi/font/css/materialdesignicons.css', '~/assets/css/tailwind.css'],
+  css: [
+    '@mdi/font/css/materialdesignicons.css',
+    '~/assets/css/tailwind.css',
+    // Nexstack home page redesign — every rule is scoped under `.nx-page`
+    // (see app/pages/index.vue), so loading it globally here is harmless
+    // dead weight on other routes rather than a leak of its tokens/styles.
+    '~/assets/css/nexstack.css'
+  ],
 
   // The original app used flat, un-prefixed component names throughout
   // (AppNavbar, HeroSection, ProductCard, ...) regardless of which

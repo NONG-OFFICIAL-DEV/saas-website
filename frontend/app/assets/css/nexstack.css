@@ -1,0 +1,238 @@
+/*
+ * Nexstack home page — scoped design tokens + motion.
+ *
+ * Everything in this file lives under `.nx-page` so it never leaks into the
+ * rest of the site (which keeps the existing shadcn-vue/Tailwind v4 dark
+ * design system — see frontend/CLAUDE.md "Design system"). This page opts
+ * out of the shared default layout entirely (`definePageMeta({ layout:
+ * false })`) and is fully self-contained: its own navbar, its own footer,
+ * its own fonts, its own tokens.
+ *
+ * This repo's Tailwind is v4 CSS-first (no tailwind.config.js) — tokens are
+ * CSS custom properties registered via @theme, same mechanism as the site's
+ * existing tokens in tailwind.css. These are deliberately namespaced
+ * `--nx-*` and registered only for this page's own utility classes below
+ * (not merged into the global @theme), so they can't collide with or
+ * override the sitewide --primary/--background/etc. tokens.
+ */
+
+.nx-page {
+  --nx-cream: #f7f3ea;
+  --nx-ink: #171717;
+  --nx-body: #494640;
+  --nx-mute: #77736b;
+  --nx-orange: #c65d35;
+  --nx-line: rgba(23, 23, 23, 0.14);
+  --nx-tint: #efe9db;
+  --nx-surface: #fbf9f3;
+
+  --nx-font-heading: 'Manrope', sans-serif;
+  --nx-font-body: 'Inter', sans-serif;
+  --nx-font-mono: 'JetBrains Mono', monospace;
+
+  background: var(--nx-cream);
+  color: var(--nx-body);
+  font-family: var(--nx-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.nx-page *,
+.nx-page *::before,
+.nx-page *::after {
+  box-sizing: inherit;
+}
+
+.nx-page h1,
+.nx-page h2,
+.nx-page h3 {
+  font-family: var(--nx-font-heading);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  color: var(--nx-ink);
+  text-wrap: balance;
+}
+
+.nx-page .nx-mono {
+  font-family: var(--nx-font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--nx-mute);
+}
+
+.nx-page .nx-container {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+@media (max-width: 640px) {
+  .nx-page .nx-container {
+    padding-inline: 16px;
+  }
+}
+
+/* ── Focus + touch targets ───────────────────────────────────────────── */
+.nx-page a:focus-visible,
+.nx-page button:focus-visible,
+.nx-page [tabindex]:focus-visible {
+  outline: 2px solid var(--nx-orange);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-family: var(--nx-font-body);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.nx-btn:hover {
+  transform: translateY(-2px);
+}
+.nx-btn:active {
+  transform: translateY(0);
+}
+.nx-btn--primary {
+  background: var(--nx-orange);
+  color: var(--nx-cream);
+}
+.nx-btn--primary:hover {
+  background: color-mix(in srgb, var(--nx-orange) 88%, black);
+}
+.nx-btn--outline {
+  background: transparent;
+  color: var(--nx-ink);
+  border-color: var(--nx-line);
+}
+.nx-btn--outline:hover {
+  border-color: var(--nx-orange);
+  color: var(--nx-orange);
+}
+
+/* ── Links with growing gap ──────────────────────────────────────────── */
+.nx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nx-ink);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1.5px solid var(--nx-orange);
+  padding-bottom: 2px;
+  transition:
+    gap 200ms ease,
+    color 200ms ease;
+}
+.nx-link:hover {
+  gap: 11px;
+  color: var(--nx-orange);
+}
+
+/* Shared trailing arrow icon (NxArrowIcon.vue) — nudges forward alongside
+   the link's growing gap / the button's lift, instead of sitting static. */
+.nx-link:hover .nx-arrow-icon,
+.nx-btn:hover .nx-arrow-icon {
+  transform: translateX(2px);
+}
+
+/* ── Section rhythm ───────────────────────────────────────────────────── */
+.nx-section {
+  padding: 96px 0;
+  border-top: 1px solid var(--nx-line);
+}
+@media (max-width: 640px) {
+  .nx-section {
+    padding: 56px 0;
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes nx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nx-orbit {
+  from {
+    transform: rotate(0deg) translateX(80px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(80px) rotate(-360deg);
+  }
+}
+
+.nx-page .nx-reveal {
+  animation: nx-fade-up 700ms var(--nx-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+/* Browsers without scroll-driven animations just play the fade once on
+   paint instead of on scroll — still ends fully visible, never stuck. */
+@supports not (animation-timeline: view()) {
+  .nx-page .nx-reveal {
+    animation-timeline: auto;
+    animation-duration: 600ms;
+  }
+}
+
+.nx-page .nx-float {
+  animation: nx-float 7s ease-in-out infinite;
+}
+
+.nx-page .nx-orbit-dot {
+  animation: nx-orbit 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-page .nx-reveal,
+  .nx-page .nx-float,
+  .nx-page .nx-orbit-dot,
+  .nx-page * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Scrollable mockups on small screens ─────────────────────────────── */
+.nx-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

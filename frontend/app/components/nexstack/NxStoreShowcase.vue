@@ -1,0 +1,313 @@
+<template>
+  <section id="store" class="nx-section nx-store">
+    <div class="nx-container">
+      <div class="nx-store__head nx-reveal">
+        <div>
+          <span class="nx-mono">Smart Store · Retail and restaurants</span>
+          <h2 class="nx-store__title">Everything your store needs. Nothing it doesn't.</h2>
+        </div>
+        <a href="/products/nexstack-pos" class="nx-link">Explore product <NxArrowIcon /></a>
+      </div>
+
+      <NxBrowserFrame class="nx-reveal">
+        <div class="nx-store__body">
+          <aside class="nx-store__sidebar" aria-label="Example Smart Store navigation">
+            <span
+              v-for="item in navItems"
+              :key="item"
+              class="nx-store__nav-item"
+              :class="{ 'is-active': item === 'Dashboard' }"
+              >{{ item }}</span
+            >
+          </aside>
+
+          <div class="nx-store__main">
+            <div class="nx-store__main-head">
+              <h3 class="nx-store__main-title">Sales overview</h3>
+              <span class="nx-store__week-chip">This week</span>
+            </div>
+
+            <div class="nx-store__kpis">
+              <div class="nx-store__kpi">
+                <span class="nx-mono">Revenue</span>
+                <strong>$6,480</strong>
+              </div>
+              <div class="nx-store__kpi">
+                <span class="nx-mono">Orders</span>
+                <strong>312</strong>
+              </div>
+              <div class="nx-store__kpi">
+                <span class="nx-mono">Avg. order</span>
+                <strong>$20.77</strong>
+              </div>
+            </div>
+
+            <div class="nx-store__chart-card">
+              <NxSalesChart />
+            </div>
+
+            <div class="nx-store__lower">
+              <div class="nx-store__panel">
+                <h4 class="nx-store__panel-title">Low stock</h4>
+                <ul class="nx-store__stock-list">
+                  <li v-for="item in stock" :key="item.name" class="nx-store__stock-item">
+                    <div class="nx-store__stock-row">
+                      <span>{{ item.name }}</span>
+                      <span class="nx-mono">{{ item.pct }}%</span>
+                    </div>
+                    <div class="nx-store__progress">
+                      <span
+                        :style="{ width: item.pct + '%' }"
+                        :class="{ 'is-low': item.pct < 25 }"
+                      />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="nx-store__panel">
+                <h4 class="nx-store__panel-title">Recent orders</h4>
+                <table class="nx-store__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Order</th>
+                      <th scope="col">Items</th>
+                      <th scope="col">Total</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="order in orders" :key="order.id">
+                      <td>{{ order.id }}</td>
+                      <td>{{ order.items }}</td>
+                      <td>{{ order.total }}</td>
+                      <td>
+                        <span
+                          class="nx-store__status"
+                          :class="order.paid ? 'is-paid' : 'is-kitchen'"
+                          >{{ order.paid ? 'Paid' : 'In kitchen' }}</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </NxBrowserFrame>
+
+      <NxFeatureList
+        class="nx-store__features nx-reveal"
+        direction="row"
+        :items="[
+          { title: 'Checkout' },
+          { title: 'Inventory' },
+          { title: 'Orders' },
+          { title: 'Reports' }
+        ]"
+      />
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+  const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
+
+  const stock = [
+    { name: 'Oat milk', pct: 18 },
+    { name: 'Coffee beans', pct: 64 },
+    { name: 'Paper cups', pct: 8 }
+  ]
+
+  const orders = [
+    { id: '#1042', items: 2, total: '$18.50', paid: true },
+    { id: '#1041', items: 4, total: '$32.00', paid: false },
+    { id: '#1040', items: 1, total: '$6.75', paid: true }
+  ]
+</script>
+
+<style scoped>
+  .nx-store__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .nx-store__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    margin: 10px 0 0;
+    max-width: 20ch;
+  }
+
+  .nx-store__body {
+    display: flex;
+    min-width: 720px;
+  }
+
+  .nx-store__sidebar {
+    width: 180px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    border-right: 1px solid var(--nx-line);
+  }
+  .nx-store__nav-item {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--nx-mute);
+    border-left: 2px solid transparent;
+  }
+  .nx-store__nav-item.is-active {
+    color: var(--nx-ink);
+    border-left-color: var(--nx-orange);
+    background: var(--nx-tint);
+  }
+
+  .nx-store__main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+  }
+
+  .nx-store__main-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .nx-store__main-title {
+    font-size: 20px;
+    margin: 0;
+  }
+  .nx-store__week-chip {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--nx-tint);
+    color: var(--nx-body);
+  }
+
+  .nx-store__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--nx-line);
+    border: 1px solid var(--nx-line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .nx-store__kpi {
+    background: var(--nx-surface);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nx-store__kpi strong {
+    font-size: 22px;
+    color: var(--nx-ink);
+  }
+
+  .nx-store__chart-card {
+    border: 1px solid var(--nx-line);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .nx-store__lower {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 20px;
+  }
+
+  .nx-store__panel {
+    border: 1px solid var(--nx-line);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .nx-store__panel-title {
+    margin: 0 0 14px;
+    font-size: 15px;
+  }
+
+  .nx-store__stock-item + .nx-store__stock-item {
+    margin-top: 14px;
+  }
+  .nx-store__stock-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--nx-ink);
+  }
+  .nx-store__progress {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--nx-tint);
+    overflow: hidden;
+  }
+  .nx-store__progress span {
+    display: block;
+    height: 100%;
+    background: var(--nx-ink);
+  }
+  .nx-store__progress span.is-low {
+    background: var(--nx-orange);
+  }
+
+  .nx-store__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .nx-store__table th {
+    text-align: left;
+    font-family: var(--nx-font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--nx-mute);
+    font-weight: 500;
+    padding-bottom: 10px;
+  }
+  .nx-store__table td {
+    padding: 8px 0;
+    border-top: 1px solid var(--nx-line);
+    color: var(--nx-body);
+  }
+  .nx-store__status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+  .nx-store__status.is-paid {
+    color: var(--nx-orange);
+    border: 1px solid var(--nx-orange);
+  }
+  .nx-store__status.is-kitchen {
+    color: var(--nx-mute);
+    border: 1px solid var(--nx-line);
+  }
+
+  .nx-store__features {
+    margin-top: 32px;
+    border: 1px solid var(--nx-line);
+    border-radius: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .nx-store__lower {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

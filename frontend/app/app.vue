@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
 </script>
 
 <style>
-html, body {
+body {
   overflow-y: auto !important;
   /* Clips horizontal bleed from decorative absolutely-positioned elements
      (hero graphics, etc.) at the true top-level scroll container. This
@@ -113,6 +113,19 @@ html, body {
      flex item into its own independent scroll container stacked on top
      of this one, i.e. two scrollbars. body has no such flex-parent
      interaction, so it's safe here.
+
+     Deliberately NOT also applied to `html`: with html's own overflow
+     left at its initial `visible`, body's overflow propagates up to
+     become the single real viewport scroller (per the CSS Overflow
+     spec's root-propagation rule). Setting it on both elements instead
+     makes html AND body each independently scrollable — two nested
+     scroll containers over the same content — which breaks
+     `position: sticky` anywhere in the page: a sticky element's nearest
+     scrolling ancestor becomes body, so it sticks relative to body's own
+     (unscrolled) box while body itself gets dragged off-screen by html's
+     independent scroll. Confirmed live in Chrome: scrolling moved
+     `.nx-navbar` off the top of the viewport entirely instead of
+     pinning it. Keep this on body only.
   */
   overflow-x: hidden;
 }

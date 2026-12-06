@@ -1,0 +1,243 @@
+<template>
+  <section id="products" class="nx-section nx-products-index">
+    <div class="nx-container">
+      <div class="nx-products-index__head nx-reveal">
+        <div>
+          <span class="nx-mono">Our products</span>
+          <h2 class="nx-products-index__title">One ecosystem. Multiple possibilities.</h2>
+        </div>
+        <p class="nx-products-index__side">
+          Purpose-built digital tools designed to simplify everyday business operations.
+        </p>
+      </div>
+
+      <div class="nx-products-index__rows">
+        <NxProductRow
+          number="01"
+          name="Nexstack Smart Store"
+          description="POS, inventory, orders, and business management for retail and restaurants."
+          href="/products/nexstack-pos"
+        >
+          <template #preview>
+            <NxBrowserFrame>
+              <div class="nx-products-index__kpis">
+                <div class="nx-products-index__kpi">
+                  <span class="nx-mono">Revenue</span>
+                  <strong>$4,120</strong>
+                </div>
+                <div class="nx-products-index__kpi">
+                  <span class="nx-mono">Orders</span>
+                  <strong>186</strong>
+                </div>
+                <div class="nx-products-index__kpi">
+                  <span class="nx-mono">Avg. order</span>
+                  <strong>$22.15</strong>
+                </div>
+              </div>
+            </NxBrowserFrame>
+          </template>
+        </NxProductRow>
+
+        <NxProductRow
+          number="02"
+          name="Nexstack Menu"
+          description="Digital QR menus that help restaurants and cafés manage their menus and customer experience."
+          href="#menu"
+          reverse
+        >
+          <template #preview>
+            <div class="nx-products-index__menu-preview">
+              <NxPhoneFrame class="nx-products-index__menu-phone">
+                <p class="nx-mono">Golden Hour Café</p>
+                <div class="nx-products-index__menu-item">
+                  <span class="nx-products-index__menu-thumb" />
+                  <span>
+                    <strong>Flat white</strong>
+                    <span class="nx-products-index__menu-price">$3.50</span>
+                  </span>
+                </div>
+                <div class="nx-products-index__menu-item">
+                  <span class="nx-products-index__menu-thumb" />
+                  <span>
+                    <strong>Iced latte</strong>
+                    <span class="nx-products-index__menu-price">$4.00</span>
+                  </span>
+                </div>
+              </NxPhoneFrame>
+              <div class="nx-qr" role="img" aria-label="Example QR code linking to a digital menu">
+                <span v-for="(on, i) in qrPattern" :key="i" :class="{ 'is-on': on }" />
+              </div>
+            </div>
+          </template>
+        </NxProductRow>
+
+        <NxProductRow
+          number="03"
+          name="Nexstack Photo Studio"
+          description="A digital platform for photo studios to manage bookings, customers, and studio operations."
+          href="/products/studio-management"
+        >
+          <template #preview>
+            <div class="nx-cal-strip nx-scroll-x">
+              <div
+                v-for="day in calendarDays"
+                :key="day.label"
+                class="nx-cal-strip__day"
+                :class="{ 'is-today': day.today }"
+              >
+                <span class="nx-mono">{{ day.label }}</span>
+                <span class="nx-cal-strip__slot" :class="{ 'is-booked': day.booked }" />
+                <span class="nx-cal-strip__slot" :class="{ 'is-booked': day.booked2 }" />
+              </div>
+            </div>
+          </template>
+        </NxProductRow>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup lang="ts">
+  const qrPattern = [
+    1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1,
+    0, 1, 1, 1
+  ].map(Boolean)
+
+  const calendarDays = [
+    { label: 'Mon', booked: true, booked2: false },
+    { label: 'Tue', booked: false, booked2: true },
+    { label: 'Wed', booked: true, booked2: true, today: true },
+    { label: 'Thu', booked: false, booked2: false },
+    { label: 'Fri', booked: true, booked2: false }
+  ]
+</script>
+
+<style scoped>
+  .nx-products-index__head {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .nx-products-index__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    margin: 10px 0 0;
+  }
+  .nx-products-index__side {
+    color: var(--nx-mute);
+    font-size: 17px;
+    max-width: 38ch;
+  }
+
+  .nx-products-index__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nx-products-index__kpi {
+    padding: 24px;
+    border-left: 1px solid var(--nx-line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nx-products-index__kpi:first-child {
+    border-left: none;
+  }
+  .nx-products-index__kpi strong {
+    font-size: 24px;
+    color: var(--nx-ink);
+  }
+
+  .nx-products-index__menu-preview {
+    position: relative;
+  }
+  .nx-products-index__menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--nx-line);
+    font-size: 14px;
+  }
+  .nx-products-index__menu-item span:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+  .nx-products-index__menu-thumb {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--nx-tint);
+    flex-shrink: 0;
+  }
+  .nx-products-index__menu-price {
+    color: var(--nx-mute);
+    font-size: 13px;
+  }
+
+  .nx-qr {
+    position: absolute;
+    bottom: 10px;
+    right: -8px;
+    width: 72px;
+    height: 72px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    padding: 8px;
+    background: var(--nx-surface);
+    border: 1px solid var(--nx-line);
+    border-radius: 8px;
+  }
+  .nx-qr span {
+    border-radius: 1px;
+  }
+  .nx-qr span.is-on {
+    background: var(--nx-ink);
+  }
+
+  .nx-cal-strip {
+    display: flex;
+    gap: 2px;
+  }
+  .nx-cal-strip__day {
+    flex: 1;
+    min-width: 72px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 1px solid var(--nx-line);
+  }
+  .nx-cal-strip__day:first-child {
+    border-left: none;
+  }
+  .nx-cal-strip__day.is-today {
+    background: color-mix(in srgb, var(--nx-orange) 8%, transparent);
+  }
+  .nx-cal-strip__slot {
+    display: block;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--nx-tint);
+  }
+  .nx-cal-strip__slot.is-booked {
+    background: var(--nx-ink);
+    opacity: 0.08;
+  }
+  .nx-cal-strip__day.is-today .nx-cal-strip__slot.is-booked {
+    background: var(--nx-orange);
+    opacity: 0.25;
+  }
+
+  @media (max-width: 640px) {
+    .nx-products-index__head {
+      grid-template-columns: 1fr;
+    }
+    .nx-qr {
+      position: static;
+      margin-top: 16px;
+    }
+  }
+</style>
