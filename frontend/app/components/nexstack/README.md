@@ -1,13 +1,14 @@
-# Nexstack home, Solutions, About, Products + Contact pages (`app/pages/index.vue`, `app/pages/solutions/index.vue`, `app/pages/about.vue`, `app/pages/products/index.vue`, `app/pages/contact.vue` + `app/components/nexstack/**`)
+# Nexstack home, Solutions, About, Products, Contact + Resources pages (`app/pages/index.vue`, `app/pages/solutions/index.vue`, `app/pages/about.vue`, `app/pages/products/index.vue`, `app/pages/contact.vue`, `app/pages/resources/**` + `app/components/nexstack/**`)
 
 This is a self-contained redesign of the public home, Solutions, About, All
-Products and Contact pages only. All five bypass the shared marketing
-layout entirely (`definePageMeta({ layout: false })`) and render their own
-navbar/footer, so none of them touch the rest of the site's existing
-shadcn-vue/dark design system. `NxNavbar`/`NxFooter` are shared between all
-five (and any future redesigned page) — see "Shared Navbar/Footer" below.
-The Contact page is the only one with real server-side logic — see
-"Contact page specifically" below for the email setup.
+Products, Contact and Resources pages only. All six bypass the shared
+marketing layout entirely (`definePageMeta({ layout: false })`) and render
+their own navbar/footer, so none of them touch the rest of the site's
+existing shadcn-vue/dark design system. `NxNavbar`/`NxFooter` are shared
+between all six (and any future redesigned page) — see "Shared
+Navbar/Footer" below. Contact and Resources are the two with real
+server-side logic — see "Contact page specifically" / "Resources page
+specifically" below.
 
 Everything here is namespaced `Nx*` (components) / `nx-*` (CSS classes) to
 avoid colliding with the site's existing flat, un-prefixed component names
@@ -428,3 +429,145 @@ reaching for a native `<select>` again.
   (jumps straight to the match, like a native select), outside-click-closes,
   and the required-field error ("Please choose a project type.") all
   confirmed live in a headless browser, not assumed from the implementation.
+
+### Resources page specifically
+
+`/resources` — a single listing page, guides/blog content for search
+traffic, written in first person. **There is no `/resources/[slug]`
+article page or per-article URL** — this is a deliberate pivot partway
+through the build. The brief (written as a Next.js/MDX spec with a full
+article template — table of contents, reading progress, share links,
+author box, related posts, RSS, per-article SEO) was built first, then the
+project owner decided that was too much for what this needed: a post row
+now expands in place (accordion-style) to show its excerpt in full plus a
+short plain-text preview snippet, with no navigation anywhere. Everything
+exclusively built for the article template (`NxArticleHeader`,
+`NxArticleCover`, `NxReadingProgress`, `NxTableOfContents`, `NxShareLinks`,
+`NxAuthorBox`, `NxRelatedPosts`, the `[slug].get.ts` API route, the RSS
+route, the sitemap source for article slugs) was deleted rather than left
+as dead code — if a real per-article page is wanted later, that's a
+rebuild, not an unused leftover to resurrect.
+
+**Content model — plain markdown, not `@nuxt/content`.** Posts are
+`content/resources/*.md` (frontmatter + body), parsed with `gray-matter` in
+`server/utils/resources.ts`'s `getAllResourcePosts()`. `@nuxt/content`
+would be the obvious first choice for a Nuxt "MDX" equivalent, but its v3
+content layer depends on `better-sqlite3`, a native module — the same
+native-module + pnpm + Docker combination already flagged as risky
+elsewhere in this project. Discussed with the project owner, who chose the
+dependency-light markdown pipeline instead. Since there's no article page
+to render a full HTML body for, the body is only ever used to derive
+`preview` — the first real paragraph (skipping the seed posts' italic
+"sample content" note), stripped of basic markdown syntax and truncated to
+~220 characters. `markdown-it` was added for the original full-render
+pipeline and removed again once that pipeline was deleted — this page has
+no markdown-to-HTML rendering at all now, just frontmatter parsing and a
+plain-text excerpt extraction.
+- Frontmatter is validated against `shared/utils/resourcesSchema.ts`'s Zod
+  schema (same "single source of truth in `shared/`" pattern as
+  `contactSchema.ts`). A file that fails validation is skipped with a
+  console warning, not a hard crash — one bad post shouldn't take down the
+  whole listing. No `accent`/`related` fields — those only ever supported
+  the now-deleted article template.
+- **`date` accepts both a string and a native `Date`** — YAML parses an
+  unquoted `date: 2026-11-20` as a `Date`, not a string, regardless of
+  whether a future content author remembers to quote it; the schema
+  normalizes either to an ISO string rather than relying on quoting
+  discipline.
+- **Posts are a Nitro server asset, not read via raw `fs` paths.** See
+  `nuxt.config.ts`'s `nitro.serverAssets` — this is what makes
+  `content/resources/*.md` actually ship inside the production `.output`
+  server bundle (a plain relative fs path would only work in dev, where the
+  source tree is still on disk). **The `dir` must be an absolute path** —
+  Nitro resolves a relative one against its own `srcDir`, which Nuxt 4 sets
+  to `server/`, not the project root; a relative `./content/resources`
+  silently resolved to `server/content/resources` (finding nothing) before
+  this was caught and fixed.
+- **Adding a post**: drop a new `.md` file in `content/resources/`, fill in
+  the frontmatter (see any seed file), done — no registration step
+  anywhere else. Mark exactly one post `featured: true` for the "Start
+  here" slot; if none are, the listing page falls back to the most recent
+  post. `slug` is kept in the frontmatter even though nothing routes to it
+  — a stable per-post identifier is still useful (the `:key` in `v-for`,
+  the expand panel's `aria-controls` id), and keeps the door open for a
+  real per-article page later without a content-model change.
+
+**Expand-in-place interaction** (`NxPostRow.vue`, `NxFeaturedPost.vue`):
+clicking a row/the featured post's "Read more" toggles a local `expanded`
+ref — no route change, no `NuxtLink`. The panel animates open via a
+`grid-template-rows: 0fr → 1fr` transition (animates height without
+needing to measure pixels), with the inner wrapper's `overflow: hidden`
+clipping during the tween; `prefers-reduced-motion` is already covered by
+the sitewide blanket rule in `nexstack.css` that forces `transition: none`
+on every element, so it snaps instead of animating there. `NxPostRow`'s
+outer `<li>` has two independent pieces of state that both affect its own
+`max-height` — `visible` (the category/search filter's collapse, inherited
+from the Products page's "never unmount rows" pattern) and `expanded` (the
+accordion) — the expanded panel's extra height needed its own higher
+`max-height` ceiling (`.is-expanded { max-height: 650px }`), since the
+filter-collapse mechanism's normal 220px cap would otherwise clip the
+expanded content.
+
+**Nav/footer wiring — discussed with the project owner, two decisions:**
+- The shared navbar's "Resources" link previously pointed at
+  `/documentation` (the existing CMS docs system) — repointed to
+  `/resources` per the brief ("Resources is the active nav item"). The
+  Documentation feature is untouched and still fully reachable from the
+  footer's Resources column.
+- The footer's "Resources" column already had a "Blog" entry pointing at
+  `/blog` — which turned out to be a real, separate, fully-working
+  CMS-driven blog (`pages/blog/**`, admin CRUD at `/admin/blog`), not an
+  unused placeholder. Left untouched; added a new "Guides" entry pointing
+  at `/resources` instead of repointing it. There are now three similar,
+  separate content systems reachable from that one footer column
+  (`/help`, `/documentation`, `/blog`, `/resources`) — a real information-
+  architecture question for a human to eventually consolidate, not
+  something to guess at here.
+- `NxNavbar`'s `isActive()` helper was changed from exact path match to
+  exact-or-prefix match (`route.path === path || route.path.startsWith(path
+  + '/')`) — originally to keep "Resources" highlighted on the (since
+  deleted) article pages, kept anyway since it also fixes the same latent
+  gap for `/products/<slug>` and "Products".
+
+**Known deviations:**
+- **Email signup has no specific provider wired in.** No ESP was given, so
+  `server/api/resources/subscribe.post.ts` posts to a generic configurable
+  webhook URL (`NUXT_NEWSLETTER_WEBHOOK_URL` — point it at Mailchimp/
+  ConvertKit/Buttondown/a Zapier-Make bridge/etc.) instead of hardcoding one
+  vendor's SDK. Same "never claim success unless confirmed" rule as the
+  Contact form: until that env var is set, the form validates fully but
+  honestly reports signups aren't connected yet.
+- **No RSS feed, no per-article sitemap entries, no per-article SEO
+  (canonical/OG/JSON-LD `BlogPosting`).** All of these existed when there
+  was an article template; all were removed along with it, since none of
+  them make sense pointing at a URL that no longer resolves. The listing
+  page keeps a plain `Blog`-type JSON-LD block (name/description/url only,
+  no `blogPost` array) and its own OG/Twitter meta.
+- **Reused the existing `NxCategoryTabs.vue`** (built for the Products
+  page's directory filter) instead of adding a near-duplicate component —
+  it already took a `tabs`/`count()`/`modelValue` shape generic enough to
+  reuse here. First attempt at this page overwrote that file with a
+  resources-specific version (breaking the Products page's filter);
+  caught via `git diff` before it shipped, reverted, and the Resources page
+  adapted to the existing component's prop shape instead.
+
+**A real bug caught after initial sign-off**: the "All posts" filter's
+category-tab/search sync to the URL (`?category=guides&q=pos`, for a
+linkable filtered view) originally went through `router.replace()`. That's
+a real Vue Router navigation, and this site's global `scrollBehavior`
+(`app/router.options.ts`) resets scroll to top on any navigation that
+isn't a hash link or browser back/forward — so every filter click silently
+jumped the page back to the top, even though the user never left the "All
+posts" section. Fixed by writing the URL via `history.replaceState`
+directly in `useResourceFilters.ts`, which updates the address bar (still
+linkable/bookmarkable) without going through Vue Router or its scroll
+behavior at all.
+
+Verified via a headless pass at 1440/1024/768/390px (no horizontal scroll
+at any width), plus direct DOM interaction (not Puppeteer's coordinate
+click, which is flaky on this project — see the About/Contact sections
+above): category filtering, search filtering, the empty state + reset
+button, deep-linking a filtered URL directly, the scroll-position fix
+above, the expand/collapse interaction on both the featured post and a
+regular row (confirmed no URL change, correct `aria-expanded` toggling),
+and that `/resources/<any-slug>` now correctly 404s.

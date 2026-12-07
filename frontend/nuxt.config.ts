@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
@@ -19,6 +20,20 @@ export default defineNuxtConfig({
   },
 
   modules: ['@pinia/nuxt', '@nuxtjs/i18n', '@nuxtjs/sitemap'],
+
+  // Resources (blog) posts are plain markdown files, not a CMS — shipped as
+  // a Nitro server asset (not read via raw fs paths) so they're bundled
+  // correctly into the production .output server build, not just present in
+  // the dev filesystem. Read at runtime via useStorage('assets:resources').
+  // The dir must be absolute: Nitro resolves a relative `dir` against its
+  // own srcDir, which Nuxt 4 sets to `server/`, not the project root — a
+  // relative './content/resources' silently resolved to
+  // 'server/content/resources' (and found nothing) before this fix.
+  nitro: {
+    serverAssets: [
+      { baseName: 'resources', dir: fileURLToPath(new URL('./content/resources', import.meta.url)) }
+    ]
+  },
 
   // @mdi/font stays (see Icon.vue) — the app's own ~90 icon call sites keep
   // Material Design Icons rather than switching icon sets, so the visual
@@ -72,6 +87,11 @@ export default defineNuxtConfig({
     smtpUser: '',
     smtpPass: '',
     smtpFrom: '',
+    // Resources page email signup — see server/api/resources/subscribe.post.ts
+    // and README. Point this at your email provider's webhook (Mailchimp,
+    // ConvertKit, Buttondown, a Zapier/Make bridge, etc.) — left unset, the
+    // endpoint honestly reports "not configured" rather than faking success.
+    newsletterWebhookUrl: '',
     public: {
       smartStoreApiUrl: '',
       smartStoreAppUrl: 'https://admin.nexstacktech.com',

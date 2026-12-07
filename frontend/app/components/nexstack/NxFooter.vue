@@ -100,7 +100,8 @@
       links: [
         { label: 'Help center', href: '/help' },
         { label: 'Documentation', href: '/documentation' },
-        { label: 'Blog', href: '/blog' }
+        { label: 'Blog', href: '/blog' },
+        { label: 'Guides', href: '/resources' }
       ]
     }
   ]

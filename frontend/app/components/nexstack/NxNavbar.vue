@@ -61,7 +61,9 @@
         <a href="/solutions" class="nx-navbar__link" :class="{ 'is-active': isActive('/solutions') }"
           >Solutions</a
         >
-        <a href="/documentation" class="nx-navbar__link">Resources</a>
+        <a href="/resources" class="nx-navbar__link" :class="{ 'is-active': isActive('/resources') }"
+          >Resources</a
+        >
         <a href="/about" class="nx-navbar__link" :class="{ 'is-active': isActive('/about') }">About</a>
         <a href="/contact" class="nx-navbar__link" :class="{ 'is-active': isActive('/contact') }"
           >Contact</a
@@ -106,7 +108,13 @@
           @click="mobileOpen = false"
           >Solutions</a
         >
-        <a href="/documentation" class="nx-navbar__mobile-link" @click="mobileOpen = false">Resources</a>
+        <a
+          href="/resources"
+          class="nx-navbar__mobile-link"
+          :class="{ 'is-active': isActive('/resources') }"
+          @click="mobileOpen = false"
+          >Resources</a
+        >
         <a
           href="/about"
           class="nx-navbar__mobile-link"
@@ -148,7 +156,9 @@
 
   const mobileOpen = ref(false)
   const route = useRoute()
-  const isActive = (path: string) => route.path === path
+  // Prefix match (not just exact) so e.g. /resources/<slug> still highlights
+  // "Resources" and /products/<slug> still highlights "Products".
+  const isActive = (path: string) => route.path === path || route.path.startsWith(`${path}/`)
 </script>
 
 <style scoped>

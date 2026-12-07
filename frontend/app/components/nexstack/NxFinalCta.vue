@@ -15,8 +15,9 @@
       </a>
       </div>
 
-      <div class="nx-final-cta__orbit" aria-hidden="true">
-        <span class="nx-final-cta__orbit-dot nx-orbit-dot" />
+      <div class="nx-final-cta__orbit nx-reveal" aria-hidden="true">
+        <span class="nx-final-cta__orbit-trail" />
+        <span class="nx-final-cta__orbit-dot" />
       </div>
     </div>
   </section>
@@ -40,15 +41,56 @@
     border: 1px solid var(--nx-line);
     border-radius: 50%;
   }
-  .nx-final-cta__orbit-dot {
+  /* A second, larger, fainter ring behind the main one — pure depth, no
+     motion of its own, so the orbiting dot has something to read against. */
+  .nx-final-cta__orbit::before {
+    content: '';
+    position: absolute;
+    inset: -28px;
+    border: 1px solid var(--nx-line);
+    border-radius: 50%;
+    opacity: 0.45;
+  }
+
+  .nx-final-cta__orbit-dot,
+  .nx-final-cta__orbit-trail {
     position: absolute;
     top: 50%;
     left: 50%;
+    border-radius: 50%;
+    background: var(--nx-orange);
+    animation: nx-orbit-spin-pulse 9s linear infinite;
+  }
+  .nx-final-cta__orbit-dot {
     width: 12px;
     height: 12px;
     margin: -6px;
-    border-radius: 50%;
-    background: var(--nx-orange);
+  }
+  .nx-final-cta__orbit-trail {
+    width: 8px;
+    height: 8px;
+    margin: -4px;
+    opacity: 0.35;
+    /* A fixed delay on an infinite loop is just a permanent phase offset —
+       this is what makes it trail slightly behind the main dot instead of
+       sitting on top of it. */
+    animation-delay: 0.45s;
+  }
+
+  /* Rotation and pulse must live in ONE keyframe, not two separate
+     animations both targeting `transform` — a second animation wouldn't
+     compose with the first, it would just replace it frame-by-frame,
+     cancelling the orbit motion out entirely. Pulses once per revolution. */
+  @keyframes nx-orbit-spin-pulse {
+    0% {
+      transform: rotate(0deg) translateX(80px) rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) translateX(80px) rotate(-180deg) scale(1.35);
+    }
+    100% {
+      transform: rotate(360deg) translateX(80px) rotate(-360deg) scale(1);
+    }
   }
 
   .nx-final-cta__title {
