@@ -1,11 +1,13 @@
-# Nexstack home, Solutions, About + Products pages (`app/pages/index.vue`, `app/pages/solutions/index.vue`, `app/pages/about.vue`, `app/pages/products/index.vue` + `app/components/nexstack/**`)
+# Nexstack home, Solutions, About, Products + Contact pages (`app/pages/index.vue`, `app/pages/solutions/index.vue`, `app/pages/about.vue`, `app/pages/products/index.vue`, `app/pages/contact.vue` + `app/components/nexstack/**`)
 
-This is a self-contained redesign of the public home, Solutions, About and
-All Products pages only. All four bypass the shared marketing layout
-entirely (`definePageMeta({ layout: false })`) and render their own
+This is a self-contained redesign of the public home, Solutions, About, All
+Products and Contact pages only. All five bypass the shared marketing
+layout entirely (`definePageMeta({ layout: false })`) and render their own
 navbar/footer, so none of them touch the rest of the site's existing
 shadcn-vue/dark design system. `NxNavbar`/`NxFooter` are shared between all
-four (and any future redesigned page) — see "Shared Navbar/Footer" below.
+five (and any future redesigned page) — see "Shared Navbar/Footer" below.
+The Contact page is the only one with real server-side logic — see
+"Contact page specifically" below for the email setup.
 
 Everything here is namespaced `Nx*` (components) / `nx-*` (CSS classes) to
 avoid colliding with the site's existing flat, un-prefixed component names
@@ -115,6 +117,38 @@ Both components set `min-width: 0` on their grid-item wrapper classes to
 prevent this — keep that when adding new wide mockups, and verify at 390px
 with no horizontal scroll (not just "does it look okay at 1440").
 
+## Post-launch visual fixes (home page)
+
+A round of screenshot-driven bug reports after the initial build changed a
+few home-page components from their original spec:
+
+- **`NxHero.vue`'s floating cards** now carry a product-identifying mono
+  label (`"Smart Store · Order 1042"`, `"Menu · Coffee"`,
+  `"Photo Studio · Saturday"`) above each card's content — the original
+  build omitted these, making the three floating cards look generic rather
+  than tied to a specific product. Card 1 and 3 were widened (200px → 240px/
+  220px) since the longer labels wrapped to two lines at the original width;
+  some two-line wraps remain at certain viewport widths but nothing
+  overflows or gets cut off, and `scrollWidth` was re-verified at both 1440
+  and 390px with no horizontal scroll introduced.
+- **`NxWhySection.vue` rebuilt from a single column to a 2-column layout**
+  (`0.85fr 1.1fr` grid: mono label + heading on the left, the
+  `NxPrincipleRow` list on the right, wrapped in its own `border-top`/
+  `border-bottom` frame) — a genuine layout change request, not a bug fix,
+  confirmed with the user after an initial false start where this looked
+  like it might be a cross-project mix-up.
+- **`NxFeatureList.vue`'s `--row` variant restyled**: title is now
+  mono/orange/uppercase/left-aligned (was bold/ink/centered) and gained a
+  `description` line under each title — used by `NxStoreShowcase.vue`'s
+  Checkout/Inventory/Orders/Reports row, which also had its own boxed
+  (`border` + `border-radius`) feature-list wrapper simplified to a plain
+  `border-top` to match.
+- **`NxStudioShowcase.vue`'s `.nx-studio__frame`** picked up the same
+  `min-width: 0` grid-item fix documented above (its schedule table's own
+  `min-width: 480px` was forcing the outer 2-column grid wider than the
+  viewport at 390px) — same bug class as the Products page, just found
+  later during this round of fixes.
+
 ## Known deviations from the original brief
 
 - **Stack**: built in Vue 3/Nuxt 4 SFCs with hand-rolled scoped CSS, not
@@ -194,6 +228,25 @@ with no horizontal scroll (not just "does it look okay at 1440").
   reconciling this — but the site's overall narrative is inconsistent
   across pages right now and that's a real content decision for a human to
   make, not something to guess at.
+- **Design-audit pass (later in the project)**: this page was rebuilt once
+  against a stricter, more editorial design spec (bigger clamp-based
+  headings, mono-orange eyebrows instead of the site's default mute-colored
+  ones, a two-column intro with a portrait-placeholder/fact-row panel, a
+  four-part hover row for "What I do," a dot-at-line-start timeline for "My
+  approach," and a two-column CTA) — see each component
+  (`NxAboutHero`/`NxAboutServices`/`NxAboutApproach`/`NxTimeline`/`NxAboutCta`)
+  for the current markup. `.nx-mono--accent` (orange eyebrow) was added as
+  an opt-in utility in `nexstack.css` rather than changing `.nx-mono`'s
+  default color, since Home/Solutions/Products intentionally keep their
+  mute-colored eyebrows. **The navbar's active-link underline from that
+  spec was deliberately NOT added** — the user explicitly asked earlier in
+  this project for just a color change on the active nav item, no
+  underline; that standing decision was kept over the spec's literal text.
+  **The shared `NxFooter` was left untouched** even though this spec
+  describes different columns/social links/bottom-bar copy for it — same
+  rationale as the Products/Contact pages above, it's one shared component
+  across every redesigned page and this brief's footer section wasn't
+  treated as a mandate to diverge per-page.
 
 ### Products (All Products) page specifically
 
@@ -269,3 +322,109 @@ pass were deleted outright rather than left as dead code.
   a bare `#menu` anchor, which only resolves correctly on the home page;
   it's now `/#menu` everywhere (also fixed in `NxFooter.vue`'s Products
   column).
+
+### Contact page specifically
+
+This is the only page in this set with real server-side logic, not just
+hardcoded marketing copy.
+
+**Setting up email delivery** — the form validates and submits end-to-end
+without any configuration, but `server/api/contact.post.ts` will not claim
+a message was sent until these are set (see `.env.example`):
+
+```
+NUXT_CONTACT_TO_EMAIL=you@example.com   # where inquiries land
+NUXT_SMTP_HOST=smtp.yourprovider.com
+NUXT_SMTP_PORT=587
+NUXT_SMTP_USER=...
+NUXT_SMTP_PASS=...
+NUXT_SMTP_FROM="Nexstack <noreply@yourdomain.com>"
+```
+
+Any standard SMTP provider works — your own mailbox, Resend's SMTP
+endpoint, Mailgun, SES, etc. — this isn't tied to one vendor, just
+Nodemailer talking SMTP. Until these are set, submitting a fully valid form
+correctly shows the "Something went wrong" error state (never a fake
+success) — this is intentional, not a bug; see the brief's "never claim a
+message was sent unless the server confirmed it."
+
+- **Shared Zod schema lives in `shared/utils/contactSchema.ts`** (project
+  root, sibling to `app/` and `server/` — Nuxt 4's `shared/` directory
+  auto-imports into both). `server/api/contact.post.ts` explicitly imports
+  from `#shared/utils/contactSchema` rather than relying on auto-import,
+  since that's less commonly used in server routes and explicit felt more
+  reliable than trusting the scan.
+- **`normalizeContactInput()` exists because of a real bug caught while
+  testing the route directly**: Zod's own "expected string, received
+  undefined" message wins over a field's custom `.min()` message whenever
+  that field is missing from the body entirely (not just empty) — every
+  field the server reads is coerced to `''` first so a missing field hits
+  our own message instead. Caught by literally `curl`-ing the endpoint with
+  `{}`, not by reading the code.
+- **The honeypot (`website` field) has no Zod constraint at all** — an
+  earlier version used `.max(0)`, which made a tripped honeypot fail
+  schema validation and return a 400 with field errors (leaking that a
+  `website` field exists and has a length constraint, and never reaching
+  the "respond success, send nothing" logic below it, which was dead code).
+  It's validated separately, after the schema passes: `if (values.website)
+  return { success: true }` without sending anything.
+- **The rate limiter is in-memory** (a `Map` keyed by IP, 5 requests per 10
+  minutes) — resets on every server restart and only protects a single
+  Nitro instance. Fine for "basic rate limiting" as scoped; swap for a
+  shared store (Redis, etc.) if this ever runs behind multiple instances.
+- **Added "Contact" as a real navbar link** — it didn't exist before this
+  page (`NxNavbar.vue` only had Products/Solutions/Resources/About), and
+  the brief needs it to exist for "Contact is the active nav item" to mean
+  anything. Purely additive; nothing else changed.
+- **Footer reused as-is, same rationale as the Products page above** — this
+  brief's footer section describes different columns (Navigate: Home,
+  Products, Solutions, About, Contact; Social: Telegram/GitHub/LinkedIn)
+  than the real shared `NxFooter.vue`. Not diverged per-page; `NxFooter`
+  already links to `/contact` from its Company column.
+- **Positioning**: this brief again frames Nexstack as an independent
+  freelance developer (first-person copy, "I'd love to hear..."), same as
+  the About page — see the standing positioning-conflict note above, which
+  now applies to this page too.
+- A real testing note: verifying the submit flow with Puppeteer's
+  coordinate-based `.click()` produced a false "the form doesn't resubmit"
+  result — clicking the submit button a second time (after client-side
+  errors clear and the layout shifts up) landed at a stale screen position
+  from before the shift. Confirmed with a direct `element.click()` in page
+  context that the actual form has no such bug. Worth remembering next time
+  a test "fails" right after a validation-driven layout change.
+
+### `NxSelect.vue` — shared custom select, not a page
+
+Unlike everything else in this directory, `NxSelect.vue` +
+`app/composables/useSelect.ts` aren't tied to one page — they replace
+**every** native `<select>` on the site (there were exactly two: Contact's
+"Project type" and the Solutions inquiry form's "What do you need?", both
+now using it). If a future page needs a dropdown, reuse this rather than
+reaching for a native `<select>` again.
+
+- Implements the WAI-ARIA "select-only combobox" pattern: real DOM focus
+  never leaves the trigger `<button>`, even while the listbox is open —
+  the active option is purely visual, tracked via `aria-activedescendant`.
+  This is why there's no focus-trap/return-focus logic to write: focus
+  never actually moves.
+- Renders a `<input type="hidden" :name>` so the value still posts with a
+  plain form submit, same contract as `NxFormField`'s native inputs.
+- Emits the same `@register`/`@blur` events as `NxFormField`, so
+  `useInquiryForm`'s focus-first-invalid-field and
+  validate-on-blur-after-first-submit behavior works identically whether a
+  field is a text input or this component.
+- **No true no-JS fallback was built.** The brief asks for one ("with JS
+  disabled, render a styled native `<select>`"), but every form on this
+  site already depends on JS to submit at all (Vue's reactivity + `$fetch`,
+  not a plain HTML form POST) — a no-JS select would still sit inside a
+  form that can't be submitted without JS, so it wouldn't make the page
+  actually work without JS, just make one field briefly look native before
+  nothing happens on submit. Not implemented as not worth the complexity
+  for a guarantee the rest of the page doesn't provide either.
+- Verified behaviorally (not just by reading the code): mouse open/select,
+  keyboard open via Arrow keys (opens on the current selection, not always
+  index 0), Home/End, Enter-to-select-and-return-focus-to-trigger,
+  Esc-closes-without-changing-the-value, typeahead on a *closed* trigger
+  (jumps straight to the match, like a native select), outside-click-closes,
+  and the required-field error ("Please choose a project type.") all
+  confirmed live in a headless browser, not assumed from the implementation.

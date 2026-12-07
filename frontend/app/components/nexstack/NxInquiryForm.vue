@@ -35,17 +35,16 @@
       <p v-if="errors.email" class="nx-inquiry-form__error">{{ errors.email }}</p>
     </div>
 
-    <div class="nx-inquiry-form__field">
-      <label for="nx-inquiry-need">What do you need?</label>
-      <select id="nx-inquiry-need" v-model="form.need" name="need" required>
-        <option value="" disabled>Select a service</option>
-        <option v-for="service in services" :key="service.id" :value="service.name">
-          {{ service.name }}
-        </option>
-        <option value="Not sure yet">Not sure yet</option>
-      </select>
-      <p v-if="errors.need" class="nx-inquiry-form__error">{{ errors.need }}</p>
-    </div>
+    <NxSelect
+      id="nx-inquiry-need"
+      v-model="form.need"
+      label="What do you need?"
+      name="need"
+      required
+      placeholder="Select a service"
+      :options="needOptions"
+      :error="errors.need"
+    />
 
     <div class="nx-inquiry-form__field">
       <label for="nx-inquiry-message">Tell us about the project</label>
@@ -73,6 +72,8 @@
   const form = reactive({ name: '', email: '', need: '', message: '' })
   const errors = reactive({ name: '', email: '', need: '', message: '' })
   const submitted = ref(false)
+
+  const needOptions = [...services.map((service) => service.name), 'Not sure yet']
 
   function validate() {
     errors.name = form.name.trim() ? '' : 'Please enter your name.'
@@ -115,7 +116,6 @@
   }
 
   .nx-inquiry-form__field input,
-  .nx-inquiry-form__field select,
   .nx-inquiry-form__field textarea {
     width: 100%;
     background: none;
@@ -133,7 +133,6 @@
     min-height: 96px;
   }
   .nx-inquiry-form__field input:focus,
-  .nx-inquiry-form__field select:focus,
   .nx-inquiry-form__field textarea:focus {
     outline: none;
     border-color: var(--nx-orange);

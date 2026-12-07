@@ -119,6 +119,10 @@
     border: 1.5px solid var(--nx-ink);
     border-radius: 22px;
     padding: 24px;
+    /* Grid items default to min-width: auto — without this, the schedule
+       table's own min-width forces this whole grid track wider than the
+       viewport instead of just scrolling inside its own nx-scroll-x. */
+    min-width: 0;
   }
   .nx-studio__frame-title {
     margin: 0 0 16px;

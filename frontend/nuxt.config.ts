@@ -63,6 +63,15 @@ export default defineNuxtConfig({
   // runtime config — same built image can point at different backends per
   // environment via container env vars (NUXT_PUBLIC_*), no rebuild needed.
   runtimeConfig: {
+    // Server-only (not under `public`, so never shipped to the client) —
+    // used by server/api/contact.post.ts to send the Contact page's
+    // inquiry emails via SMTP (see .env.example / README for setup).
+    contactToEmail: '',
+    smtpHost: '',
+    smtpPort: '587',
+    smtpUser: '',
+    smtpPass: '',
+    smtpFrom: '',
     public: {
       smartStoreApiUrl: '',
       smartStoreAppUrl: 'https://admin.nexstacktech.com',

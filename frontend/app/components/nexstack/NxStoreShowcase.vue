@@ -101,10 +101,10 @@
         class="nx-store__features nx-reveal"
         direction="row"
         :items="[
-          { title: 'Checkout' },
-          { title: 'Inventory' },
-          { title: 'Orders' },
-          { title: 'Reports' }
+          { title: 'Checkout', description: 'Fast point of sale' },
+          { title: 'Inventory', description: 'Stock that updates with every sale' },
+          { title: 'Orders', description: 'Counter and table orders in one list' },
+          { title: 'Reports', description: 'Daily sales at a glance' }
         ]"
       />
     </div>
@@ -301,8 +301,7 @@
 
   .nx-store__features {
     margin-top: 32px;
-    border: 1px solid var(--nx-line);
-    border-radius: 8px;
+    border-top: 1px solid var(--nx-line);
   }
 
   @media (max-width: 640px) {

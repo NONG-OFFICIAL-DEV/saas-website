@@ -63,6 +63,9 @@
         >
         <a href="/documentation" class="nx-navbar__link">Resources</a>
         <a href="/about" class="nx-navbar__link" :class="{ 'is-active': isActive('/about') }">About</a>
+        <a href="/contact" class="nx-navbar__link" :class="{ 'is-active': isActive('/contact') }"
+          >Contact</a
+        >
       </nav>
 
       <div class="nx-navbar__actions">
@@ -110,6 +113,13 @@
           :class="{ 'is-active': isActive('/about') }"
           @click="mobileOpen = false"
           >About</a
+        >
+        <a
+          href="/contact"
+          class="nx-navbar__mobile-link"
+          :class="{ 'is-active': isActive('/contact') }"
+          @click="mobileOpen = false"
+          >Contact</a
         >
       </nav>
       <a

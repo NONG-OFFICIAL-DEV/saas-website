@@ -4,12 +4,11 @@
       v-for="(step, index) in steps"
       :key="step.number"
       class="nx-timeline__item"
-      :class="{ 'is-first': index === 0, 'is-last': index === steps.length - 1 }"
+      :class="{ 'is-last': index === steps.length - 1 }"
     >
       <div class="nx-timeline__rail" aria-hidden="true">
-        <span class="nx-timeline__segment nx-timeline__segment--before" />
         <span class="nx-timeline__dot" />
-        <span class="nx-timeline__segment nx-timeline__segment--after" />
+        <span class="nx-timeline__line" />
       </div>
       <div class="nx-timeline__content">
         <span class="nx-mono nx-timeline__number">{{ step.number }}</span>
@@ -44,28 +43,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 20px;
+    width: 14px;
     flex-shrink: 0;
-  }
-
-  .nx-timeline__segment {
-    width: 1.5px;
-    flex: 1;
-    background: var(--nx-line);
-  }
-
-  .is-first .nx-timeline__segment--before,
-  .is-last .nx-timeline__segment--after {
-    visibility: hidden;
   }
 
   .nx-timeline__dot {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: var(--nx-orange);
     flex-shrink: 0;
-    margin: 4px 0;
+  }
+
+  .nx-timeline__line {
+    width: 1.5px;
+    flex: 1;
+    margin-top: 4px;
+    background: var(--nx-line);
+  }
+  .is-last .nx-timeline__line {
+    visibility: hidden;
   }
 
   .nx-timeline__content {
@@ -87,10 +84,10 @@
 
   .nx-timeline__desc {
     margin: 0;
-    max-width: 32ch;
+    max-width: 30ch;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 860px) {
     .nx-timeline {
       flex-direction: row;
     }
@@ -104,16 +101,36 @@
       width: 100%;
       align-items: center;
     }
-    .nx-timeline__segment {
-      height: 1.5px;
+    .nx-timeline__line {
       width: auto;
+      height: 1.5px;
+      flex: 1;
+      margin-top: 0;
+      margin-left: 4px;
+      transform-origin: left;
     }
     .nx-timeline__content {
       padding-bottom: 0;
-      text-align: center;
     }
-    .nx-timeline__desc {
-      margin-inline: auto;
+
+    /* Line draws in on scroll where scroll-driven animations are supported;
+       falls back to a fully visible static line (no transform) otherwise. */
+    @supports (animation-timeline: view()) {
+      .nx-timeline__line {
+        transform: scaleX(0);
+        animation: nx-timeline-draw 500ms var(--nx-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+
+  @keyframes nx-timeline-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 </style>

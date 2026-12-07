@@ -37,14 +37,17 @@
         </svg>
 
         <NxFloatingFragment delay="0s" class="nx-hero__card nx-hero__card--1">
-          <p class="nx-mono nx-hero__card-label">Order 1042</p>
-          <span class="nx-hero__chip nx-hero__chip--paid">Paid</span>
+          <div class="nx-hero__card-head">
+            <p class="nx-mono nx-hero__card-label">Smart Store · Order 1042</p>
+            <span class="nx-hero__chip nx-hero__chip--paid">Paid</span>
+          </div>
           <p class="nx-hero__card-meta">2 items · Table 6</p>
           <p class="nx-hero__card-price">$18.50</p>
           <div class="nx-hero__progress"><span /></div>
         </NxFloatingFragment>
 
         <NxFloatingFragment delay="1.8s" class="nx-hero__card nx-hero__card--2">
+          <p class="nx-mono nx-hero__card-label">Menu · Coffee</p>
           <div class="nx-hero__menu-row">
             <span class="nx-hero__menu-thumb" />
             <span class="nx-hero__menu-copy">
@@ -57,6 +60,7 @@
 
         <NxFloatingFragment delay="3.4s" class="nx-hero__card nx-hero__card--3">
           <div class="nx-hero__booking">
+            <p class="nx-mono nx-hero__card-label">Photo Studio · Saturday</p>
             <p class="nx-hero__booking-title">Portrait session</p>
             <p class="nx-mono nx-hero__booking-meta">10:30 · Studio B</p>
           </div>
@@ -131,7 +135,7 @@
     background-image:
       linear-gradient(to right, var(--nx-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--nx-line) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background-size: 160px 160px;
     border-radius: 16px;
   }
   .nx-hero__visual-path {
@@ -148,6 +152,7 @@
   .nx-hero__card--1 {
     top: 6%;
     left: 2%;
+    width: 240px;
   }
   .nx-hero__card--2 {
     top: 42%;
@@ -156,19 +161,30 @@
   }
   .nx-hero__card--3 {
     bottom: 6%;
-    left: 22%;
+    left: 20%;
+    width: 220px;
   }
 
   .nx-hero__card-label {
     margin: 0 0 8px;
   }
+  .nx-hero__card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .nx-hero__card-head .nx-hero__card-label {
+    margin: 0;
+  }
   .nx-hero__chip {
     display: inline-block;
+    flex-shrink: 0;
     font-size: 11px;
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 999px;
-    margin-bottom: 10px;
   }
   .nx-hero__chip--paid {
     color: var(--nx-orange);

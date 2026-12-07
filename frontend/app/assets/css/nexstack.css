@@ -63,6 +63,12 @@
   color: var(--nx-mute);
 }
 
+/* Opt-in orange eyebrow — used by pages whose mono labels are accent-colored
+   (e.g. About), while other pages keep the default mute-colored label. */
+.nx-page .nx-mono--accent {
+  color: var(--nx-orange);
+}
+
 .nx-page .nx-container {
   max-width: 1240px;
   margin-inline: auto;
