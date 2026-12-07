@@ -131,7 +131,6 @@
     gap: 40px;
     align-items: center;
     grid-template-columns: 1fr;
-    max-width: 1100px;
     margin: 0 auto;
   }
   @media (min-width: 900px) {

@@ -76,7 +76,6 @@
     display: flex;
     flex-direction: column;
     gap: 72px;
-    max-width: 1100px;
     margin: 0 auto;
   }
 

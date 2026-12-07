@@ -59,7 +59,6 @@
   .nx-about-hero__title {
     font-size: clamp(2.875rem, 8vw, 8rem);
     line-height: 0.92;
-    /* max-width: 1100px; */
     margin: 0;
   }
   .nx-about-hero__accent {

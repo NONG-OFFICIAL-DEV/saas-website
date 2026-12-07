@@ -67,10 +67,6 @@
     padding: 96px 0 72px;
   }
 
-  /* .nx-contact-hero__inner {
-    max-width: 1100px;
-  } */
-
   .nx-contact-hero__eyebrow {
     color: var(--nx-orange);
     margin: 0 0 24px;
