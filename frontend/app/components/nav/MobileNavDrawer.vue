@@ -116,7 +116,7 @@
         <NuxtLinkLocale to="/login" class="drawer-login" @click="close">
           {{ t('button.log_in') }}
         </NuxtLinkLocale>
-        <NuxtLinkLocale to="/get-started" class="drawer-cta" @click="close">
+        <NuxtLinkLocale to="/pricing" class="drawer-cta" @click="close">
           {{ t('button.get_started') }}
           <svg
             xmlns="http://www.w3.org/2000/svg"

@@ -103,7 +103,7 @@
         </Button>
         <Button
           as="NuxtLink"
-          to="/get-started"
+          to="/pricing"
           size="sm"
           class="cta-nav-btn hidden md:flex px-5"
         >

@@ -148,7 +148,9 @@
 
   withDefaults(defineProps<{ ctaLabel?: string; ctaHref?: string }>(), {
     ctaLabel: 'Get started',
-    ctaHref: '/get-started'
+    // /get-started was removed — Pricing is the real surviving page a
+    // "Get started" CTA should land on now.
+    ctaHref: '/pricing'
   })
 
   // "Future Products" is a placeholder, not a real navigable product — the
