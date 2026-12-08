@@ -10,7 +10,7 @@
         <NxProjectRow
           title="Smart Store"
           :chips="['Nexstack product', 'Software', 'POS']"
-          href="/products/nexstack-pos"
+          href="/#store"
         >
           <template #preview>
             <NxBrowserFrame>
@@ -62,7 +62,7 @@
         <NxProjectRow
           title="Photo Studio"
           :chips="['Nexstack product', 'Booking', 'Design']"
-          href="/products/studio-management"
+          href="/#studio"
         >
           <template #preview>
             <div class="nx-selected-projects__cal">

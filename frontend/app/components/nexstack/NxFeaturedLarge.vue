@@ -28,7 +28,7 @@
         ]"
       />
 
-      <a href="/products/nexstack-pos" class="nx-link nx-featured-large__link"
+      <a href="/#store" class="nx-link nx-featured-large__link"
         >Explore Smart Store <NxArrowIcon
       /></a>
     </div>

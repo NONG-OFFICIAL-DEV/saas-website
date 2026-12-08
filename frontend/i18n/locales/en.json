@@ -191,25 +191,6 @@
     "feat3": "Faster Service, Less Waiting Time",
     "feat4": "Works on Mobile, Tablet & iPad"
   },
-  "pricing": {
-    "eyebrow": "Pricing",
-    "title": "Scalable Plans for Every Business",
-    "subtitle": "Start free, scale as you grow. No hidden fees.",
-    "unavailable": "Pricing is temporarily unavailable — please check back shortly.",
-    "free_monthly_only": "Free plan is 1 month only",
-    "save_pct": "save {pct}%",
-    "billed_every_months": "${price} billed every {months} months"
-  },
-  "studio_pricing": {
-    "eyebrow": "Pricing",
-    "title": "Plans for Every Studio",
-    "subtitle": "Start free, upgrade as your studio grows.",
-    "monthly": "Monthly",
-    "quarterly": "Quarterly",
-    "yearly": "Yearly",
-    "unavailable": "Pricing is temporarily unavailable — please check back shortly.",
-    "trial_days": "{days}-day free trial"
-  },
   "footer": {
     "products_heading": "Products",
     "links_heading": "Company",
@@ -241,20 +222,6 @@
   "testimonials": {
     "eyebrow": "What business owners say",
     "title": "Real businesses, real results"
-  },
-  "product_detail": {
-    "not_found_title": "Product not found",
-    "not_found_desc": "This product doesn't exist or isn't published yet.",
-    "features_tag": "Features",
-    "features_title": "What {name} does",
-    "screenshots_tag": "See it in action",
-    "screenshots_title": "Screenshots",
-    "pricing_tag": "Pricing",
-    "pricing_title": "Simple, transparent pricing",
-    "pricing_monthly": "Monthly",
-    "pricing_yearly": "Yearly",
-    "faq_tag": "FAQ",
-    "faq_title": "Frequently asked questions"
   },
   "legal": {
     "last_updated": "Last updated",

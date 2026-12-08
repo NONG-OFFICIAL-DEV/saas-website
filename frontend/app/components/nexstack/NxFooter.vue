@@ -81,9 +81,9 @@
     {
       title: 'Products',
       links: [
-        { label: 'Smart Store', href: '/products/nexstack-pos' },
+        { label: 'Smart Store', href: '/#store' },
         { label: 'Menu', href: '/#menu' },
-        { label: 'Photo Studio', href: '/products/studio-management' },
+        { label: 'Photo Studio', href: '/#studio' },
         { label: 'All products', href: '/products' }
       ]
     },

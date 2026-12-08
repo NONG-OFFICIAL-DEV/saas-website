@@ -10,6 +10,15 @@ import type { NavSection } from '~/types'
 // Resources was a dropdown (Documentation/Help Center/Blog) before those
 // pages were removed — it's a plain link to the standalone Resources page
 // now that it has no sub-items left.
+//
+// Product detail pages (/products/[slug]) were removed — every product now
+// just scrolls to its own section on the Home page instead, same as Menu
+// already did before this (Menu has never had a dedicated detail page).
+const PRODUCT_ANCHORS: Record<string, string> = {
+  'nexstack-pos': '/#store',
+  'studio-management': '/#studio'
+}
+
 export function useNavSections() {
   const { t } = useI18n()
   const productsStore = useProductsStore()
@@ -28,7 +37,7 @@ export function useNavSections() {
       items: productsStore.products.map((p) => ({
         label: p.name,
         description: p.tagline,
-        to: `/products/${p.slug}`
+        to: PRODUCT_ANCHORS[p.slug] ?? '/products'
       })),
       viewAllLabel: t('button.view_all_products'),
       viewAllTo: '/products'

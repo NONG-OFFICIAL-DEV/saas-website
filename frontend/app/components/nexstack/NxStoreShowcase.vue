@@ -6,7 +6,7 @@
           <span class="nx-mono nx-mono--accent">Smart Store · Retail and restaurants</span>
           <h2 class="nx-store__title">Everything your store needs. Nothing it doesn't.</h2>
         </div>
-        <a href="/products/nexstack-pos" class="nx-link">Explore product <NxArrowIcon /></a>
+        <a href="#store" class="nx-link">Explore product <NxArrowIcon /></a>
       </div>
 
       <NxBrowserFrame class="nx-reveal">

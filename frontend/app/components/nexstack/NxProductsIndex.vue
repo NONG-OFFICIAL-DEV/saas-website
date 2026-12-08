@@ -16,7 +16,7 @@
           number="01"
           name="Nexstack Smart Store"
           description="POS, inventory, orders, and business management for retail and restaurants."
-          href="/products/nexstack-pos"
+          href="#store"
         >
           <template #preview>
             <NxBrowserFrame>
@@ -77,7 +77,7 @@
           number="03"
           name="Nexstack Photo Studio"
           description="A digital platform for photo studios to manage bookings, customers, and studio operations."
-          href="/products/studio-management"
+          href="#studio"
         >
           <template #preview>
             <div class="nx-cal-strip nx-scroll-x">

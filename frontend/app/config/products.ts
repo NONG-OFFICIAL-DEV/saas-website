@@ -56,7 +56,7 @@ export const products: Product[] = [
       'Orders, customers and staff',
       'Sales reports'
     ],
-    href: '/products/nexstack-pos'
+    href: '/#store'
   },
   {
     id: 'menu',
@@ -76,7 +76,7 @@ export const products: Product[] = [
     categories: ['creative-studio', 'business'],
     status: 'early-access',
     features: ['Online booking', 'Customer records', 'Studio and room scheduling'],
-    href: '/products/studio-management'
+    href: '/#studio'
   },
   {
     id: 'future',

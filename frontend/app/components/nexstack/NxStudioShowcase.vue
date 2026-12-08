@@ -55,7 +55,7 @@
             ]"
           />
 
-          <a href="/products/studio-management" class="nx-link nx-studio__explore"
+          <a href="#studio" class="nx-link nx-studio__explore"
             >Explore product <NxArrowIcon
           /></a>
 

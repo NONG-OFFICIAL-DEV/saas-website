@@ -77,7 +77,7 @@
         <h4 class="col-heading">{{ t('footer.products_heading') }}</h4>
         <ul class="footer-links">
           <li v-for="product in productsStore.products" :key="product.id">
-            <NuxtLinkLocale :to="`/products/${product.slug}`" class="footer-nav-link">
+            <NuxtLinkLocale :to="productAnchor(product.slug)" class="footer-nav-link">
               <span class="link-dot" />
               {{ product.name }}
             </NuxtLinkLocale>
@@ -167,6 +167,16 @@
   const { t } = useI18n()
   const { isDark } = useColorMode()
   const productsStore = useProductsStore()
+
+  // Product detail pages (/products/[slug]) were removed — every product
+  // now just scrolls to its own section on the Home page instead.
+  const PRODUCT_ANCHORS: Record<string, string> = {
+    'nexstack-pos': '/#store',
+    'studio-management': '/#studio'
+  }
+  function productAnchor(slug: string) {
+    return PRODUCT_ANCHORS[slug] ?? '/products'
+  }
   const siteContentStore = useSiteContentStore()
   const { footer } = storeToRefs(siteContentStore)
 

@@ -54,7 +54,7 @@
           name="Photo Studio"
           description="Photography studio and booking management."
           :chips="['Early access', 'Bookings', 'Clients']"
-          href="/products/studio-management"
+          href="/#studio"
           :span="7"
         >
           <template #icon>

@@ -160,6 +160,17 @@
   transform: translateX(2px);
 }
 
+/* ── Small status/badge pill (product-detail feature sections) ────────── */
+.nx-page .nx-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--nx-orange);
+  color: var(--nx-orange);
+}
+
 /* ── Section rhythm ───────────────────────────────────────────────────── */
 .nx-section {
   padding: 96px 0;

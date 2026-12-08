@@ -18,8 +18,9 @@
   // bypasses the shared marketing layout and replaces the previous
   // CMS-driven "All Products" hub entirely (see
   // app/components/nexstack/README.md for what that page used to be).
-  // `pages/products/[slug].vue` (individual product detail pages) is
-  // untouched — this only replaces the index/listing page.
+  // Individual product detail pages (pages/products/[slug].vue) were
+  // removed — every product links back to its own section on the Home
+  // page instead.
   definePageMeta({ layout: false })
 
   useHead({
