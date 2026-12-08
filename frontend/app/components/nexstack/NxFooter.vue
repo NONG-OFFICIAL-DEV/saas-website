@@ -97,7 +97,6 @@
     {
       title: 'Resources',
       links: [
-        { label: 'Blog', href: '/blog' },
         { label: 'Guides', href: '/resources' }
       ]
     }

@@ -1,11 +1,15 @@
 // app/composables/useNavSections.ts
 import type { NavSection } from '~/types'
 
-// Drives the "Platform ▼ / Solutions ▼ / Pricing / Resources ▼ / About" nav
+// Drives the "Platform ▼ / Solutions ▼ / Pricing / Resources / About" nav
 // structure from real CMS data (products, solutions) instead of a hardcoded
 // list — adding a new product or solution just means a new row in the CMS,
 // no nav code changes. Shared by the desktop mega-menu and the mobile drawer
 // so both stay in sync automatically.
+//
+// Resources was a dropdown (Documentation/Help Center/Blog) before those
+// pages were removed — it's a plain link to the standalone Resources page
+// now that it has no sub-items left.
 export function useNavSections() {
   const { t } = useI18n()
   const productsStore = useProductsStore()
@@ -50,13 +54,9 @@ export function useNavSections() {
     },
     {
       key: 'resources',
-      type: 'dropdown',
+      type: 'link',
       label: t('menu.resources'),
-      items: [
-        { label: t('resources.documentation'), icon: 'mdi-book-open-outline', to: '/documentation' },
-        { label: t('resources.help_center'), icon: 'mdi-lifebuoy', to: '/help' },
-        { label: t('resources.blog'), icon: 'mdi-newspaper-variant-outline', to: '/blog' }
-      ]
+      to: '/resources'
     },
     {
       key: 'about',

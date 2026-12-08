@@ -35,11 +35,6 @@
     "about": "About",
     "contact": "Contact"
   },
-  "resources": {
-    "documentation": "Documentation",
-    "help_center": "Help Center",
-    "blog": "Blog"
-  },
   "coming_soon": {
     "title": "Coming soon",
     "desc": "We're still building this page. Check back soon."
@@ -259,24 +254,6 @@
     "eyebrow": "What business owners say",
     "title": "Real businesses, real results"
   },
-  "blog_hub": {
-    "tag": "Blog",
-    "title": "Notes on running a business",
-    "sub": "Practical tips from building and supporting these products every day.",
-    "empty": "No posts published yet — check back soon."
-  },
-  "blog_detail": {
-    "not_found_title": "Post not found",
-    "not_found_desc": "This post doesn't exist or isn't published yet.",
-    "back_to_blog": "Back to Blog"
-  },
-  "get_started_page": {
-    "tag": "Get Started",
-    "title": "What do you want to manage?",
-    "sub": "Pick the product that fits your business — you'll be up and running in minutes.",
-    "choose": "Get started with {name}",
-    "explore_more": "Not sure yet? Explore all products"
-  },
   "product_detail": {
     "not_found_title": "Product not found",
     "not_found_desc": "This product doesn't exist or isn't published yet.",
@@ -440,15 +417,6 @@
     "choose": "Log in to {name}",
     "no_products": "No products are available to log into yet."
   },
-  "help_page": {
-    "tag": "Help Center",
-    "title": "How can we help?",
-    "sub": "Common questions about each product, plus direct ways to reach me.",
-    "chat_telegram": "Chat on Telegram",
-    "faq_empty": "No questions answered yet for this product.",
-    "still_need_help": "Still need help?",
-    "still_need_help_sub": "Message me directly — I read and reply to everything myself."
-  },
   "contact_page": {
     "tag": "Contact",
     "title": "Let's talk",
@@ -480,31 +448,5 @@
     "watch_video": "Watch the demo",
     "need_more_help": "Have a question the video didn't answer?",
     "go_to_help": "Visit the Help Center"
-  },
-  "documentation_home": {
-    "tag": "Documentation",
-    "title": "How can we help?",
-    "sub": "Learn how to set up and use your Nexstack products.",
-    "search_placeholder": "Search documentation… e.g. \"How to create a booking\"",
-    "search_results_for": "Search results for “{query}”",
-    "no_results": "No articles matched your search.",
-    "view_documentation": "View Documentation",
-    "getting_started_tag": "Getting Started",
-    "getting_started_title": "New here? Start with these steps.",
-    "browse_all": "Browse all categories"
-  },
-  "documentation_article": {
-    "not_found_title": "Article not found",
-    "not_found_desc": "This article may have been moved or unpublished.",
-    "back_to_docs": "Back to Documentation",
-    "on_this_page": "On this page",
-    "was_helpful": "Was this article helpful?",
-    "yes": "Yes",
-    "no": "No",
-    "feedback_thanks": "Thanks for letting us know!",
-    "related_articles": "Related articles",
-    "previous": "Previous",
-    "next": "Next",
-    "in_this_category": "In this category"
   }
 }
