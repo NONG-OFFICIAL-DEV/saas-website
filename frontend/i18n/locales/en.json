@@ -15,7 +15,6 @@
     "most_popular": "Most popular",
     "featured": "Featured",
     "per_month": "/ month",
-    "billing_cycle": "Billing cycle",
     "terms_of_service": "Terms of Service",
     "privacy_policy": "Privacy Policy",
     "status": {
@@ -23,16 +22,6 @@
       "beta": "Beta",
       "coming_soon": "Coming Soon"
     }
-  },
-  "menu": {
-    "home": "Home",
-    "platform": "Platform",
-    "products": "Products",
-    "solutions": "Solutions",
-    "view_all_solutions": "All Solutions",
-    "resources": "Resources",
-    "about": "About",
-    "contact": "Contact"
   },
   "coming_soon": {
     "title": "Coming soon",
@@ -49,9 +38,6 @@
     "start_free": "Start free",
     "get_started": "Get started",
     "contact_sales": "Contact sales",
-    "view_all_products": "View all products",
-    "all_products": "All products",
-    "back_to_products": "Back to Products",
     "visit_site": "Visit site",
     "continue": "Continue",
     "back": "Back",
@@ -211,13 +197,6 @@
     "title": "Built for your kind of business",
     "sub": "Pick the business type closest to yours to see exactly which product fits and what it does for you.",
     "empty": "No solutions published yet check back soon."
-  },
-  "solution_detail": {
-    "not_found_title": "Solution not found",
-    "not_found_desc": "This solution doesn't exist or isn't published yet.",
-    "back_to_solutions": "Back to Solutions",
-    "products_tag": "Recommended for you",
-    "products_title": "The product built for this"
   },
   "testimonials": {
     "eyebrow": "What business owners say",

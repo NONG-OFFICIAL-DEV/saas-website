@@ -49,7 +49,7 @@
 
 <style scoped>
   .nx-about-hero {
-    padding: 112px 0 104px;
+    padding: 56px 0 72px;
   }
 
   .nx-about-hero__eyebrow {

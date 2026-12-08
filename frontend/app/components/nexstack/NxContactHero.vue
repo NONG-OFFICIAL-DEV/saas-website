@@ -64,7 +64,7 @@
 
 <style scoped>
   .nx-contact-hero {
-    padding: 96px 0 72px;
+    padding: 56px 0 72px;
   }
 
   .nx-contact-hero__eyebrow {

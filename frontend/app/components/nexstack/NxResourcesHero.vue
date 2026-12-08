@@ -19,7 +19,7 @@
 
 <style scoped>
   .nx-resources-hero {
-    padding: 104px 0 72px;
+    padding: 56px 0 72px;
   }
 
   .nx-resources-hero__grid {
