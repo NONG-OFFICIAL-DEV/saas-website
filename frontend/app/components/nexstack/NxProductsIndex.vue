@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-products-index__head nx-reveal">
         <div>
-          <span class="nx-mono">Our products</span>
+          <span class="nx-mono nx-mono--accent">Our products</span>
           <h2 class="nx-products-index__title">One ecosystem. Multiple possibilities.</h2>
         </div>
         <p class="nx-products-index__side">
@@ -23,15 +23,15 @@
               <div class="nx-products-index__kpis">
                 <div class="nx-products-index__kpi">
                   <span class="nx-mono">Revenue</span>
-                  <strong>$4,120</strong>
+                  <strong><NxCountUp :value="4120" prefix="$" /></strong>
                 </div>
                 <div class="nx-products-index__kpi">
                   <span class="nx-mono">Orders</span>
-                  <strong>186</strong>
+                  <strong><NxCountUp :value="186" /></strong>
                 </div>
                 <div class="nx-products-index__kpi">
                   <span class="nx-mono">Avg. order</span>
-                  <strong>$22.15</strong>
+                  <strong><NxCountUp :value="22.15" prefix="$" :decimals="2" /></strong>
                 </div>
               </div>
             </NxBrowserFrame>
@@ -66,6 +66,8 @@
               </NxPhoneFrame>
               <div class="nx-qr" role="img" aria-label="Example QR code linking to a digital menu">
                 <span v-for="(on, i) in qrPattern" :key="i" :class="{ 'is-on': on }" />
+                <span class="nx-qr__scan" aria-hidden="true" />
+                <span class="nx-qr__flash" aria-hidden="true" />
               </div>
             </div>
           </template>
@@ -189,12 +191,66 @@
     background: var(--nx-surface);
     border: 1px solid var(--nx-line);
     border-radius: 8px;
+    overflow: hidden;
   }
   .nx-qr span {
     border-radius: 1px;
   }
   .nx-qr span.is-on {
     background: var(--nx-ink);
+  }
+
+  /* Scans top to bottom, then the whole code "locks" with a soft terracotta
+     flash, then rests before sweeping again — a single keyframe timeline
+     per element, synced by sharing one duration, with real still time
+     between cycles rather than an unbroken continuous sweep. */
+  .nx-qr__scan {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    top: 4px;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--nx-orange);
+    box-shadow: 0 0 6px 0 color-mix(in srgb, var(--nx-orange) 70%, transparent);
+    animation: nx-qr-scan 5s ease-in-out infinite;
+  }
+  .nx-qr__flash {
+    position: absolute;
+    inset: 0;
+    background: var(--nx-orange);
+    opacity: 0;
+    pointer-events: none;
+    animation: nx-qr-flash 5s ease-in-out infinite;
+  }
+
+  @keyframes nx-qr-scan {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    48% {
+      transform: translateY(60px);
+      opacity: 1;
+    }
+    52%,
+    100% {
+      transform: translateY(60px);
+      opacity: 0;
+    }
+  }
+  @keyframes nx-qr-flash {
+    0%,
+    50% {
+      opacity: 0;
+    }
+    56% {
+      opacity: 0.4;
+    }
+    64%,
+    100% {
+      opacity: 0;
+    }
   }
 
   .nx-cal-strip {

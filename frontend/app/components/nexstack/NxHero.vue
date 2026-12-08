@@ -2,7 +2,7 @@
   <section class="nx-hero">
     <div class="nx-container nx-hero__grid">
       <div class="nx-hero__left">
-        <p class="nx-mono nx-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
+        <p class="nx-mono nx-mono--accent nx-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
           DIGITAL PRODUCTS · BUSINESS SOLUTIONS
         </p>
         <h1 class="nx-hero__title">
@@ -91,6 +91,7 @@
   }
 
   .nx-hero__eyebrow {
+    color: var(--nx-orange);
     margin: 0 0 20px;
   }
 

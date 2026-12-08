@@ -2,7 +2,7 @@
   <section class="nx-section nx-faq">
     <div class="nx-container nx-faq__grid">
       <div class="nx-reveal">
-        <span class="nx-mono">FAQ</span>
+        <span class="nx-mono nx-mono--accent">FAQ</span>
         <h2 class="nx-faq__title">Quick answers.</h2>
       </div>
 

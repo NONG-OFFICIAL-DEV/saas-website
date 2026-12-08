@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-services-overview__head nx-reveal">
         <div>
-          <span class="nx-mono">What we do</span>
+          <span class="nx-mono nx-mono--accent">What we do</span>
           <h2 class="nx-services-overview__title">Six services. One studio.</h2>
         </div>
         <p class="nx-services-overview__side">

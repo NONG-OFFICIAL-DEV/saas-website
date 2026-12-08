@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-ecosystem__head nx-reveal">
         <div>
-          <span class="nx-mono">Product ecosystem</span>
+          <span class="nx-mono nx-mono--accent">Product ecosystem</span>
           <h2 class="nx-ecosystem__title">
             <span>Different products.</span>
             <span>One vision.</span>

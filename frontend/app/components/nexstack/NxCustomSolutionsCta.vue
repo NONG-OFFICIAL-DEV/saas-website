@@ -2,7 +2,7 @@
   <section class="nx-section nx-custom-cta">
     <div class="nx-container nx-custom-cta__grid nx-reveal">
       <div class="nx-custom-cta__main">
-        <span class="nx-mono">Custom solutions</span>
+        <span class="nx-mono nx-mono--accent">Custom solutions</span>
         <h2 class="nx-custom-cta__title">
           Need something beyond <span class="nx-custom-cta__accent">ready-made</span> software?
         </h2>

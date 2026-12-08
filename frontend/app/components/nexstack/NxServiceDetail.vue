@@ -6,7 +6,7 @@
   >
     <div class="nx-container nx-service-detail__inner">
       <div class="nx-service-detail__text nx-reveal">
-        <span class="nx-mono">{{ number }} · {{ name }}</span>
+        <span class="nx-mono nx-mono--accent">{{ number }} · {{ name }}</span>
         <h2 class="nx-service-detail__title">{{ name }}</h2>
         <p class="nx-service-detail__lead">{{ paragraph }}</p>
         <NxFeatureList

@@ -2,7 +2,7 @@
   <section class="nx-section nx-process-section">
     <div class="nx-container">
       <div class="nx-process-section__head nx-reveal">
-        <span class="nx-mono">Development process</span>
+        <span class="nx-mono nx-mono--accent">Development process</span>
         <h2 class="nx-process-section__title">
           <span>Discover. Design.</span>
           <span>Develop. Deploy.</span>

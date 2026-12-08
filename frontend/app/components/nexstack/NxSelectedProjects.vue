@@ -2,7 +2,7 @@
   <section class="nx-section nx-selected-projects">
     <div class="nx-container">
       <div class="nx-reveal">
-        <span class="nx-mono">Selected projects</span>
+        <span class="nx-mono nx-mono--accent">Selected projects</span>
         <h2 class="nx-selected-projects__title">Work we are proud to ship.</h2>
       </div>
 

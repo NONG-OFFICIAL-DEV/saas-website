@@ -91,15 +91,12 @@
       title: 'Company',
       links: [
         { label: 'About', href: '/about' },
-        { label: 'Careers', href: '/about' },
         { label: 'Contact', href: '/contact' }
       ]
     },
     {
       title: 'Resources',
       links: [
-        { label: 'Help center', href: '/help' },
-        { label: 'Documentation', href: '/documentation' },
         { label: 'Blog', href: '/blog' },
         { label: 'Guides', href: '/resources' }
       ]

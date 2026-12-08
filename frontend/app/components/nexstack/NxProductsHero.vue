@@ -2,7 +2,7 @@
   <section class="nx-products-hero">
     <div class="nx-container nx-products-hero__top">
       <div class="nx-products-hero__copy">
-        <p class="nx-mono nx-products-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
+        <p class="nx-mono nx-mono--accent nx-products-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
           ALL PRODUCTS · SOFTWARE BY NEXSTACK
         </p>
         <h1 class="nx-products-hero__title nx-hero-anim" style="animation-delay: 120ms">

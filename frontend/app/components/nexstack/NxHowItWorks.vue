@@ -2,7 +2,7 @@
   <section class="nx-section nx-how">
     <div class="nx-container">
       <div class="nx-how__head nx-reveal">
-        <span class="nx-mono">How it works</span>
+        <span class="nx-mono nx-mono--accent">How it works</span>
         <h2 class="nx-how__title">Three steps. No friction.</h2>
       </div>
 

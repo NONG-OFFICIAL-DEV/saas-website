@@ -3,14 +3,14 @@
     <div class="nx-container">
       <div class="nx-store__head nx-reveal">
         <div>
-          <span class="nx-mono">Smart Store · Retail and restaurants</span>
+          <span class="nx-mono nx-mono--accent">Smart Store · Retail and restaurants</span>
           <h2 class="nx-store__title">Everything your store needs. Nothing it doesn't.</h2>
         </div>
         <a href="/products/nexstack-pos" class="nx-link">Explore product <NxArrowIcon /></a>
       </div>
 
       <NxBrowserFrame class="nx-reveal">
-        <div class="nx-store__body">
+        <div ref="bodyEl" class="nx-store__body">
           <aside class="nx-store__sidebar" aria-label="Example Smart Store navigation">
             <span
               v-for="item in navItems"
@@ -30,15 +30,15 @@
             <div class="nx-store__kpis">
               <div class="nx-store__kpi">
                 <span class="nx-mono">Revenue</span>
-                <strong>$6,480</strong>
+                <strong><NxCountUp :value="6480" prefix="$" /></strong>
               </div>
               <div class="nx-store__kpi">
                 <span class="nx-mono">Orders</span>
-                <strong>312</strong>
+                <strong><NxCountUp :value="312" /></strong>
               </div>
               <div class="nx-store__kpi">
                 <span class="nx-mono">Avg. order</span>
-                <strong>$20.77</strong>
+                <strong><NxCountUp :value="20.77" prefix="$" :decimals="2" /></strong>
               </div>
             </div>
 
@@ -50,14 +50,17 @@
               <div class="nx-store__panel">
                 <h4 class="nx-store__panel-title">Low stock</h4>
                 <ul class="nx-store__stock-list">
-                  <li v-for="item in stock" :key="item.name" class="nx-store__stock-item">
+                  <li v-for="(item, index) in stock" :key="item.name" class="nx-store__stock-item">
                     <div class="nx-store__stock-row">
                       <span>{{ item.name }}</span>
                       <span class="nx-mono">{{ item.pct }}%</span>
                     </div>
                     <div class="nx-store__progress">
                       <span
-                        :style="{ width: item.pct + '%' }"
+                        :style="{
+                          width: (isRevealed ? item.pct : 0) + '%',
+                          transitionDelay: stockDelay(index) + 'ms'
+                        }"
                         :class="{ 'is-low': item.pct < 25 }"
                       />
                     </div>
@@ -77,14 +80,21 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr v-for="order in orders" :key="order.id">
+                    <tr
+                      v-for="(order, index) in orders"
+                      :key="order.id"
+                      class="nx-store__row"
+                      :class="{ 'is-shown': isRevealed }"
+                      :style="{ transitionDelay: rowDelay(index) + 'ms' }"
+                    >
                       <td>{{ order.id }}</td>
                       <td>{{ order.items }}</td>
                       <td>{{ order.total }}</td>
                       <td>
                         <span
                           class="nx-store__status"
-                          :class="order.paid ? 'is-paid' : 'is-kitchen'"
+                          :class="[order.paid ? 'is-paid' : 'is-kitchen', { 'is-shown': isRevealed }]"
+                          :style="{ transitionDelay: badgeDelay(index) + 'ms' }"
                           >{{ order.paid ? 'Paid' : 'In kitchen' }}</span
                         >
                       </td>
@@ -125,6 +135,57 @@
     { id: '#1041', items: 4, total: '$32.00', paid: false },
     { id: '#1040', items: 1, total: '$6.75', paid: true }
   ]
+
+  // Low stock bars start filling only once NxSalesChart's own bar-by-bar
+  // sequence (7 bars, staggered ~110ms, the last — always the peak bar —
+  // finishing its grow+label fade around ~1.4s) has finished, so the two
+  // mockups don't visually compete for attention at the same time.
+  const STOCK_START_MS = 1500
+  const STOCK_STAGGER_MS = 150
+  const ROW_STAGGER_MS = 90
+  // The badge pops in partway through its own row's slide-in (450ms, see
+  // .nx-store__row's transition below), not after —
+  // reads as "arriving together" rather than a second, separate beat.
+  const BADGE_DELAY_OFFSET_MS = 220
+
+  function stockDelay(index: number) {
+    return STOCK_START_MS + index * STOCK_STAGGER_MS
+  }
+  function rowDelay(index: number) {
+    return index * ROW_STAGGER_MS
+  }
+  function badgeDelay(index: number) {
+    return rowDelay(index) + BADGE_DELAY_OFFSET_MS
+  }
+
+  const bodyEl = ref<HTMLElement | null>(null)
+  const isRevealed = ref(false)
+  let observer: IntersectionObserver | null = null
+
+  onMounted(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      isRevealed.value = true
+      return
+    }
+    if (typeof IntersectionObserver === 'undefined' || !bodyEl.value) {
+      isRevealed.value = true
+      return
+    }
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !isRevealed.value) {
+            isRevealed.value = true
+            observer?.disconnect()
+          }
+        }
+      },
+      { threshold: 0.3 }
+    )
+    observer.observe(bodyEl.value)
+  })
+
+  onUnmounted(() => observer?.disconnect())
 </script>
 
 <style scoped>
@@ -258,6 +319,8 @@
     display: block;
     height: 100%;
     background: var(--nx-ink);
+    width: 0%;
+    transition: width 500ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .nx-store__progress span.is-low {
     background: var(--nx-orange);
@@ -283,12 +346,32 @@
     border-top: 1px solid var(--nx-line);
     color: var(--nx-body);
   }
+  .nx-store__row {
+    opacity: 0;
+    transform: translateX(-16px);
+    transition:
+      opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nx-store__row.is-shown {
+    opacity: 1;
+    transform: translateX(0);
+  }
   .nx-store__status {
     display: inline-block;
     font-size: 12px;
     font-weight: 700;
     padding: 2px 10px;
     border-radius: 999px;
+    transform: scale(0.4);
+    opacity: 0;
+    transition:
+      transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 250ms ease;
+  }
+  .nx-store__status.is-shown {
+    transform: scale(1);
+    opacity: 1;
   }
   .nx-store__status.is-paid {
     color: var(--nx-orange);

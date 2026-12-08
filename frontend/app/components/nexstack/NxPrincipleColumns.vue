@@ -2,7 +2,7 @@
   <section class="nx-section nx-principle-columns">
     <div class="nx-container">
       <div class="nx-reveal">
-        <span class="nx-mono">Why Nexstack</span>
+        <span class="nx-mono nx-mono--accent">Why Nexstack</span>
         <h2 class="nx-principle-columns__title">Principles behind every product.</h2>
       </div>
 

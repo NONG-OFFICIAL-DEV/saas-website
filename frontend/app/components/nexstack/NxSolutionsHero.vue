@@ -2,7 +2,7 @@
   <section class="nx-solutions-hero">
     <div class="nx-container nx-solutions-hero__grid">
       <div class="nx-solutions-hero__left">
-        <p class="nx-mono nx-solutions-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
+        <p class="nx-mono nx-mono--accent nx-solutions-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
           SOLUTIONS · DIGITAL AGENCY AND DEVELOPMENT STUDIO
         </p>
         <h1 class="nx-solutions-hero__title">

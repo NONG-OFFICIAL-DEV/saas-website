@@ -4,10 +4,10 @@
     :class="direction === 'row' ? 'nx-feature-list--row' : 'nx-feature-list--column'"
   >
     <li v-for="(item, index) in items" :key="item.title" class="nx-feature-list__item">
-      <span v-if="numbered" class="nx-feature-list__index nx-mono" aria-hidden="true">
+      <span v-if="numbered" class="nx-feature-list__index nx-mono nx-mono--accent" aria-hidden="true">
         {{ String(index + 1).padStart(2, '0') }}
       </span>
-      <span v-else-if="lettered" class="nx-feature-list__index nx-mono" aria-hidden="true">
+      <span v-else-if="lettered" class="nx-feature-list__index nx-mono nx-mono--accent" aria-hidden="true">
         {{ String.fromCharCode(97 + index) }}
       </span>
       <div class="nx-feature-list__copy">

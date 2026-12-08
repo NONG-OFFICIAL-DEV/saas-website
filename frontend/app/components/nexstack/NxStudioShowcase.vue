@@ -2,7 +2,7 @@
   <section id="studio" class="nx-section nx-studio">
     <div class="nx-container">
       <div class="nx-studio__head nx-reveal">
-        <span class="nx-mono">Photo Studio · Studios and photographers</span>
+        <span class="nx-mono nx-mono--accent">Photo Studio · Studios and photographers</span>
         <h2 class="nx-studio__title">
           <span>Every booking.</span>
           <span>Every client.</span>
@@ -11,7 +11,7 @@
       </div>
 
       <div class="nx-studio__grid-layout">
-        <div class="nx-studio__frame nx-reveal">
+        <div ref="frameEl" class="nx-studio__frame nx-reveal">
           <p class="nx-mono nx-studio__frame-title">Studio schedule</p>
           <div class="nx-scroll-x">
             <div class="nx-studio__table">
@@ -19,13 +19,14 @@
                 <span class="nx-studio__time-col" aria-hidden="true" />
                 <span v-for="day in days" :key="day" class="nx-mono">{{ day }}</span>
               </div>
-              <div v-for="time in times" :key="time" class="nx-studio__row">
+              <div v-for="(time, timeIndex) in times" :key="time" class="nx-studio__row">
                 <span class="nx-mono nx-studio__time-col">{{ time }}</span>
                 <span
-                  v-for="day in days"
+                  v-for="(day, dayIndex) in days"
                   :key="day + time"
                   class="nx-studio__slot"
-                  :class="slotClass(day, time)"
+                  :class="[slotClass(day, time), { 'is-shown': isRevealed }]"
+                  :style="{ transitionDelay: slotDelay(timeIndex, dayIndex) + 'ms' }"
                 />
               </div>
             </div>
@@ -93,6 +94,41 @@
     const status = schedule[`${day}-${time}`] ?? 'free'
     return `is-${status}`
   }
+
+  const SLOT_STAGGER_MS = 35
+
+  function slotDelay(timeIndex: number, dayIndex: number) {
+    return (timeIndex * days.length + dayIndex) * SLOT_STAGGER_MS
+  }
+
+  const frameEl = ref<HTMLElement | null>(null)
+  const isRevealed = ref(false)
+  let observer: IntersectionObserver | null = null
+
+  onMounted(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      isRevealed.value = true
+      return
+    }
+    if (typeof IntersectionObserver === 'undefined' || !frameEl.value) {
+      isRevealed.value = true
+      return
+    }
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !isRevealed.value) {
+            isRevealed.value = true
+            observer?.disconnect()
+          }
+        }
+      },
+      { threshold: 0.3 }
+    )
+    observer.observe(frameEl.value)
+  })
+
+  onUnmounted(() => observer?.disconnect())
 </script>
 
 <style scoped>
@@ -154,13 +190,58 @@
     border: 1px solid var(--nx-line);
     background: transparent;
   }
+  /* Only booked/new slots are real "bookings" that pop in — a free slot is
+     just an empty outline, always there, nothing to reveal. */
+  .nx-studio__slot.is-booked,
+  .nx-studio__slot.is-new {
+    transform: scale(0.5);
+    opacity: 0;
+    transition:
+      transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 250ms ease,
+      background-color 420ms ease,
+      border-color 420ms ease;
+  }
+  .nx-studio__slot.is-booked.is-shown,
+  .nx-studio__slot.is-new.is-shown {
+    transform: scale(1);
+    opacity: 1;
+  }
   .nx-studio__slot.is-booked {
     background: var(--nx-tint);
     border-color: var(--nx-tint);
   }
   .nx-studio__slot.is-new {
+    position: relative;
     background: color-mix(in srgb, var(--nx-orange) 12%, transparent);
     border: 1.5px solid var(--nx-orange);
+  }
+  /* A soft ring pulse marking it as the newest booking — fires in bursts
+     with a rest between, not a nonstop pulse. */
+  .nx-studio__slot.is-new.is-shown::after {
+    content: '';
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 9px;
+    border: 1.5px solid var(--nx-orange);
+    opacity: 0;
+    animation: nx-booking-pulse 3.5s ease-out infinite;
+    animation-delay: 1s;
+  }
+
+  @keyframes nx-booking-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    30% {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.25);
+      opacity: 0;
+    }
   }
 
   .nx-studio__side {

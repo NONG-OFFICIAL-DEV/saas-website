@@ -14,7 +14,7 @@
       <div class="nx-about-services__rows nx-reveal">
         <div v-for="(row, index) in rows" :key="row.title" class="nx-about-row">
           <div class="nx-about-row__lead">
-            <span class="nx-mono nx-about-row__number">{{ String(index + 1).padStart(2, '0') }}</span>
+            <span class="nx-mono nx-mono--accent nx-about-row__number">{{ String(index + 1).padStart(2, '0') }}</span>
             <span class="nx-about-row__icon" aria-hidden="true" v-html="row.icon" />
           </div>
 

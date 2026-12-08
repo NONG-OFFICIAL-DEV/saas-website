@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-product-directory__head nx-reveal">
         <div>
-          <span class="nx-mono">Product directory</span>
+          <span class="nx-mono nx-mono--accent">Product directory</span>
           <h2 class="nx-product-directory__title">Find the right tool.</h2>
         </div>
         <p class="nx-product-directory__side">

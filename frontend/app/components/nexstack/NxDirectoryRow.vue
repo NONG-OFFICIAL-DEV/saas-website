@@ -5,7 +5,7 @@
     :style="{ order }"
     :inert="!visible"
   >
-    <span class="nx-mono nx-directory-row__number" aria-hidden="true">{{ product.number }}</span>
+    <span class="nx-mono nx-mono--accent nx-directory-row__number" aria-hidden="true">{{ product.number }}</span>
 
     <span class="nx-directory-row__icon" aria-hidden="true">
       <NxProductIcon :id="product.id" />

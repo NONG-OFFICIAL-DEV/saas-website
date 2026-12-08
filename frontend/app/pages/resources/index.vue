@@ -13,7 +13,7 @@
       <section id="posts" class="nx-section nx-resources-posts">
         <div class="nx-container">
           <div class="nx-resources-posts__head nx-reveal">
-            <span class="nx-mono">All posts</span>
+            <span class="nx-mono nx-mono--accent">All posts</span>
             <h2 class="nx-resources-posts__title">Read, search, filter.</h2>
           </div>
 

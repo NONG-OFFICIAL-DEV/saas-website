@@ -36,7 +36,7 @@
       </div>
 
       <div class="nx-menu__copy nx-reveal">
-        <span class="nx-mono">Menu · Restaurants and cafés</span>
+        <span class="nx-mono nx-mono--accent">Menu · Restaurants and cafés</span>
         <h2 class="nx-menu__title">Your menu, one scan away.</h2>
         <p class="nx-menu__lead">
           Customers scan a code at their table and see your full menu instantly — photos, prices

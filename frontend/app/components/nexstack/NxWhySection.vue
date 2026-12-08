@@ -2,7 +2,7 @@
   <section class="nx-section nx-why">
     <div class="nx-container nx-why__grid">
       <div class="nx-why__head nx-reveal">
-        <span class="nx-mono">Why Nexstack</span>
+        <span class="nx-mono nx-mono--accent">Why Nexstack</span>
         <h2 class="nx-why__title">Technology should make business simpler.</h2>
       </div>
 

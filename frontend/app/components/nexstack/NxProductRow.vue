@@ -1,7 +1,7 @@
 <template>
   <article class="nx-product-row" :class="{ 'nx-product-row--reverse': reverse }">
     <div class="nx-product-row__text">
-      <span class="nx-mono nx-product-row__number">{{ number }}</span>
+      <span class="nx-mono nx-mono--accent nx-product-row__number">{{ number }}</span>
       <h3 class="nx-product-row__name">{{ name }}</h3>
       <p class="nx-product-row__desc">{{ description }}</p>
       <a :href="href" class="nx-link">Explore product <NxArrowIcon /></a>

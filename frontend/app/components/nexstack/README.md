@@ -571,3 +571,112 @@ button, deep-linking a filtered URL directly, the scroll-position fix
 above, the expand/collapse interaction on both the featured post and a
 regular row (confirmed no URL change, correct `aria-expanded` toggling),
 and that `/resources/<any-slug>` now correctly 404s.
+
+### Home page mockup animations (second pass)
+
+A later round asked for richer motion across most of the home page's
+mockup sections (previously mostly static or a single plain fade-up).
+Everything below triggers via an `IntersectionObserver` in each
+component's own script (not the sitewide `.nx-reveal`/`animation-timeline:
+view()` utility — these need either a specific scroll-scrubbed progress or
+one-time JS-driven sequencing that a pure-CSS trigger can't express), runs
+once, and is covered by the existing sitewide
+`prefers-reduced-motion: reduce` blanket rule in `nexstack.css` (no local
+override needed in any of these).
+
+- **`NxCountUp.vue`** (new, shared) — ease-out count-up for any `$`/plain
+  number, `font-variant-numeric: tabular-nums` so digit width doesn't
+  jitter mid-count, 40% IntersectionObserver threshold, runs once. Used by
+  both `NxStoreShowcase`'s and `NxProductsIndex`'s KPI rows.
+- **`NxSalesChart.vue`** — bars grow from the baseline (`transform-box:
+  fill-box; transform-origin: bottom; scaleY`) in sequence; the peak
+  (terracotta) bar's reveal order is computed separately from its visual
+  x-position so it always lands **last** regardless of which day it falls
+  on, not just because it happens to sit near the end of the array. A
+  value label fades in just before each bar finishes growing.
+- **`NxStoreShowcase.vue`** — low-stock bars start filling only after a
+  fixed delay sized to safely outlast the chart's own longest
+  sequence+label fade (~1.4s) — not a real cross-component signal, just
+  timed to look sequential for a decorative mockup. Order rows slide in
+  from the left with a stagger; each status badge pops with a
+  `cubic-bezier(0.34, 1.56, 0.64, 1)` overshoot curve, offset to land
+  partway through its own row's slide rather than strictly after.
+- **`NxProductsIndex.vue`**'s QR code — a scan-line sweeps down
+  (`translateY` + opacity), a full-cover flash pulses right as it reaches
+  the bottom (the "lock"), then both sit fully at rest for about 2 of the
+  cycle's 5 seconds before the next sweep — a single keyframe timeline per
+  element, same duration on both so they stay in sync, deliberately not a
+  seamless loop.
+- **`NxStudioShowcase.vue`** — booked/"new" slots pop in with the same
+  overshoot curve as the order badges, staggered in reading order (only
+  real bookings animate; a free slot is just an empty outline, always
+  there). The "new" slot gets a looping ring-pulse (`::after`, expanding
+  + fading box outline) with real rest time between pulses, not a
+  continuous glow.
+- **`NxTimeline.vue`** (shared by this page's "Three steps" section and
+  the About page's "Understand. Build. Deliver.") — rebuilt from
+  per-segment independent `view()` reveals into one continuous,
+  **scroll-scrubbed** sequence: the `<ol>` gets a named
+  `view-timeline-name`, and every dot/line/content below references that
+  *same* name via `animation-timeline` with its own `animation-range` (a
+  plain percentage pair, not `view()`'s `entry`/`cover` keywords — that
+  syntax is specific to the anonymous function and doesn't apply to a
+  named timeline). Ranges are computed from each step's position so a
+  line segment's draw-range ends exactly where the next dot's pop-range
+  begins — confirmed via direct scroll-position sampling that line
+  progress tracks scroll continuously (not a one-shot trigger) and each
+  dot's opacity flips right as its line arrives, not independently.
+  **A real bug caught after initial sign-off**: step centers were
+  originally spread evenly across the container's *entire* 0-100%
+  scroll-through range (`START_PAD`/`END_PAD` only trimming a few % off
+  each end) — for 3 steps that put the last step's reveal window at
+  ~88-94%. After step 2 settled, there was a long stretch of normal
+  scrolling (the back half of the range) where nothing visibly changed
+  except a thin, easy-to-miss line slowly growing — read as "finished
+  after two steps," not "still going," exactly what got reported. Fixed
+  by compressing the whole sequence into a `SPREAD` of the range (55%)
+  instead of the full width, so step 3 finishes with a comfortable
+  settled tail still left on screen rather than right before the section
+  ends. Verified via the same scroll-position sampling technique, both
+  that step 3 now completes much sooner and that it still reaches and
+  *holds* full opacity once scrolled past, rather than reverting.
+- **`NxFinalCta.vue`**'s orbit — switched `linear` to `ease-in-out` (the
+  dot visibly speeds up through the middle of each lap, slows into the
+  turn) and replaced the single trailing echo dot with three, at
+  increasing phase-delay and decreasing size/opacity, reading as one
+  fading comet trail.
+- **`NxNavbar.vue`** — three additions, all behind a single scroll
+  listener (`passive: true`): (1) `.is-scrolled` adds a blurred,
+  translucent backdrop once `scrollY > 20` — transparent-at-rest was
+  considered but rejected, since this navbar is `position: sticky` in
+  normal document flow (not an overlay from `y=0`), so there's nothing
+  behind it to show through until a user has already scrolled, at which
+  point it's opaque again almost immediately anyway; doing a true overlay
+  effect would mean restructuring every page's top spacing, not worth the
+  risk for this ask. (2) `.is-hidden` (`translateY(-100%)`) on scroll-down
+  past 120px, cleared on any scroll-up, and never engaged while the mobile
+  panel is open. (3) Each nav link's `::after` underline uses a
+  `transform-origin` flip between `:hover` (origin `left`, draws in) and
+  rest (origin `right`, retracts toward the right on leave) — not two
+  separate animations, one transition whose pivot point changes depending
+  on which state is active. Confirmed via computed-style sampling through
+  a real scroll sequence (scaleX before/after hover, `is-scrolled`/
+  `is-hidden` class and `transform`/`backdrop-filter` values at each
+  step), not just visually.
+
+**A real bug caught after this round, not during it**: the Products
+dropdown closed the instant you tried to move the mouse from "Products"
+down into the item list. `.nx-nav-dropdown__panel` opened on
+`.nx-nav-dropdown:hover`, but sat at `top: calc(100% + 10px)` — a 10px gap
+between the trigger and the card that belonged to neither element's hover
+footprint. Any mouse path through that gap (which a straight-down movement
+always crosses) left `:hover` entirely for a frame, closing the panel
+before the cursor reached it. Fixed by moving the panel's own hit-box
+flush against the trigger (`top: 100%`, no gap) and pushing the 10px of
+visual spacing *inside* it as `padding-top`, with the actual visible card
+(background/border/shadow) moved to a new `.nx-nav-dropdown__panel-inner`
+child — same look, but the hoverable area is now continuous from button to
+list. Verified with Puppeteer's real stepped `mouse.move()` (not a direct
+DOM hover-class toggle) tracing the exact path through where the old gap
+was, confirming the panel stays open, `pointer-events` stays `auto`, and an
+item's link is actually reachable/clickable afterward.

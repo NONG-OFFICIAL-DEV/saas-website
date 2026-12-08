@@ -3,7 +3,7 @@
     <noscript v-html="noJsMarkup" />
     <div class="nx-container nx-contact-hero__inner">
       <p
-        class="nx-mono nx-contact-hero__eyebrow"
+        class="nx-mono nx-mono--accent nx-contact-hero__eyebrow"
         :class="{ 'nx-hero-anim': fontsReady }"
         style="animation-delay: 0ms"
       >

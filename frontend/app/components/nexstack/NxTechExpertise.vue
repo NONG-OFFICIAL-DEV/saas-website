@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-tech-expertise__head nx-reveal">
         <div>
-          <span class="nx-mono">Technology expertise</span>
+          <span class="nx-mono nx-mono--accent">Technology expertise</span>
           <h2 class="nx-tech-expertise__title">The right tools for the job.</h2>
         </div>
         <p class="nx-tech-expertise__side">We choose a stack for your project, not for ours.</p>

@@ -183,6 +183,71 @@
   }
 }
 
+/* Masked line reveal — a line of text slides up from behind its own
+   overflow:hidden wrapper. Scroll-triggered variant: fully visible by
+   default, only clips+slides where animation-timeline: view() is
+   supported. --delay shifts a second line's range slightly later. */
+.nx-mask-line {
+  display: block;
+  overflow: hidden;
+}
+.nx-mask-line__inner {
+  display: block;
+}
+.nx-mask-line--scroll .nx-mask-line__inner {
+  transform: translateY(0);
+}
+@supports (animation-timeline: view()) {
+  .nx-mask-line--scroll .nx-mask-line__inner {
+    transform: translateY(110%);
+    animation: nx-mask-reveal 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  .nx-mask-line--scroll.nx-mask-line--delay .nx-mask-line__inner {
+    animation-range: entry 12% entry 58%;
+  }
+}
+@keyframes nx-mask-reveal {
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Underline that draws in under an accent word, left to right. Scroll
+   variant: fully visible by default, draws once the heading has mostly
+   entered view where animation-timeline: view() is supported. */
+.nx-underline-draw {
+  position: relative;
+  display: inline-block;
+}
+.nx-underline-draw::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+}
+.nx-underline-draw--scroll::after {
+  transform: scaleX(1);
+}
+@supports (animation-timeline: view()) {
+  .nx-underline-draw--scroll::after {
+    transform: scaleX(0);
+    animation: nx-underline-draw 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 25% entry 65%;
+  }
+}
+@keyframes nx-underline-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes nx-float {
   0%,
   100% {

@@ -38,23 +38,25 @@
           </button>
 
           <div class="nx-nav-dropdown__panel">
-            <a
-              v-for="product in navProducts"
-              :key="product.id"
-              :href="product.href"
-              class="nx-nav-dropdown__item"
-            >
-              <span class="nx-nav-dropdown__icon" aria-hidden="true">
-                <NxProductIcon :id="product.id" />
-              </span>
-              <span>
-                <span class="nx-nav-dropdown__name">{{ product.name }}</span>
-                <span class="nx-nav-dropdown__desc">{{ product.description }}</span>
-              </span>
-            </a>
-            <a href="/products" class="nx-nav-dropdown__all nx-link">
-              See all products <NxArrowIcon />
-            </a>
+            <div class="nx-nav-dropdown__panel-inner">
+              <a
+                v-for="product in navProducts"
+                :key="product.id"
+                :href="product.href"
+                class="nx-nav-dropdown__item"
+              >
+                <span class="nx-nav-dropdown__icon" aria-hidden="true">
+                  <NxProductIcon :id="product.id" />
+                </span>
+                <span>
+                  <span class="nx-nav-dropdown__name">{{ product.name }}</span>
+                  <span class="nx-nav-dropdown__desc">{{ product.description }}</span>
+                </span>
+              </a>
+              <a href="/products" class="nx-nav-dropdown__all nx-link">
+                See all products <NxArrowIcon />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -246,6 +248,25 @@
   .nx-navbar__link.is-active {
     color: var(--nx-orange);
   }
+  /* Draws in from the left on hover, then — since transform-origin flips
+     the instant :hover stops, while the transform itself still animates —
+     retracts out toward the right on leave instead of just reversing. */
+  .nx-navbar__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1.5px;
+    background: var(--nx-orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+  }
+  .nx-navbar__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 
   .nx-nav-dropdown {
     position: relative;
@@ -259,23 +280,26 @@
     transform: rotate(180deg);
   }
 
+  /* The outer panel's hit-box sits flush against the trigger (top: 100%,
+     no gap) — the old `calc(100% + 10px)` left a dead 10px strip between
+     button and card that belonged to neither element's :hover footprint,
+     so moving the mouse straight down into the list closed the dropdown
+     before it arrived. The 10px of visual breathing room moves to
+     `padding-top` here instead, and the actual card (background/border/
+     shadow) lives on .nx-nav-dropdown__panel-inner below — keeps the same
+     look while making the hoverable area continuous. */
   .nx-nav-dropdown__panel {
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     left: 50%;
-    transform: translate(-50%, -8px);
+    transform: translateX(-50%);
     width: 340px;
-    background: var(--nx-surface);
-    border: 1px solid var(--nx-line);
-    border-radius: 12px;
-    padding: 12px;
-    box-shadow: 0 16px 40px rgba(23, 23, 23, 0.1);
+    padding-top: 10px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition:
       opacity 250ms ease,
-      transform 250ms ease,
       visibility 250ms;
   }
   .nx-nav-dropdown:hover .nx-nav-dropdown__panel,
@@ -283,7 +307,20 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translate(-50%, 0);
+  }
+
+  .nx-nav-dropdown__panel-inner {
+    background: var(--nx-surface);
+    border: 1px solid var(--nx-line);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 16px 40px rgba(23, 23, 23, 0.1);
+    transform: translateY(-8px);
+    transition: transform 250ms ease;
+  }
+  .nx-nav-dropdown:hover .nx-nav-dropdown__panel-inner,
+  .nx-nav-dropdown:focus-within .nx-nav-dropdown__panel-inner {
+    transform: translateY(0);
   }
 
   .nx-nav-dropdown__item {
