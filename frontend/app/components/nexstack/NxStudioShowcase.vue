@@ -277,6 +277,7 @@
   .nx-studio__explore {
     margin-top: 24px;
     display: inline-flex;
+    align-self: flex-start;
   }
 
   .nx-studio__note {

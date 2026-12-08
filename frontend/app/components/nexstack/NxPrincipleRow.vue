@@ -24,7 +24,6 @@
   }
   .nx-principle-row:first-child {
     border-top: none;
-    padding-top: 0;
   }
 
   .nx-principle-row__icon {

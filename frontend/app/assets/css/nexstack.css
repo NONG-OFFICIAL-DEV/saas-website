@@ -190,6 +190,11 @@
 .nx-mask-line {
   display: block;
   overflow: hidden;
+  /* Headlines using this often set line-height: 1 — without this, the
+     clipping box is sized exactly to that tight line box and shaves off
+     descenders (g, p, y) on letters near the bottom of the line. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 .nx-mask-line__inner {
   display: block;
