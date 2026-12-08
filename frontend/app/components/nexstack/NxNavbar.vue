@@ -148,9 +148,10 @@
 
   withDefaults(defineProps<{ ctaLabel?: string; ctaHref?: string }>(), {
     ctaLabel: 'Get started',
-    // /get-started was removed — Pricing is the real surviving page a
-    // "Get started" CTA should land on now.
-    ctaHref: '/pricing'
+    // /get-started and /pricing were both removed — this points at the
+    // same in-page section the hero's primary button uses, since there's
+    // no standalone signup/pricing page left.
+    ctaHref: '/#products'
   })
 
   // "Future Products" is a placeholder, not a real navigable product — the

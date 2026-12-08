@@ -190,7 +190,6 @@
     { to: '/', key: 'menu.home' },
     { to: '/products', key: 'menu.products' },
     { to: '/solutions', key: 'menu.solutions' },
-    { to: '/pricing', key: 'menu.pricing' },
     { to: '/about', key: 'menu.about' },
     { to: '/contact', key: 'menu.contact' }
   ]

@@ -30,7 +30,6 @@
     "products": "Products",
     "solutions": "Solutions",
     "view_all_solutions": "All Solutions",
-    "pricing": "Pricing",
     "resources": "Resources",
     "about": "About",
     "contact": "Contact"
@@ -46,7 +45,6 @@
     "learn_more": "Learn more",
     "view_products": "View Products",
     "chat_telegram": "Chat on Telegram",
-    "log_in": "Log in",
     "start_free_trial": "Start Free Trial",
     "start_free": "Start free",
     "get_started": "Get started",
@@ -240,16 +238,6 @@
     "products_tag": "Recommended for you",
     "products_title": "The product built for this"
   },
-  "pricing_hub": {
-    "tag": "Pricing",
-    "title": "Simple pricing for your business",
-    "sub": "Choose the product and plan that fits the way you work.",
-    "compare_title": "{product} — Compare features",
-    "compare_sub": "See exactly what's included in each plan.",
-    "row_users": "Users",
-    "row_storage": "Storage",
-    "row_orders": "Monthly orders"
-  },
   "testimonials": {
     "eyebrow": "What business owners say",
     "title": "Real businesses, real results"
@@ -409,13 +397,6 @@
     "start_over": "Choose a different product",
     "generic_error": "Something went wrong. Please try again.",
     "unknown_product": "We don't have a guided setup for that product yet."
-  },
-  "login_page": {
-    "tag": "Log In",
-    "title": "Which product do you want to log into?",
-    "sub": "Each product is its own app with its own account — pick yours below.",
-    "choose": "Log in to {name}",
-    "no_products": "No products are available to log into yet."
   },
   "contact_page": {
     "tag": "Contact",

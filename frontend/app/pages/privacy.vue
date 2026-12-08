@@ -1,71 +1,82 @@
 <template>
-  <div class="legal-page">
-    <div class="legal-inner">
-      <NuxtLinkLocale to="/" class="back-link">
-        <Icon name="mdi-arrow-left" size="16" />
-        {{ t('button.back_to_home') }}
-      </NuxtLinkLocale>
+  <div class="nx-page nx-legal-page">
+    <NxNavbar />
 
-      <div class="legal-header">
-        <div class="legal-icon">
-          <Icon name="mdi-shield-lock-outline" size="28" />
+    <main>
+      <section class="nx-section nx-legal">
+        <div class="nx-container nx-legal__grid">
+          <aside class="nx-legal__toc">
+            <a href="/" class="nx-legal__back">
+              <NxArrowIcon class="nx-legal__back-icon" />
+              Back to home
+            </a>
+            <p class="nx-mono nx-mono--accent nx-legal__toc-label">On this page</p>
+            <ol class="nx-legal__toc-list">
+              <li v-for="(section, i) in privacySections" :key="i">
+                <a :href="`#privacy-${i}`">{{ t(section.title) }}</a>
+              </li>
+            </ol>
+          </aside>
+
+          <div class="nx-legal__content">
+            <p class="nx-mono nx-mono--accent">Privacy policy</p>
+            <h1 class="nx-legal__title">Privacy Policy</h1>
+            <p class="nx-mono nx-legal__date">
+              {{ t('legal.last_updated') }}: {{ t('legal.privacy.updated') }}
+            </p>
+
+            <div class="nx-legal__body">
+              <div
+                v-for="(section, i) in privacySections"
+                :id="`privacy-${i}`"
+                :key="i"
+                class="nx-legal__item"
+              >
+                <h2>{{ i + 1 }}. {{ t(section.title) }}</h2>
+                <p v-for="(para, j) in section.paragraphs" :key="j">{{ t(para) }}</p>
+
+                <ul v-if="section.bullets" class="nx-legal__bullets">
+                  <li v-for="(b, k) in section.bullets" :key="k">{{ t(b) }}</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="nx-legal__footer">
+              <p>
+                {{ t('legal.questions') }}
+                <a href="https://t.me/Nong_Phloeut" target="_blank" rel="noopener" class="nx-link">
+                  support@nextstack.app
+                </a>
+              </p>
+              <a href="/terms" class="nx-link">{{ t('button.view_terms_of_service') }} <NxArrowIcon /></a>
+            </div>
+          </div>
         </div>
-        <h1 class="legal-title">{{ t('common.privacy_policy') }}</h1>
-        <p class="legal-date">
-          {{ t('legal.last_updated') }}: {{ t('legal.privacy.updated') }}
-        </p>
-      </div>
+      </section>
+    </main>
 
-      <div class="legal-toc">
-        <p class="toc-label">{{ t('legal.toc') }}</p>
-        <ol class="toc-list">
-          <li v-for="(section, i) in privacySections" :key="i">
-            <a :href="`#privacy-${i}`">{{ t(section.title) }}</a>
-          </li>
-        </ol>
-      </div>
-
-      <div class="legal-body">
-        <div
-          v-for="(section, i) in privacySections"
-          :key="i"
-          :id="`privacy-${i}`"
-          class="legal-section"
-        >
-          <h2>{{ i + 1 }}. {{ t(section.title) }}</h2>
-          <p v-for="(para, j) in section.paragraphs" :key="j">{{ t(para) }}</p>
-
-          <!-- Bullet list for data types section -->
-          <ul v-if="section.bullets" class="legal-bullets">
-            <li v-for="(b, k) in section.bullets" :key="k">{{ t(b) }}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="legal-footer">
-        <p>
-          {{ t('legal.questions') }}
-          <a
-            href="https://t.me/Nong_Phloeut"
-            target="_blank"
-            rel="noopener"
-            class="link-primary"
-          >
-            support@nextstack.app
-          </a>
-        </p>
-        <NuxtLinkLocale to="/terms" class="link-primary">
-          {{ t('button.view_terms_of_service') }} →
-        </NuxtLinkLocale>
-      </div>
-    </div>
+    <NxFooter />
   </div>
 </template>
 
 <script setup lang="ts">
   definePageMeta({ layout: false })
 
+  useHead({
+    link: [
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+      }
+    ]
+  })
+
   const { t } = useI18n()
+
+  useSeoMeta({
+    title: 'Privacy Policy — Nexstack',
+    description: 'How Nexstack collects, uses, and protects your information.'
+  })
 
   const privacySections = [
     {
@@ -106,137 +117,120 @@
 </script>
 
 <style scoped>
-  .legal-page {
-    padding: 60px 24px 80px;
-    min-height: 100vh;
-  }
-  .legal-inner {
-    max-width: 700px;
-    margin: 0 auto;
+  .nx-legal {
+    padding-top: 56px;
+    border-top: none;
   }
 
-  .back-link {
+  .nx-legal__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.8fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .nx-legal__toc {
+    position: sticky;
+    top: 96px;
+  }
+  .nx-legal__back {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.84rem;
-    color: var(--primary);
-    text-decoration: none;
+    gap: 8px;
     margin-bottom: 40px;
     font-weight: 600;
-    opacity: 0.8;
-    transition: opacity var(--duration-fast) var(--ease-out-quart);
+    color: var(--nx-ink);
+    text-decoration: none;
   }
-  .back-link:hover {
-    opacity: 1;
+  .nx-legal__back-icon {
+    transform: rotate(180deg);
   }
-
-  .legal-header {
-    margin-bottom: 36px;
+  .nx-legal__toc-label {
+    margin: 0 0 16px;
   }
-  .legal-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: var(--radius-md);
-    background: color-mix(in srgb, var(--primary) 8%, transparent);
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-  }
-  .legal-title {
-    font-size: var(--text-h1);
-    font-weight: var(--text-h1--font-weight);
-    letter-spacing: var(--text-h1--letter-spacing);
-    line-height: var(--text-h1--line-height);
-    margin-bottom: 8px;
-  }
-  .legal-date {
-    font-size: 0.82rem;
-    opacity: 0.42;
+  .nx-legal__toc-list {
+    list-style: none;
     margin: 0;
-  }
-
-  .legal-toc {
-    background: color-mix(in srgb, var(--foreground) 3%, transparent);
-    border: 1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
-    border-radius: var(--radius-md);
-    padding: 18px 22px;
-    margin-bottom: 44px;
-  }
-  .toc-label {
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.4;
-    margin: 0 0 10px;
-  }
-  .toc-list {
-    margin: 0;
-    padding-left: 18px;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 10px;
+    border-left: 1px solid var(--nx-line);
   }
-  .toc-list li a {
-    font-size: 0.84rem;
-    color: var(--primary);
+  .nx-legal__toc-list a {
+    display: block;
+    padding: 2px 0 2px 16px;
+    font-size: 14px;
+    color: var(--nx-mute);
     text-decoration: none;
-    font-weight: 600;
+    transition: color 200ms ease;
   }
-  .toc-list li a:hover {
-    text-decoration: underline;
+  .nx-legal__toc-list a:hover {
+    color: var(--nx-orange);
   }
 
-  .legal-section {
-    margin-bottom: 40px;
-    scroll-margin-top: 24px;
+  .nx-legal__title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 10px 0 12px;
   }
-  .legal-section h2 {
-    font-size: 1.05rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-    color: var(--foreground);
+  .nx-legal__date {
+    margin: 0 0 56px;
   }
-  .legal-section p {
-    font-size: 0.9rem;
-    line-height: 1.85;
-    color: color-mix(in srgb, var(--foreground) 70%, transparent);
-    margin-bottom: 10px;
+
+  .nx-legal__item {
+    padding: 32px 0;
+    border-top: 1px solid var(--nx-line);
+    scroll-margin-top: 96px;
   }
-  .legal-bullets {
+  .nx-legal__item:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+  .nx-legal__item h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+  }
+  .nx-legal__item p {
+    margin: 0 0 12px;
+    max-width: 68ch;
+  }
+  .nx-legal__item p:last-child {
+    margin-bottom: 0;
+  }
+
+  .nx-legal__bullets {
+    margin: 12px 0 0;
     padding-left: 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 8px;
   }
-  .legal-bullets li {
-    font-size: 0.88rem;
-    line-height: 1.7;
-    color: color-mix(in srgb, var(--foreground) 68%, transparent);
+  .nx-legal__bullets li {
+    max-width: 64ch;
   }
 
-  .legal-footer {
-    margin-top: 60px;
-    padding-top: 24px;
-    border-top: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  .nx-legal__footer {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--nx-line);
     display: flex;
-    justify-content: space-between;
-    align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    font-size: 0.84rem;
-    color: color-mix(in srgb, var(--foreground) 50%, transparent);
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
-  .link-primary {
-    color: var(--primary);
-    font-weight: 700;
-    text-decoration: none;
+  .nx-legal__footer p {
+    margin: 0;
+    color: var(--nx-mute);
   }
-  .link-primary:hover {
-    text-decoration: underline;
+
+  @media (max-width: 860px) {
+    .nx-legal__grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .nx-legal__toc {
+      position: static;
+    }
   }
 </style>

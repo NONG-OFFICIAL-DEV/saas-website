@@ -113,10 +113,7 @@
           <Switch :model-value="isDark" @update:model-value="toggleTheme" />
         </div>
 
-        <NuxtLinkLocale to="/login" class="drawer-login" @click="close">
-          {{ t('button.log_in') }}
-        </NuxtLinkLocale>
-        <NuxtLinkLocale to="/pricing" class="drawer-cta" @click="close">
+        <NuxtLinkLocale to="/products" class="drawer-cta" @click="close">
           {{ t('button.get_started') }}
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -260,18 +257,6 @@
   }
   .drawer-view-all {
     color: var(--primary);
-    font-weight: 700;
-  }
-  .drawer-login {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 16px 20px 0;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-    color: var(--foreground);
-    text-decoration: none;
     font-weight: 700;
   }
   .drawer-divider {

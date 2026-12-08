@@ -1,7 +1,7 @@
 // app/composables/useNavSections.ts
 import type { NavSection } from '~/types'
 
-// Drives the "Platform ▼ / Solutions ▼ / Pricing / Resources / About" nav
+// Drives the "Platform ▼ / Solutions ▼ / Resources / About" nav
 // structure from real CMS data (products, solutions) instead of a hardcoded
 // list — adding a new product or solution just means a new row in the CMS,
 // no nav code changes. Shared by the desktop mega-menu and the mobile drawer
@@ -45,12 +45,6 @@ export function useNavSections() {
       })),
       viewAllLabel: t('menu.view_all_solutions'),
       viewAllTo: '/solutions'
-    },
-    {
-      key: 'pricing',
-      type: 'link',
-      label: t('menu.pricing'),
-      to: '/pricing'
     },
     {
       key: 'resources',

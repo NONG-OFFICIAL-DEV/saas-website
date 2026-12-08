@@ -4,7 +4,7 @@
       <RevealOnScroll v-if="!productMeta" as="div" class="unknown-state text-center">
         <Icon name="mdi-compass-off-outline" size="44" />
         <p class="section-sub">{{ t('onboarding.unknown_product') }}</p>
-        <Button as="NuxtLink" to="/pricing">{{ t('onboarding.start_over') }}</Button>
+        <Button as="NuxtLink" to="/products">{{ t('onboarding.start_over') }}</Button>
       </RevealOnScroll>
 
       <template v-else>

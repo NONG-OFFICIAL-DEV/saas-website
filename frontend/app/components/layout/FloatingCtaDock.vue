@@ -12,7 +12,7 @@
         <span class="dock-label">{{ t('button.chat_telegram') }}</span>
       </a>
       <NuxtLinkLocale
-        to="/pricing"
+        to="/products"
         class="dock-btn dock-btn--demo"
         :aria-label="t('button.start_free_trial')"
       >

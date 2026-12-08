@@ -94,16 +94,7 @@
         <!-- Auth actions -->
         <Button
           as="NuxtLink"
-          to="/login"
-          variant="ghost"
-          size="sm"
-          class="hidden md:flex"
-        >
-          {{ t("button.log_in") }}
-        </Button>
-        <Button
-          as="NuxtLink"
-          to="/pricing"
+          to="/products"
           size="sm"
           class="cta-nav-btn hidden md:flex px-5"
         >
