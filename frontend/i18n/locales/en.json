@@ -256,55 +256,6 @@
     "faq_tag": "FAQ",
     "faq_title": "Frequently asked questions"
   },
-  "auth": {
-    "register": {
-      "step1_label": "Choose plan",
-      "tab_business": "Business info",
-      "tab_account": "Account info",
-      "first_name": "First name",
-      "first_name_placeholder": "e.g. Sokha",
-      "last_name": "Last name",
-      "last_name_placeholder": "e.g. Chan",
-      "pick_plan_title": "Choose your plan",
-      "pick_plan_sub": "You can upgrade or change your plan anytime after signing up.",
-      "pw_strength": {
-        "weak": "Weak",
-        "fair": "Fair",
-        "good": "Good",
-        "strong": "Strong"
-      },
-      "logo": "Store Logo",
-      "store_name": "Store name",
-      "store_name_placeholder": "e.g. My Coffee Shop",
-      "business": "Business type",
-      "address": "Address (optional)",
-      "address_placeholder": "e.g. Phnom Penh, Cambodia",
-      "phone": "Phone number",
-      "phone_placeholder": "097 xx xxx xxx",
-      "email": "Email address",
-      "email_placeholder": "you{'@'}example.com",
-      "password": "Password",
-      "password_placeholder": "Min. 8 characters",
-      "confirm_password": "Confirm password",
-      "confirm_password_placeholder": "Repeat password",
-      "free": "Free",
-      "agree_prefix": "I agree to the",
-      "and": "and",
-      "secure_note": "Your data is encrypted and never shared with third parties",
-      "already": "Already have an account?",
-      "currency": "Currency",
-      "currency_hint": "What currency will your store use?"
-    },
-    "validation": {
-      "required": "This field is required",
-      "email": "Please enter a valid email",
-      "min8": "Minimum 8 characters",
-      "pw_match": "Passwords do not match",
-      "agree": "You must agree to the terms",
-      "phone_invalid": "Enter a valid phone number (e.g. 0123456789)",
-      "phone_max": "Phone number must not exceed 10 digits"
-    }
-  },
   "legal": {
     "last_updated": "Last updated",
     "toc": "Table of contents",
@@ -378,25 +329,6 @@
         "p1": "We may update this Privacy Policy from time to time. We will notify you of significant changes via email or an in-app notice at least 14 days before they take effect. Continued use of the Service after the effective date constitutes acceptance of the updated policy."
       }
     }
-  },
-  "onboarding": {
-    "step_business": "Business info",
-    "step_owner": "Your account",
-    "title": "Set up your {name}",
-    "sub": "This only takes a minute — we'll create your account directly inside {name}.",
-    "business_name": "Business name",
-    "business_name_placeholder": "e.g. Golden Spoon Restaurant",
-    "business_type": "Business type",
-    "back": "Back",
-    "next": "Continue",
-    "submit": "Create my account",
-    "submitting": "Setting things up…",
-    "success_title": "Your {name} is ready!",
-    "success_sub": "Log in with the email and password you just created to start setting things up.",
-    "go_to_login": "Go to {name} login",
-    "start_over": "Choose a different product",
-    "generic_error": "Something went wrong. Please try again.",
-    "unknown_product": "We don't have a guided setup for that product yet."
   },
   "contact_page": {
     "tag": "Contact",

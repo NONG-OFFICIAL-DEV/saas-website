@@ -97,6 +97,7 @@
   import { Alert, AlertDescription } from '~/components/ui/alert'
   import { Badge } from '~/components/ui/badge'
   import { Button } from '~/components/ui/button'
+  import { getTrialLink } from '~/config/productTrials'
   import type { PosPlan, BillingCycle } from '~/types'
 
   const { t, locale } = useI18n()
@@ -148,9 +149,12 @@
     return posPlanBullets(plan, locale.value)
   }
 
-  const localePath = useLocalePath()
+  // The in-house onboarding wizard was removed — hands off straight to
+  // Smart Store's own external register page instead, same as every other
+  // non-onboardable product.
   function goToRegister() {
-    navigateTo(localePath('/onboarding/nexstack-pos'))
+    const link = getTrialLink('nexstack-pos')
+    if ('href' in link) window.open(link.href, '_blank', 'noopener')
   }
 
   // Awaited (not onMounted) so live pricing is present in the server-rendered
