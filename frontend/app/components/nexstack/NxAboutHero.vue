@@ -65,6 +65,13 @@
   .nx-about-hero__accent {
     color: var(--nx-orange);
   }
+  /* Khmer-only: "experience" + "digital" is one compound phrase but Khmer
+     has no spaces to hint that to the browser's line-breaker, so at
+     narrow widths it was splitting mid-word. English doesn't have this
+     problem (it's allowed to wrap normally here). */
+  [lang='km'] .nx-about-hero__accent {
+    white-space: nowrap;
+  }
 
   .nx-about-hero__panel {
     display: grid;

@@ -28,9 +28,11 @@
   .nx-lang-switch {
     display: inline-flex;
     align-items: stretch;
+    gap: 2px;
     border: 1px solid var(--nx-ink);
-    border-radius: 8px;
-    overflow: hidden;
+    border-radius: 10px;
+    padding: 4px;
+    box-sizing: border-box;
     flex-shrink: 0;
   }
 
@@ -38,9 +40,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+    height: 36px;
     padding: 0 14px;
+    border-radius: 6px;
+    box-sizing: border-box;
     font-family: var(--nx-font-mono);
     font-size: 13px;
     font-weight: 600;
@@ -50,9 +53,6 @@
     transition:
       background-color 200ms ease,
       color 200ms ease;
-  }
-  .nx-lang-switch__option + .nx-lang-switch__option {
-    border-left: 1px solid var(--nx-ink);
   }
   .nx-lang-switch__option:hover {
     background: var(--nx-tint);

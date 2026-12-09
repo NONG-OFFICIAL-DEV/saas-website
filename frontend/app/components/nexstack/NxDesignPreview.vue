@@ -1,17 +1,17 @@
 <template>
-  <NxBrowserFrame label="Design file · example data">
+  <NxBrowserFrame :label="t('solutions.preview.design_file_label')">
     <div class="nx-design-preview">
       <div class="nx-design-preview__chips">
-        <span class="nx-design-preview__chip">Wireframes</span>
-        <span class="nx-design-preview__chip">High-fidelity UI</span>
-        <span class="nx-design-preview__chip">Clickable prototype</span>
+        <span class="nx-design-preview__chip">{{ t('solutions.preview.wireframes') }}</span>
+        <span class="nx-design-preview__chip">{{ t('solutions.preview.high_fidelity_ui') }}</span>
+        <span class="nx-design-preview__chip">{{ t('solutions.preview.clickable_prototype') }}</span>
       </div>
 
       <svg
         class="nx-design-preview__flow nx-scroll-x"
         viewBox="0 0 640 160"
         role="img"
-        aria-label="Three linked wireframes — website, mobile app and SaaS dashboard — connected by a dashed prototype flow"
+        :aria-label="t('solutions.preview.flow_svg_aria')"
       >
         <g fill="none" stroke="var(--nx-ink)" stroke-width="1.5">
           <rect x="16" y="20" width="160" height="120" rx="6" />
@@ -39,13 +39,13 @@
 
       <div class="nx-design-preview__system">
         <div class="nx-design-preview__panel">
-          <p class="nx-mono">Type scale</p>
+          <p class="nx-mono">{{ t('solutions.preview.type_scale') }}</p>
           <p class="nx-design-preview__type nx-design-preview__type--lg">Aa</p>
           <p class="nx-design-preview__type nx-design-preview__type--md">Aa</p>
           <p class="nx-design-preview__type nx-design-preview__type--sm">Aa</p>
         </div>
         <div class="nx-design-preview__panel">
-          <p class="nx-mono">Colour</p>
+          <p class="nx-mono">{{ t('solutions.preview.colour') }}</p>
           <div class="nx-design-preview__swatches">
             <span class="nx-design-preview__swatch" style="background: var(--nx-ink)" />
             <span class="nx-design-preview__swatch" style="background: var(--nx-orange)" />
@@ -53,12 +53,12 @@
           </div>
         </div>
         <div class="nx-design-preview__panel">
-          <p class="nx-mono">Components</p>
-          <span class="nx-btn nx-btn--primary nx-design-preview__mini-btn">Button</span>
-          <span class="nx-design-preview__mini-input">Input field</span>
+          <p class="nx-mono">{{ t('solutions.preview.components') }}</p>
+          <span class="nx-btn nx-btn--primary nx-design-preview__mini-btn">{{ t('solutions.preview.button') }}</span>
+          <span class="nx-design-preview__mini-input">{{ t('solutions.preview.input_field') }}</span>
         </div>
         <div class="nx-design-preview__panel">
-          <p class="nx-mono">Spacing scale</p>
+          <p class="nx-mono">{{ t('solutions.preview.spacing_scale') }}</p>
           <div class="nx-design-preview__spacing">
             <span v-for="n in 4" :key="n" :style="{ width: n * 10 + 'px' }" />
           </div>
@@ -68,7 +68,9 @@
   </NxBrowserFrame>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-design-preview {

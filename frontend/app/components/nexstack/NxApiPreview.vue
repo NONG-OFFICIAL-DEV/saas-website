@@ -17,24 +17,26 @@
     </NxTerminalFrame>
 
     <div class="nx-api-preview__status-list">
-      <p class="nx-mono nx-api-preview__status-title">Integration status</p>
+      <p class="nx-mono nx-api-preview__status-title">{{ t('solutions.preview.integration_status') }}</p>
       <div class="nx-api-preview__row">
-        <span>Payments</span>
-        <span class="nx-api-preview__chip">Live</span>
+        <span>{{ t('solutions.preview.payments') }}</span>
+        <span class="nx-api-preview__chip">{{ t('solutions.preview.live') }}</span>
       </div>
       <div class="nx-api-preview__row">
-        <span>Accounting</span>
-        <span class="nx-api-preview__chip">Synced</span>
+        <span>{{ t('solutions.preview.accounting') }}</span>
+        <span class="nx-api-preview__chip">{{ t('solutions.preview.synced') }}</span>
       </div>
       <div class="nx-api-preview__row">
-        <span>Messaging</span>
-        <span class="nx-api-preview__chip">Synced</span>
+        <span>{{ t('solutions.preview.messaging') }}</span>
+        <span class="nx-api-preview__chip">{{ t('solutions.preview.synced') }}</span>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-api-preview {

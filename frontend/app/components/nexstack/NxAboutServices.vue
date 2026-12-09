@@ -82,7 +82,7 @@
   .nx-about-services__intro {
     max-width: 32ch;
     margin: 0;
-    text-align: right;
+    text-align: left;
   }
 
   .nx-about-services__rows {

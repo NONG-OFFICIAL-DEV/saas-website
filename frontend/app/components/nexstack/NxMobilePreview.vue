@@ -2,32 +2,40 @@
   <div class="nx-mobile-preview">
     <NxPhoneFrame class="nx-mobile-preview__phone">
       <p class="nx-mono">iOS</p>
-      <p class="nx-mobile-preview__title">Your bookings</p>
+      <p class="nx-mobile-preview__title">{{ t('solutions.preview.your_bookings') }}</p>
       <div class="nx-mobile-preview__row" v-for="n in 2" :key="n">
         <span class="nx-mobile-preview__row-thumb" />
         <span class="nx-mobile-preview__row-copy">
-          <strong>[Portrait session]</strong>
-          <span>10:30 · Studio B</span>
+          <strong>{{ t('solutions.preview.portrait_session_bracket') }}</strong>
+          <span>{{ t('solutions.preview.booking_time_meta') }}</span>
         </span>
       </div>
       <button type="button" class="nx-btn nx-btn--primary nx-mobile-preview__cta">
-        New booking
+        {{ t('solutions.preview.new_booking') }}
       </button>
     </NxPhoneFrame>
 
     <NxPhoneFrame class="nx-mobile-preview__phone nx-mobile-preview__phone--offset">
       <p class="nx-mono">Android</p>
-      <p class="nx-mobile-preview__title">Booking detail</p>
+      <p class="nx-mobile-preview__title">{{ t('solutions.preview.booking_detail') }}</p>
       <div class="nx-mobile-preview__detail">
-        <span class="nx-mobile-preview__detail-row"><strong>Client</strong> [NAME]</span>
-        <span class="nx-mobile-preview__detail-row"><strong>Service</strong> Portrait session</span>
-        <span class="nx-mobile-preview__detail-row"><strong>Time</strong> 10:30 · Studio B</span>
+        <span class="nx-mobile-preview__detail-row"
+          ><strong>{{ t('solutions.preview.client_label') }}</strong> {{ t('solutions.preview.name_bracket') }}</span
+        >
+        <span class="nx-mobile-preview__detail-row"
+          ><strong>{{ t('solutions.preview.service_label') }}</strong> {{ t('solutions.preview.portrait_session') }}</span
+        >
+        <span class="nx-mobile-preview__detail-row"
+          ><strong>{{ t('solutions.preview.time_label') }}</strong> {{ t('solutions.preview.booking_time_meta') }}</span
+        >
       </div>
     </NxPhoneFrame>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-mobile-preview {

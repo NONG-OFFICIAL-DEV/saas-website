@@ -255,10 +255,14 @@
    — Latin-locale pages are completely unaffected since none of this
    matches outside [lang="km"]. */
 [lang='km'] {
+  /* Latin font first: Kantumruy Pro has full Latin coverage too, so
+     listing it first would make brand names/numbers render in its Latin
+     glyphs instead of Inter. Per-character fallback still sends actual
+     Khmer characters to Kantumruy Pro since Inter has no Khmer glyphs. */
   font-family:
+    'Inter',
     'Kantumruy Pro',
     'Kantumruy Pro Fallback',
-    'Inter',
     sans-serif;
 }
 
@@ -325,11 +329,28 @@
 
 @media (min-width: 0px) {
   /* Khmer glyphs run both taller and wider than Latin at the same
-     font-size — the Home hero's clamp() is tuned for Latin headline
-     lengths, so it's dialed back a step under Khmer to avoid overflow at
-     narrow widths. */
+     font-size — every hero's clamp() below is tuned for Latin headline
+     lengths, so each is dialed back (~70% of its Latin size) under Khmer
+     to avoid overflow at narrow widths. Each page's hero has its own
+     uniquely-named `__title` class (no shared base class to hook one
+     rule onto), so every one needs its own override here. */
   [lang='km'] .nx-hero__title,
   [lang='km'] .nx-hero-title {
     font-size: clamp(2.5rem, 6.2vw, 6rem) !important;
+  }
+  [lang='km'] .nx-about-hero__title {
+    font-size: clamp(2.1rem, 5.6vw, 5.75rem) !important;
+  }
+  [lang='km'] .nx-products-hero__title {
+    font-size: clamp(2.2rem, 5.9vw, 5.9rem) !important;
+  }
+  [lang='km'] .nx-contact-hero__title {
+    font-size: clamp(2.2rem, 6vw, 6.1rem) !important;
+  }
+  [lang='km'] .nx-solutions-hero__title {
+    font-size: clamp(2.5rem, 7.3vw, 7.3rem) !important;
+  }
+  [lang='km'] .nx-resources-hero__title {
+    font-size: clamp(2.1rem, 5.6vw, 5.5rem) !important;
   }
 }

@@ -3,28 +3,30 @@
     <NxTerminalFrame class="nx-cloud-preview__terminal">
       <p><span class="nx-cloud-preview__prompt">$</span> docker compose up</p>
       <p><span class="nx-cloud-preview__prompt">$</span> git push origin main</p>
-      <p class="nx-cloud-preview__dim">→ pipeline running…</p>
+      <p class="nx-cloud-preview__dim">{{ t('solutions.preview.pipeline_running') }}</p>
     </NxTerminalFrame>
 
     <div class="nx-cloud-preview__status">
-      <p class="nx-mono nx-cloud-preview__status-title">Pipeline status</p>
+      <p class="nx-mono nx-cloud-preview__status-title">{{ t('solutions.preview.pipeline_status') }}</p>
       <div class="nx-cloud-preview__row">
-        <span>Build</span>
-        <span class="nx-cloud-preview__chip is-done">Passed</span>
+        <span>{{ t('solutions.preview.build') }}</span>
+        <span class="nx-cloud-preview__chip is-done">{{ t('solutions.preview.passed') }}</span>
       </div>
       <div class="nx-cloud-preview__row">
-        <span>Test</span>
-        <span class="nx-cloud-preview__chip is-done">Passed</span>
+        <span>{{ t('solutions.preview.test') }}</span>
+        <span class="nx-cloud-preview__chip is-done">{{ t('solutions.preview.passed') }}</span>
       </div>
       <div class="nx-cloud-preview__row">
-        <span>Deploy</span>
-        <span class="nx-cloud-preview__chip is-running">Running</span>
+        <span>{{ t('solutions.preview.deploy') }}</span>
+        <span class="nx-cloud-preview__chip is-running">{{ t('solutions.preview.running') }}</span>
       </div>
     </div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-cloud-preview {

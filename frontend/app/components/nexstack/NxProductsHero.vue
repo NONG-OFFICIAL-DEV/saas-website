@@ -6,7 +6,8 @@
           {{ t('products.hero.eyebrow') }}
         </p>
         <h1 class="nx-products-hero__title nx-hero-anim" style="animation-delay: 120ms">
-          {{ t('products.hero.title_main') }}
+          <span class="nx-products-hero__title-word">{{ t('products.hero.title_main_word') }}</span>
+          {{ t('products.hero.title_main_rest') }}
           <span class="nx-products-hero__accent">{{ t('products.hero.title_accent') }}</span>
         </h1>
       </div>
@@ -152,6 +153,13 @@
   }
   .nx-products-hero__accent {
     color: var(--nx-orange);
+  }
+  /* Khmer-only: "tool" + "digital" is one compound phrase but Khmer has no
+     spaces to hint that to the browser's line-breaker, so at narrow
+     widths it was splitting mid-word. English doesn't have this problem
+     (it's allowed to wrap normally here). */
+  [lang='km'] .nx-products-hero__title-word {
+    white-space: nowrap;
   }
 
   .nx-products-hero__aside {

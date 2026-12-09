@@ -1,33 +1,33 @@
 <template>
   <NxBrowserFrame>
     <div class="nx-software-preview">
-      <aside class="nx-software-preview__sidebar" aria-label="Example system navigation">
+      <aside class="nx-software-preview__sidebar" :aria-label="t('solutions.preview.software_nav_aria')">
         <span
           v-for="item in navItems"
-          :key="item"
+          :key="item.key"
           class="nx-software-preview__nav-item"
-          :class="{ 'is-active': item === 'CRM' }"
-          >{{ item }}</span
+          :class="{ 'is-active': item.key === 'crm' }"
+          >{{ item.acronym ? item.label : t(item.label) }}</span
         >
       </aside>
 
       <div class="nx-software-preview__main">
         <div class="nx-software-preview__pipeline">
-          <div v-for="col in pipeline" :key="col.title" class="nx-software-preview__column">
-            <p class="nx-mono">{{ col.title }}</p>
+          <div v-for="col in pipeline" :key="col.titleKey" class="nx-software-preview__column">
+            <p class="nx-mono">{{ t(col.titleKey) }}</p>
             <div v-for="n in col.count" :key="n" class="nx-software-preview__card" />
           </div>
         </div>
 
         <div class="nx-software-preview__automation">
-          <p class="nx-mono nx-software-preview__automation-label">Automation</p>
+          <p class="nx-mono nx-software-preview__automation-label">{{ t('solutions.preview.automation_label') }}</p>
           <div class="nx-software-preview__chain">
-            <span class="nx-software-preview__chain-step">New booking</span>
+            <span class="nx-software-preview__chain-step">{{ t('solutions.preview.new_booking') }}</span>
             <span class="nx-software-preview__chain-arrow">→</span>
-            <span class="nx-software-preview__chain-step">Send confirmation</span>
+            <span class="nx-software-preview__chain-step">{{ t('solutions.preview.send_confirmation') }}</span>
             <span class="nx-software-preview__chain-arrow">→</span>
             <span class="nx-software-preview__chain-step nx-software-preview__chain-step--accent"
-              >Update CRM</span
+              >{{ t('solutions.preview.update_crm') }}</span
             >
           </div>
         </div>
@@ -37,11 +37,21 @@
 </template>
 
 <script setup lang="ts">
-  const navItems = ['CRM', 'ERP', 'POS', 'Bookings', 'Automations']
+  const { t } = useI18n()
+
+  // CRM/ERP/POS are universal acronyms, left untranslated; the rest are
+  // real UI labels.
+  const navItems = [
+    { key: 'crm', label: 'CRM', acronym: true },
+    { key: 'erp', label: 'ERP', acronym: true },
+    { key: 'pos', label: 'POS', acronym: true },
+    { key: 'bookings', label: 'solutions.preview.nav_bookings' },
+    { key: 'automations', label: 'solutions.preview.nav_automations' }
+  ]
   const pipeline = [
-    { title: 'Lead', count: 2 },
-    { title: 'Proposal', count: 1 },
-    { title: 'Won', count: 1 }
+    { titleKey: 'solutions.preview.pipeline_lead', count: 2 },
+    { titleKey: 'solutions.preview.pipeline_proposal', count: 1 },
+    { titleKey: 'solutions.preview.pipeline_won', count: 1 }
   ]
 </script>
 

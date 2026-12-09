@@ -53,11 +53,22 @@
    element, so it would otherwise win over anything set higher up on
    <html> regardless of that ancestor selector's specificity. Selector
    specificity here (type + attribute + class) is what makes this win over
-   plain `.nx-page` for the variable's value on this same element. */
+   plain `.nx-page` for the variable's value on this same element.
+
+   Latin font listed FIRST, Kantumruy Pro second: CSS font-family fallback
+   is resolved per-character, not per-language, so whichever font is first
+   in the list and HAS a glyph for a given character wins. Kantumruy Pro
+   does ship full Latin coverage, so putting it first (as an earlier
+   version of this rule did) made brand names/numbers/English copy render
+   in Kantumruy Pro's Latin glyphs too, instead of staying in
+   Manrope/Inter. With the Latin font first, Latin characters keep using
+   it (Manrope/Inter have the glyph), and only actual Khmer characters
+   (which Manrope/Inter can't render at all) fall through to Kantumruy
+   Pro — correctly mixing both scripts within the same string. */
 html[lang='km'] .nx-page {
-  --nx-font-heading: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'Manrope', sans-serif;
-  --nx-font-body: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'Inter', sans-serif;
-  --nx-font-mono: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'JetBrains Mono', monospace;
+  --nx-font-heading: 'Manrope', 'Kantumruy Pro', 'Kantumruy Pro Fallback', sans-serif;
+  --nx-font-body: 'Inter', 'Kantumruy Pro', 'Kantumruy Pro Fallback', sans-serif;
+  --nx-font-mono: 'JetBrains Mono', 'Kantumruy Pro', 'Kantumruy Pro Fallback', monospace;
 }
 
 .nx-page h1,
