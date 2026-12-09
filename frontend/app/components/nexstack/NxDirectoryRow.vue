@@ -13,22 +13,22 @@
 
     <div class="nx-directory-row__copy">
       <h3 class="nx-directory-row__name">{{ product.name }}</h3>
-      <p class="nx-directory-row__desc">{{ product.description }}</p>
+      <p class="nx-directory-row__desc">{{ t(product.description) }}</p>
     </div>
 
     <span class="nx-mono nx-directory-row__categories">
-      {{ product.categories.map((c) => categoryLabels[c]).join(' · ') }}
+      {{ product.categories.map((c) => t(categoryLabels[c])).join(' · ') }}
     </span>
 
     <span
       class="nx-directory-row__status"
       :class="product.status === 'coming-soon' ? 'is-neutral' : 'is-available'"
     >
-      {{ statusLabels[product.status] }}
+      {{ t(statusLabels[product.status]) }}
     </span>
 
-    <a :href="product.href" class="nx-link nx-directory-row__link" :tabindex="visible ? 0 : -1">
-      Explore <NxArrowIcon />
+    <a :href="localePath(product.href)" class="nx-link nx-directory-row__link" :tabindex="visible ? 0 : -1">
+      {{ t('products.common.explore') }} <NxArrowIcon />
     </a>
   </li>
 </template>
@@ -36,6 +36,9 @@
 <script setup lang="ts">
   import type { Product } from '~/config/products'
   import { categoryLabels, statusLabels } from '~/config/products'
+
+  const { t } = useI18n()
+  const localePath = useLocalePath()
 
   defineProps<{
     product: Product
@@ -108,7 +111,7 @@
 
   .nx-directory-row__categories {
     flex-shrink: 0;
-    width: 180px;
+    min-width: 180px;
   }
 
   .nx-directory-row__status {

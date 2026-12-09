@@ -2,22 +2,24 @@
   <section class="nx-section nx-about-cta">
     <div class="nx-container nx-about-cta__grid nx-reveal">
       <h2 class="nx-about-cta__title">
-        <span class="nx-about-cta__line">Have an idea?</span>
-        <span class="nx-about-cta__line nx-about-cta__accent">Let's build it.</span>
+        <span class="nx-about-cta__line">{{ t('about.cta.title_line1') }}</span>
+        <span class="nx-about-cta__line nx-about-cta__accent">{{ t('about.cta.title_line2') }}</span>
       </h2>
 
       <div class="nx-about-cta__side">
         <p class="nx-about-cta__lead">
-          Tell me what you have in mind. I'll reply with a few questions and a simple next step.
+          {{ t('about.cta.lead') }}
         </p>
-        <a href="/contact" class="nx-btn nx-btn--primary">Start a conversation <NxArrowIcon /></a>
-        <p class="nx-mono nx-about-cta__email">[Your email]</p>
+        <a href="/contact" class="nx-btn nx-btn--primary">{{ t('about.cta.button') }} <NxArrowIcon /></a>
+        <p class="nx-mono nx-about-cta__email">{{ t('about.cta.email_placeholder') }}</p>
       </div>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-about-cta.nx-section {

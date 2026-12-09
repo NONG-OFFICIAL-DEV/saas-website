@@ -2,14 +2,14 @@
   <section class="nx-section nx-faq">
     <div class="nx-container nx-faq__grid">
       <div class="nx-reveal">
-        <span class="nx-mono nx-mono--accent">FAQ</span>
-        <h2 class="nx-faq__title">Quick answers.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('contact.faq.eyebrow') }}</span>
+        <h2 class="nx-faq__title">{{ t('contact.faq.title') }}</h2>
       </div>
 
       <div class="nx-faq__list nx-reveal">
         <div
           v-for="(item, index) in items"
-          :key="item.q"
+          :key="item.qKey"
           class="nx-faq__item"
           :class="{ 'is-open': openIndex === index }"
         >
@@ -21,7 +21,7 @@
               :aria-controls="`nx-faq-panel-${index}`"
               @click="toggle(index)"
             >
-              {{ item.q }}
+              {{ t(item.qKey) }}
               <span class="nx-faq__icon" aria-hidden="true">+</span>
             </button>
           </h3>
@@ -32,7 +32,7 @@
             :aria-labelledby="`nx-faq-q-${index}`"
           >
             <div class="nx-faq__panel-inner">
-              <p>{{ item.a }}</p>
+              <p>{{ t(item.aKey) }}</p>
             </div>
           </div>
         </div>
@@ -44,19 +44,12 @@
 <script setup lang="ts">
   import { ref } from 'vue'
 
+  const { t } = useI18n()
+
   const items = [
-    {
-      q: 'What types of projects do you work on?',
-      a: 'Business and portfolio websites, online stores, landing pages, custom business systems, mobile apps and UI/UX design. If it doesn\'t fit neatly, send it anyway.'
-    },
-    {
-      q: 'How do we get started?',
-      a: "Send the form or message me on Telegram. I reply with a few questions, then share a simple plan with scope, timeline and cost. Nothing starts until you're happy with it."
-    },
-    {
-      q: 'Do you provide ongoing support?',
-      a: '[CONFIRM: your support options]'
-    }
+    { qKey: 'contact.faq.q1_question', aKey: 'contact.faq.q1_answer' },
+    { qKey: 'contact.faq.q2_question', aKey: 'contact.faq.q2_answer' },
+    { qKey: 'contact.faq.q3_question', aKey: 'contact.faq.q3_answer' }
   ]
 
   const openIndex = ref<number | null>(null)

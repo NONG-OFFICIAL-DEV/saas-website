@@ -1,6 +1,6 @@
 <template>
   <div class="nx-process-tabs">
-    <div class="nx-process-tabs__row" aria-label="Development process steps">
+    <div class="nx-process-tabs__row" :aria-label="t('solutions.process.tabs_aria_label')">
       <button
         v-for="(step, index) in steps"
         :key="step.number"
@@ -17,76 +17,74 @@
 
     <div class="nx-process-tabs__panel">
       <div class="nx-process-tabs__copy">
-        <span class="nx-mono">Step {{ active.number }}</span>
+        <span class="nx-mono">{{ t('solutions.process.step_label') }} {{ active.number }}</span>
         <h3 class="nx-process-tabs__headline">{{ active.headline }}</h3>
         <p class="nx-process-tabs__paragraph">{{ active.paragraph }}</p>
       </div>
       <div class="nx-process-tabs__deliverables">
-        <span class="nx-mono nx-process-tabs__deliverables-label">What you get</span>
+        <span class="nx-mono nx-process-tabs__deliverables-label">{{ t('solutions.process.deliverables_label') }}</span>
         <NxFeatureList :items="active.deliverables.map((label) => ({ title: label }))" />
       </div>
     </div>
 
-    <p class="nx-mono nx-process-tabs__note">Typical time: [CONFIRM]</p>
+    <p class="nx-mono nx-process-tabs__note">{{ t('solutions.process.note') }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
 
-  const steps = [
+  const { t } = useI18n()
+
+  const steps = computed(() => [
     {
       number: '01',
-      title: 'Discover',
-      headline: 'A workshop on your goals, users and constraints.',
-      paragraph:
-        'We start by understanding what you need and why — your goals, your users, and any technical or business constraints we have to design around.',
+      title: t('solutions.process.step1_title'),
+      headline: t('solutions.process.step1_headline'),
+      paragraph: t('solutions.process.step1_paragraph'),
       deliverables: [
-        'Goals and scope document',
-        'User and system review',
-        'Project plan with timeline and estimate'
+        t('solutions.process.step1_deliverable1'),
+        t('solutions.process.step1_deliverable2'),
+        t('solutions.process.step1_deliverable3')
       ]
     },
     {
       number: '02',
-      title: 'Design',
-      headline: 'Structure, interface and a clickable prototype.',
-      paragraph:
-        'We map the structure, design the interface, and put together a clickable prototype you can react to before any code is written.',
+      title: t('solutions.process.step2_title'),
+      headline: t('solutions.process.step2_headline'),
+      paragraph: t('solutions.process.step2_paragraph'),
       deliverables: [
-        'Wireframes and user flows',
-        'High-fidelity screens',
-        'Clickable prototype and design system'
+        t('solutions.process.step2_deliverable1'),
+        t('solutions.process.step2_deliverable2'),
+        t('solutions.process.step2_deliverable3')
       ]
     },
     {
       number: '03',
-      title: 'Develop',
-      headline: 'Built in short cycles, shown every step.',
-      paragraph:
-        'We build in short cycles and show progress every step of the way — nothing disappears into a black box until launch day.',
+      title: t('solutions.process.step3_title'),
+      headline: t('solutions.process.step3_headline'),
+      paragraph: t('solutions.process.step3_paragraph'),
       deliverables: [
-        'Working builds you can review',
-        'Tested code in your repository',
-        'Integrations and APIs connected'
+        t('solutions.process.step3_deliverable1'),
+        t('solutions.process.step3_deliverable2'),
+        t('solutions.process.step3_deliverable3')
       ]
     },
     {
       number: '04',
-      title: 'Deploy',
-      headline: 'Hosting, pipelines, monitoring, launch and handover.',
-      paragraph:
-        'We set up hosting and deployment pipelines, launch the project, and hand everything over with monitoring and documentation in place.',
+      title: t('solutions.process.step4_title'),
+      headline: t('solutions.process.step4_headline'),
+      paragraph: t('solutions.process.step4_paragraph'),
       deliverables: [
-        'Production deployment',
-        'Monitoring and backups',
-        'Documentation and team handover'
+        t('solutions.process.step4_deliverable1'),
+        t('solutions.process.step4_deliverable2'),
+        t('solutions.process.step4_deliverable3')
       ]
     }
-  ]
+  ])
 
   const activeIndex = ref(0)
-  const active = computed(() => steps[activeIndex.value]!)
+  const active = computed(() => steps.value[activeIndex.value]!)
 </script>
 
 <style scoped>

@@ -3,21 +3,21 @@
     <div class="nx-container nx-products-hero__top">
       <div class="nx-products-hero__copy">
         <p class="nx-mono nx-mono--accent nx-products-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-          ALL PRODUCTS · SOFTWARE BY NEXSTACK
+          {{ t('products.hero.eyebrow') }}
         </p>
         <h1 class="nx-products-hero__title nx-hero-anim" style="animation-delay: 120ms">
-          Digital tools for the way businesses <span class="nx-products-hero__accent">work.</span>
+          {{ t('products.hero.title_main') }}
+          <span class="nx-products-hero__accent">{{ t('products.hero.title_accent') }}</span>
         </h1>
       </div>
 
       <div class="nx-products-hero__aside nx-hero-anim" style="animation-delay: 240ms">
         <p class="nx-products-hero__lead">
-          Explore our growing collection of thoughtfully designed software products, built to
-          simplify operations and help businesses move forward.
+          {{ t('products.hero.lead') }}
         </p>
         <div class="nx-products-hero__actions">
-          <a href="#directory" class="nx-btn nx-btn--primary">Browse products ↓</a>
-          <a href="#featured" class="nx-btn nx-btn--outline">See featured</a>
+          <a href="#directory" class="nx-btn nx-btn--primary">{{ t('products.hero.cta_browse') }}</a>
+          <a href="#featured" class="nx-btn nx-btn--outline">{{ t('products.hero.cta_featured') }}</a>
         </div>
       </div>
     </div>
@@ -28,25 +28,25 @@
           <div class="nx-hero-store">
             <aside class="nx-hero-store__sidebar">
               <span
-                v-for="item in ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']"
+                v-for="item in navItems"
                 :key="item"
                 class="nx-hero-store__nav-item"
                 :class="{ 'is-active': item === 'Dashboard' }"
-                >{{ item }}</span
+                >{{ t(navItemLabelKeys[item] ?? '') }}</span
               >
             </aside>
             <div class="nx-hero-store__main">
               <div class="nx-hero-store__kpis">
                 <div class="nx-hero-store__kpi">
-                  <span class="nx-mono">Revenue</span>
+                  <span class="nx-mono">{{ t('products.common.kpi_revenue') }}</span>
                   <strong>$6,480</strong>
                 </div>
                 <div class="nx-hero-store__kpi">
-                  <span class="nx-mono">Orders</span>
+                  <span class="nx-mono">{{ t('products.common.nav_orders') }}</span>
                   <strong>312</strong>
                 </div>
                 <div class="nx-hero-store__kpi">
-                  <span class="nx-mono">Low stock</span>
+                  <span class="nx-mono">{{ t('products.common.kpi_low_stock') }}</span>
                   <strong>3</strong>
                 </div>
               </div>
@@ -59,8 +59,8 @@
           <div class="nx-hero-studio nx-scroll-x">
             <div class="nx-hero-studio__row nx-hero-studio__row--head">
               <span />
-              <span v-for="day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']" :key="day" class="nx-mono">{{
-                day
+              <span v-for="day in days" :key="day" class="nx-mono">{{
+                t(dayLabelKeys[day] ?? '')
               }}</span>
             </div>
             <div v-for="time in ['09:00', '11:00', '14:00']" :key="time" class="nx-hero-studio__row">
@@ -80,26 +80,53 @@
             <p class="nx-mono">Golden Hour Café</p>
             <div class="nx-hero-menu__chips">
               <span
-                v-for="chip in ['Coffee', 'Pastries']"
+                v-for="chip in menuChips"
                 :key="chip"
                 class="nx-hero-menu__chip"
                 :class="{ 'is-active': chip === 'Coffee' }"
-                >{{ chip }}</span
+                >{{ t(menuChipLabelKeys[chip] ?? '') }}</span
               >
             </div>
             <button type="button" class="nx-btn nx-btn--primary nx-hero-menu__cta">
-              View order · 2 items
+              {{ t('products.common.view_order_cta') }}
             </button>
           </div>
         </NxPhoneFrame>
       </div>
 
-      <p class="nx-mono nx-products-hero__caption">Interface preview · example data</p>
+      <p class="nx-mono nx-products-hero__caption">{{ t('products.hero.caption') }}</p>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+
+  const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
+  const navItemLabelKeys: Record<string, string> = {
+    Dashboard: 'products.common.nav_dashboard',
+    Sales: 'products.common.nav_sales',
+    Orders: 'products.common.nav_orders',
+    Inventory: 'products.common.nav_inventory',
+    Customers: 'products.common.nav_customers',
+    Staff: 'products.common.nav_staff'
+  }
+
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+  const dayLabelKeys: Record<string, string> = {
+    Mon: 'products.common.day_mon',
+    Tue: 'products.common.day_tue',
+    Wed: 'products.common.day_wed',
+    Thu: 'products.common.day_thu',
+    Fri: 'products.common.day_fri'
+  }
+
+  const menuChips = ['Coffee', 'Pastries']
+  const menuChipLabelKeys: Record<string, string> = {
+    Coffee: 'products.hero.menu_chip_coffee',
+    Pastries: 'products.hero.menu_chip_pastries'
+  }
+</script>
 
 <style scoped>
   .nx-products-hero {
@@ -198,7 +225,7 @@
     min-width: 640px;
   }
   .nx-hero-store__sidebar {
-    width: 150px;
+    min-width: 150px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;

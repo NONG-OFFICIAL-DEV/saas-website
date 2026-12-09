@@ -2,15 +2,15 @@
   <section class="nx-section nx-email-signup">
     <div class="nx-container nx-email-signup__inner nx-reveal">
       <div>
-        <h2 class="nx-email-signup__title">Get new posts by email.</h2>
+        <h2 class="nx-email-signup__title">{{ t('resources.email_signup.title') }}</h2>
         <p class="nx-email-signup__lead">
-          One short email when I publish something new. No spam, and you can leave at any time.
+          {{ t('resources.email_signup.lead') }}
         </p>
       </div>
 
       <form class="nx-email-signup__form" novalidate @submit.prevent="onSubmit">
         <label class="nx-email-signup__field">
-          <span class="nx-mono">Email address</span>
+          <span class="nx-mono">{{ t('resources.email_signup.field_label') }}</span>
           <input
             v-model="email"
             type="email"
@@ -22,11 +22,11 @@
           />
         </label>
         <button type="submit" class="nx-btn nx-btn--primary" :disabled="status === 'loading'">
-          {{ status === 'loading' ? 'Subscribing…' : 'Subscribe' }}
+          {{ status === 'loading' ? t('resources.email_signup.submitting') : t('resources.email_signup.submit') }}
         </button>
 
         <p v-if="status === 'success'" class="nx-email-signup__note is-success" role="status">
-          You're subscribed — thanks for reading.
+          {{ t('resources.email_signup.success') }}
         </p>
         <p v-else-if="status === 'error'" class="nx-email-signup__note is-error" role="alert">
           {{ errorMessage }}
@@ -39,6 +39,8 @@
 <script setup lang="ts">
   import { newsletterSubscribeSchema, type NewsletterSubscribeResult } from '#shared/utils/resourcesSchema'
 
+  const { t } = useI18n()
+
   const email = ref('')
   const status = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
   const errorMessage = ref('')
@@ -47,7 +49,7 @@
     const parsed = newsletterSubscribeSchema.safeParse({ email: email.value })
     if (!parsed.success) {
       status.value = 'error'
-      errorMessage.value = parsed.error.issues[0]?.message ?? 'Please enter a valid email address.'
+      errorMessage.value = parsed.error.issues[0]?.message ?? t('resources.email_signup.invalid_email')
       return
     }
 
@@ -66,7 +68,7 @@
       }
     } catch {
       status.value = 'error'
-      errorMessage.value = 'Something went wrong. Please try again.'
+      errorMessage.value = t('resources.email_signup.generic_error')
     }
   }
 </script>

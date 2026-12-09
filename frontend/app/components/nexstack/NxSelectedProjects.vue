@@ -2,30 +2,34 @@
   <section class="nx-section nx-selected-projects">
     <div class="nx-container">
       <div class="nx-reveal">
-        <span class="nx-mono nx-mono--accent">Selected projects</span>
-        <h2 class="nx-selected-projects__title">Work we are proud to ship.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('solutions.projects.eyebrow') }}</span>
+        <h2 class="nx-selected-projects__title">{{ t('solutions.projects.title') }}</h2>
       </div>
 
       <div class="nx-reveal">
         <NxProjectRow
           title="Smart Store"
-          :chips="['Nexstack product', 'Software', 'POS']"
+          :chips="[
+            t('solutions.projects.chip_nexstack_product'),
+            t('solutions.projects.smart_store_chip_software'),
+            t('solutions.projects.smart_store_chip_pos')
+          ]"
           href="/#store"
         >
           <template #preview>
             <NxBrowserFrame>
               <div class="nx-selected-projects__kpis">
                 <div class="nx-selected-projects__kpi">
-                  <span class="nx-mono">Revenue</span>
-                  <strong>[AMOUNT]</strong>
+                  <span class="nx-mono">{{ t('solutions.projects.kpi_revenue') }}</span>
+                  <strong>{{ t('solutions.projects.kpi_amount_placeholder') }}</strong>
                 </div>
                 <div class="nx-selected-projects__kpi">
-                  <span class="nx-mono">Orders</span>
-                  <strong>[COUNT]</strong>
+                  <span class="nx-mono">{{ t('solutions.projects.kpi_orders') }}</span>
+                  <strong>{{ t('solutions.projects.kpi_count_placeholder') }}</strong>
                 </div>
                 <div class="nx-selected-projects__kpi">
-                  <span class="nx-mono">Low stock</span>
-                  <strong>[COUNT]</strong>
+                  <span class="nx-mono">{{ t('solutions.projects.kpi_low_stock') }}</span>
+                  <strong>{{ t('solutions.projects.kpi_count_placeholder') }}</strong>
                 </div>
               </div>
             </NxBrowserFrame>
@@ -34,26 +38,30 @@
 
         <NxProjectRow
           title="Menu"
-          :chips="['Nexstack product', 'Web', 'QR system']"
+          :chips="[
+            t('solutions.projects.chip_nexstack_product'),
+            t('solutions.projects.menu_chip_web'),
+            t('solutions.projects.menu_chip_qr_system')
+          ]"
           href="#menu"
           reverse
         >
           <template #preview>
             <div class="nx-selected-projects__menu">
               <NxPhoneFrame class="nx-selected-projects__menu-phone">
-                <p class="nx-mono">[CAFÉ NAME]</p>
+                <p class="nx-mono">{{ t('solutions.projects.menu_cafe_name_placeholder') }}</p>
                 <div class="nx-selected-projects__menu-row">
                   <span class="nx-selected-projects__menu-thumb" />
-                  <span>[Item name] · [PRICE]</span>
+                  <span>{{ t('solutions.projects.menu_item_placeholder') }}</span>
                 </div>
                 <div class="nx-selected-projects__menu-row">
                   <span class="nx-selected-projects__menu-thumb" />
-                  <span>[Item name] · [PRICE]</span>
+                  <span>{{ t('solutions.projects.menu_item_placeholder') }}</span>
                 </div>
               </NxPhoneFrame>
               <div class="nx-selected-projects__editor">
-                <p class="nx-mono">Editor</p>
-                <span class="nx-selected-projects__editor-chip">Live in 1 second</span>
+                <p class="nx-mono">{{ t('solutions.projects.menu_editor_label') }}</p>
+                <span class="nx-selected-projects__editor-chip">{{ t('solutions.projects.menu_live_chip') }}</span>
               </div>
             </div>
           </template>
@@ -61,7 +69,11 @@
 
         <NxProjectRow
           title="Photo Studio"
-          :chips="['Nexstack product', 'Booking', 'Design']"
+          :chips="[
+            t('solutions.projects.chip_nexstack_product'),
+            t('solutions.projects.photo_studio_chip_booking'),
+            t('solutions.projects.photo_studio_chip_design')
+          ]"
           href="/#studio"
         >
           <template #preview>
@@ -71,7 +83,7 @@
                 :key="day"
                 class="nx-selected-projects__cal-day"
               >
-                <span class="nx-mono">{{ day }}</span>
+                <span class="nx-mono">{{ t(`solutions.projects.day_${day.toLowerCase()}`) }}</span>
                 <span
                   class="nx-selected-projects__cal-slot"
                   :class="{ 'is-booked': day === 'Wed' }"
@@ -88,7 +100,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-selected-projects__title {

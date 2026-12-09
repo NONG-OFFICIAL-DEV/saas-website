@@ -1,32 +1,31 @@
 <template>
   <section class="nx-section nx-about-approach">
     <div class="nx-container">
-      <span class="nx-mono nx-mono--accent nx-reveal">My approach</span>
-      <h2 class="nx-about-approach__title nx-reveal">Understand. Build. Deliver.</h2>
+      <span class="nx-mono nx-mono--accent nx-reveal">{{ t('about.approach.eyebrow') }}</span>
+      <h2 class="nx-about-approach__title nx-reveal">{{ t('about.approach.title') }}</h2>
       <NxTimeline class="nx-about-approach__timeline nx-reveal" :steps="steps" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   const steps = [
     {
       number: '01',
-      title: 'Understand',
-      description:
-        'We talk first. I learn your goals, your customers and what success looks like, then agree a simple plan.'
+      title: t('about.approach.step1_title'),
+      description: t('about.approach.step1_description')
     },
     {
       number: '02',
-      title: 'Build',
-      description:
-        'I design and develop in small steps and show you real progress along the way, so there are no surprises.'
+      title: t('about.approach.step2_title'),
+      description: t('about.approach.step2_description')
     },
     {
       number: '03',
-      title: 'Deliver',
-      description:
-        'I launch it, make sure it works, and walk you through everything so you can use it with confidence.'
+      title: t('about.approach.step3_title'),
+      description: t('about.approach.step3_description')
     }
   ]
 </script>

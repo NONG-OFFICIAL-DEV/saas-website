@@ -2,30 +2,30 @@
   <section id="studio" class="nx-section nx-studio">
     <div class="nx-container">
       <div class="nx-studio__head nx-reveal">
-        <span class="nx-mono nx-mono--accent">Photo Studio · Studios and photographers</span>
+        <span class="nx-mono nx-mono--accent">{{ t('home.studio_showcase.eyebrow') }}</span>
         <h2 class="nx-studio__title">
-          <span>Every booking.</span>
-          <span>Every client.</span>
-          <span>One calendar.</span>
+          <span>{{ t('home.studio_showcase.title_line1') }}</span>
+          <span>{{ t('home.studio_showcase.title_line2') }}</span>
+          <span>{{ t('home.studio_showcase.title_line3') }}</span>
         </h2>
       </div>
 
       <div class="nx-studio__grid-layout">
         <div ref="frameEl" class="nx-studio__frame nx-reveal">
-          <p class="nx-mono nx-studio__frame-title">Studio schedule</p>
+          <p class="nx-mono nx-studio__frame-title">{{ t('home.studio_showcase.schedule_title') }}</p>
           <div class="nx-scroll-x">
             <div class="nx-studio__table">
               <div class="nx-studio__row nx-studio__row--head">
                 <span class="nx-studio__time-col" aria-hidden="true" />
-                <span v-for="day in days" :key="day" class="nx-mono">{{ day }}</span>
+                <span v-for="day in days" :key="day.key" class="nx-mono">{{ day.label }}</span>
               </div>
               <div v-for="(time, timeIndex) in times" :key="time" class="nx-studio__row">
                 <span class="nx-mono nx-studio__time-col">{{ time }}</span>
                 <span
                   v-for="(day, dayIndex) in days"
-                  :key="day + time"
+                  :key="day.key + time"
                   class="nx-studio__slot"
-                  :class="[slotClass(day, time), { 'is-shown': isRevealed }]"
+                  :class="[slotClass(day.key, time), { 'is-shown': isRevealed }]"
                   :style="{ transitionDelay: slotDelay(timeIndex, dayIndex) + 'ms' }"
                 />
               </div>
@@ -37,30 +37,29 @@
           <div class="nx-studio__client-card">
             <span class="nx-studio__client-avatar" aria-hidden="true" />
             <div>
-              <strong>Maya Chen</strong>
-              <p class="nx-mono">Portrait session · Dec 12</p>
+              <strong>{{ t('home.studio_showcase.client_name') }}</strong>
+              <p class="nx-mono">{{ t('home.studio_showcase.client_meta') }}</p>
             </div>
           </div>
 
           <p class="nx-studio__lead">
-            Every booking, every client and every room in one shared calendar — so nothing gets
-            double-booked and nothing falls through the cracks.
+            {{ t('home.studio_showcase.lead') }}
           </p>
 
           <NxFeatureList
             :items="[
-              { title: 'Online booking' },
-              { title: 'Customer records' },
-              { title: 'Studio and room schedule' }
+              { title: t('home.studio_showcase.feature_1') },
+              { title: t('home.studio_showcase.feature_2') },
+              { title: t('home.studio_showcase.feature_3') }
             ]"
           />
 
           <a href="#studio" class="nx-link nx-studio__explore"
-            >Explore product <NxArrowIcon
+            >{{ t('home.studio_showcase.explore') }} <NxArrowIcon
           /></a>
 
           <p class="nx-mono nx-studio__note">
-            Feature lists are working copy. Confirm against each product before launch.
+            {{ t('home.studio_showcase.note') }}
           </p>
         </div>
       </div>
@@ -69,29 +68,37 @@
 </template>
 
 <script setup lang="ts">
-  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+  const { t } = useI18n()
+
+  const days = [
+    { key: 'mon', label: t('home.studio_showcase.day_mon') },
+    { key: 'tue', label: t('home.studio_showcase.day_tue') },
+    { key: 'wed', label: t('home.studio_showcase.day_wed') },
+    { key: 'thu', label: t('home.studio_showcase.day_thu') },
+    { key: 'fri', label: t('home.studio_showcase.day_fri') }
+  ]
   const times = ['09:00', '11:00', '14:00']
 
   const schedule: Record<string, 'free' | 'booked' | 'new'> = {
-    'Mon-09:00': 'booked',
-    'Mon-11:00': 'free',
-    'Mon-14:00': 'booked',
-    'Tue-09:00': 'free',
-    'Tue-11:00': 'booked',
-    'Tue-14:00': 'new',
-    'Wed-09:00': 'booked',
-    'Wed-11:00': 'booked',
-    'Wed-14:00': 'free',
-    'Thu-09:00': 'free',
-    'Thu-11:00': 'free',
-    'Thu-14:00': 'booked',
-    'Fri-09:00': 'booked',
-    'Fri-11:00': 'free',
-    'Fri-14:00': 'free'
+    'mon-09:00': 'booked',
+    'mon-11:00': 'free',
+    'mon-14:00': 'booked',
+    'tue-09:00': 'free',
+    'tue-11:00': 'booked',
+    'tue-14:00': 'new',
+    'wed-09:00': 'booked',
+    'wed-11:00': 'booked',
+    'wed-14:00': 'free',
+    'thu-09:00': 'free',
+    'thu-11:00': 'free',
+    'thu-14:00': 'booked',
+    'fri-09:00': 'booked',
+    'fri-11:00': 'free',
+    'fri-14:00': 'free'
   }
 
-  function slotClass(day: string, time: string) {
-    const status = schedule[`${day}-${time}`] ?? 'free'
+  function slotClass(dayKey: string, time: string) {
+    const status = schedule[`${dayKey}-${time}`] ?? 'free'
     return `is-${status}`
   }
 

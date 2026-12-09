@@ -7,19 +7,21 @@
       </svg>
     </span>
 
-    <h3 class="nx-form-success__title">Thank you. Inquiry received.</h3>
+    <h3 class="nx-form-success__title">{{ t('contact.form.success_title') }}</h3>
     <p class="nx-form-success__lead">
-      I'll read it carefully and reply to <strong>{{ email }}</strong> [reply time]. In the
-      meantime, feel free to message me on Telegram.
+      {{ t('contact.form.success_lead_before') }} <strong>{{ email }}</strong>
+      {{ t('contact.form.success_lead_after') }}
     </p>
 
     <button type="button" class="nx-btn nx-btn--outline" @click="$emit('reset')">
-      Send another inquiry
+      {{ t('contact.form.success_reset_cta') }}
     </button>
   </div>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{ email: string }>()
   defineEmits<{ reset: [] }>()
 </script>

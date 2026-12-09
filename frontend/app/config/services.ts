@@ -18,21 +18,25 @@ export interface NexstackService {
   layout: 'left' | 'right' | 'stacked'
 }
 
+// Every string field below (category/name/tileDescription/detailParagraph/
+// subServices) is an i18n KEY, not display text — consumers (NxServicesOverview.vue,
+// pages/solutions/index.vue, NxInquiryForm.vue) must run it through t() before
+// rendering. Keep these in sync with the `solutions.services_data.*` keys in
+// i18n/locales/{en,km}.json.
 export const services: NexstackService[] = [
   {
     id: 'web',
     number: '01',
-    category: 'WEB',
-    name: 'Website development',
-    tileDescription: 'Marketing sites, storefronts and content-managed websites built to convert.',
-    detailParagraph:
-      'We design and build fast, maintainable websites — from marketing sites to full e-commerce storefronts — with content you can manage yourself after launch.',
+    category: 'solutions.services_data.web.category',
+    name: 'solutions.services_data.web.name',
+    tileDescription: 'solutions.services_data.web.tile_description',
+    detailParagraph: 'solutions.services_data.web.detail_paragraph',
     subServices: [
-      'Business websites',
-      'Corporate websites',
-      'E-commerce websites',
-      'Landing pages',
-      'CMS development'
+      'solutions.services_data.web.sub_service_1',
+      'solutions.services_data.web.sub_service_2',
+      'solutions.services_data.web.sub_service_3',
+      'solutions.services_data.web.sub_service_4',
+      'solutions.services_data.web.sub_service_5'
     ],
     tileSpan: 7,
     layout: 'left'
@@ -40,17 +44,16 @@ export const services: NexstackService[] = [
   {
     id: 'software',
     number: '02',
-    category: 'SOFTWARE',
-    name: 'Software and system development',
-    tileDescription: 'Custom systems that match how your business actually runs.',
-    detailParagraph:
-      'We build custom software for the exact way your business operates — from CRMs and ERPs to POS systems, booking tools, and the automations that connect them.',
+    category: 'solutions.services_data.software.category',
+    name: 'solutions.services_data.software.name',
+    tileDescription: 'solutions.services_data.software.tile_description',
+    detailParagraph: 'solutions.services_data.software.detail_paragraph',
     subServices: [
-      'Custom business systems',
-      'ERP and CRM',
-      'POS systems',
-      'Booking management',
-      'Workflow automation'
+      'solutions.services_data.software.sub_service_1',
+      'solutions.services_data.software.sub_service_2',
+      'solutions.services_data.software.sub_service_3',
+      'solutions.services_data.software.sub_service_4',
+      'solutions.services_data.software.sub_service_5'
     ],
     tileSpan: 5,
     layout: 'right'
@@ -58,16 +61,15 @@ export const services: NexstackService[] = [
   {
     id: 'mobile',
     number: '03',
-    category: 'MOBILE',
-    name: 'Mobile app development',
-    tileDescription: 'Native and cross-platform apps connected to the systems behind them.',
-    detailParagraph:
-      'We build iOS, Android and cross-platform apps, connected to the APIs and systems that power them — one codebase where it makes sense, native where it matters.',
+    category: 'solutions.services_data.mobile.category',
+    name: 'solutions.services_data.mobile.name',
+    tileDescription: 'solutions.services_data.mobile.tile_description',
+    detailParagraph: 'solutions.services_data.mobile.detail_paragraph',
     subServices: [
-      'iOS applications',
-      'Android applications',
-      'Cross-platform applications',
-      'Mobile API integration'
+      'solutions.services_data.mobile.sub_service_1',
+      'solutions.services_data.mobile.sub_service_2',
+      'solutions.services_data.mobile.sub_service_3',
+      'solutions.services_data.mobile.sub_service_4'
     ],
     tileSpan: 5,
     layout: 'left'
@@ -75,17 +77,16 @@ export const services: NexstackService[] = [
   {
     id: 'design',
     number: '04',
-    category: 'DESIGN',
-    name: 'UI/UX and product design',
-    tileDescription: 'Wireframes, interfaces and design systems before a single line of code.',
-    detailParagraph:
-      'We design the product before we build it — wireframes, high-fidelity interfaces, clickable prototypes and the design systems that keep everything consistent as it grows.',
+    category: 'solutions.services_data.design.category',
+    name: 'solutions.services_data.design.name',
+    tileDescription: 'solutions.services_data.design.tile_description',
+    detailParagraph: 'solutions.services_data.design.detail_paragraph',
     subServices: [
-      'Website design',
-      'Mobile app design',
-      'SaaS dashboard design',
-      'Prototyping',
-      'Design systems'
+      'solutions.services_data.design.sub_service_1',
+      'solutions.services_data.design.sub_service_2',
+      'solutions.services_data.design.sub_service_3',
+      'solutions.services_data.design.sub_service_4',
+      'solutions.services_data.design.sub_service_5'
     ],
     tileSpan: 7,
     layout: 'stacked'
@@ -93,16 +94,15 @@ export const services: NexstackService[] = [
   {
     id: 'cloud',
     number: '05',
-    category: 'DEVOPS',
-    name: 'Cloud and DevOps',
-    tileDescription: 'Infrastructure and pipelines that ship safely and scale quietly.',
-    detailParagraph:
-      'We set up the infrastructure, containers and pipelines your product runs on, so every change ships the same safe way, every time.',
+    category: 'solutions.services_data.cloud.category',
+    name: 'solutions.services_data.cloud.name',
+    tileDescription: 'solutions.services_data.cloud.tile_description',
+    detailParagraph: 'solutions.services_data.cloud.detail_paragraph',
     subServices: [
-      'Cloud infrastructure',
-      'Docker deployment',
-      'CI/CD pipelines',
-      'Server configuration'
+      'solutions.services_data.cloud.sub_service_1',
+      'solutions.services_data.cloud.sub_service_2',
+      'solutions.services_data.cloud.sub_service_3',
+      'solutions.services_data.cloud.sub_service_4'
     ],
     tileSpan: 7,
     layout: 'right'
@@ -110,16 +110,15 @@ export const services: NexstackService[] = [
   {
     id: 'api',
     number: '06',
-    category: 'API',
-    name: 'API and system integration',
-    tileDescription: 'APIs and integrations that connect your product to the tools you already use.',
-    detailParagraph:
-      'We build REST APIs and connect your product to the payment providers, accounting tools and third-party services your business already depends on.',
+    category: 'solutions.services_data.api.category',
+    name: 'solutions.services_data.api.name',
+    tileDescription: 'solutions.services_data.api.tile_description',
+    detailParagraph: 'solutions.services_data.api.detail_paragraph',
     subServices: [
-      'REST API development',
-      'Third-party integrations',
-      'Payment integrations',
-      'Business automation'
+      'solutions.services_data.api.sub_service_1',
+      'solutions.services_data.api.sub_service_2',
+      'solutions.services_data.api.sub_service_3',
+      'solutions.services_data.api.sub_service_4'
     ],
     tileSpan: 5,
     layout: 'left'

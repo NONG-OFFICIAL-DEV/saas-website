@@ -3,12 +3,11 @@
     <div class="nx-container">
       <div class="nx-services-overview__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">What we do</span>
-          <h2 class="nx-services-overview__title">Six services. One studio.</h2>
+          <span class="nx-mono nx-mono--accent">{{ t('solutions.services.eyebrow') }}</span>
+          <h2 class="nx-services-overview__title">{{ t('solutions.services.title') }}</h2>
         </div>
         <p class="nx-services-overview__side">
-          From first sketch to a live, maintained product — one team across design,
-          engineering and operations.
+          {{ t('solutions.services.side') }}
         </p>
       </div>
 
@@ -17,9 +16,9 @@
           v-for="service in services"
           :key="service.id"
           :number="service.number"
-          :category="service.category"
-          :name="service.name"
-          :description="service.tileDescription"
+          :category="t(service.category)"
+          :name="t(service.name)"
+          :description="t(service.tileDescription)"
           :href="`#${service.id}`"
           :span="service.tileSpan"
         >
@@ -34,6 +33,8 @@
 
 <script setup lang="ts">
   import { services } from '~/config/services'
+
+  const { t } = useI18n()
 </script>
 
 <style scoped>

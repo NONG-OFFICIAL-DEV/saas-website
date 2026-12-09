@@ -3,28 +3,27 @@
     <div class="nx-container">
       <div class="nx-ecosystem__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">Product ecosystem</span>
+          <span class="nx-mono nx-mono--accent">{{ t('products.ecosystem.eyebrow') }}</span>
           <h2 class="nx-ecosystem__title">
-            <span>Different products.</span>
-            <span>One vision.</span>
+            <span>{{ t('products.ecosystem.title_line1') }}</span>
+            <span>{{ t('products.ecosystem.title_line2') }}</span>
           </h2>
         </div>
         <p class="nx-ecosystem__side">
-          Every Nexstack product stands on its own — but each one shares the same account
-          foundation, the same design language, and the same support team.
+          {{ t('products.ecosystem.side') }}
         </p>
       </div>
 
       <div class="nx-ecosystem__diagram nx-reveal">
         <ul class="nx-ecosystem__nodes">
-          <li v-for="node in nodes" :key="node.label" class="nx-ecosystem__node">
+          <li v-for="node in nodes" :key="node.icon" class="nx-ecosystem__node">
             <div class="nx-ecosystem__box" :class="{ 'is-dashed': node.dashed }">
               <span class="nx-ecosystem__icon" aria-hidden="true">
                 <NxProductIcon :id="node.icon" />
               </span>
-              <strong class="nx-ecosystem__box-name">{{ node.label }}</strong>
-              <span v-if="node.sub" class="nx-mono nx-ecosystem__box-sub">{{ node.sub }}</span>
-              <span v-else class="nx-ecosystem__box-sub">{{ node.tag }}</span>
+              <strong class="nx-ecosystem__box-name">{{ node.labelKey ? t(node.labelKey) : node.label }}</strong>
+              <span v-if="node.subKey" class="nx-mono nx-ecosystem__box-sub">{{ t(node.subKey) }}</span>
+              <span v-else class="nx-ecosystem__box-sub">{{ t(node.tagKey!) }}</span>
             </div>
             <div class="nx-ecosystem__connector" aria-hidden="true">
               <span class="nx-ecosystem__dot" />
@@ -34,31 +33,46 @@
 
         <div class="nx-ecosystem__bar">
           <span class="nx-mono nx-ecosystem__bar-label"
-            >Nexstack platform · shared by every product</span
+            >{{ t('products.ecosystem.bar_label') }}</span
           >
           <div class="nx-ecosystem__bar-items">
-            <span>One account</span>
-            <span>One design language</span>
-            <span>One support team</span>
-            <span class="nx-ecosystem__bar-accent">Built to connect</span>
+            <span>{{ t('products.ecosystem.bar_account') }}</span>
+            <span>{{ t('products.ecosystem.bar_design') }}</span>
+            <span>{{ t('products.ecosystem.bar_support') }}</span>
+            <span class="nx-ecosystem__bar-accent">{{ t('products.ecosystem.bar_connect') }}</span>
           </div>
         </div>
       </div>
 
       <p class="nx-mono nx-ecosystem__note">
-        Shared foundations shown are the product vision. [CONFIRM: which capabilities are shared
-        today]
+        {{ t('products.ecosystem.note') }}
       </p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  const nodes = [
-    { label: 'Smart Store', icon: 'smart-store', tag: 'POS · Inventory' },
-    { label: 'Menu', icon: 'menu', tag: 'QR menus' },
-    { label: 'Photo Studio', icon: 'photo-studio', tag: 'Bookings' },
-    { label: 'Next product', icon: 'future', sub: 'COMING SOON', dashed: true }
+  const { t } = useI18n()
+
+  type EcosystemNode = {
+    label?: string
+    labelKey?: string
+    icon: string
+    tagKey?: string
+    subKey?: string
+    dashed?: boolean
+  }
+
+  const nodes: EcosystemNode[] = [
+    { label: 'Smart Store', icon: 'smart-store', tagKey: 'products.ecosystem.tag_smart_store' },
+    { label: 'Menu', icon: 'menu', tagKey: 'products.ecosystem.tag_menu' },
+    { label: 'Photo Studio', icon: 'photo-studio', tagKey: 'products.ecosystem.tag_photo_studio' },
+    {
+      labelKey: 'products.ecosystem.node_next_product',
+      icon: 'future',
+      subKey: 'products.common.coming_soon',
+      dashed: true
+    }
   ]
 </script>
 

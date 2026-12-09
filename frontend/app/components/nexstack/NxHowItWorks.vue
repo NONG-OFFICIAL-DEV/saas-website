@@ -2,8 +2,8 @@
   <section class="nx-section nx-how">
     <div class="nx-container">
       <div class="nx-how__head nx-reveal">
-        <span class="nx-mono nx-mono--accent">How it works</span>
-        <h2 class="nx-how__title">Three steps. No friction.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('home.how_it_works.eyebrow') }}</span>
+        <h2 class="nx-how__title">{{ t('home.how_it_works.title') }}</h2>
       </div>
 
       <NxTimeline class="nx-reveal" :steps="steps" />
@@ -12,21 +12,23 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   const steps = [
     {
       number: '01',
-      title: 'Discover',
-      description: 'Find the right digital solution for your business.'
+      title: t('home.how_it_works.step1_title'),
+      description: t('home.how_it_works.step1_description')
     },
     {
       number: '02',
-      title: 'Get started',
-      description: 'Set up your workspace and configure your products.'
+      title: t('home.how_it_works.step2_title'),
+      description: t('home.how_it_works.step2_description')
     },
     {
       number: '03',
-      title: 'Grow',
-      description: 'Manage your operations and improve your business.'
+      title: t('home.how_it_works.step3_title'),
+      description: t('home.how_it_works.step3_description')
     }
   ]
 </script>

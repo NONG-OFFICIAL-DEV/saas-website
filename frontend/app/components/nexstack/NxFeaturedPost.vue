@@ -2,10 +2,10 @@
   <div class="nx-featured-post nx-reveal">
     <div class="nx-featured-post__copy">
       <div class="nx-featured-post__chips">
-        <span class="nx-featured-post__chip nx-featured-post__chip--start">Start here</span>
+        <span class="nx-featured-post__chip nx-featured-post__chip--start">{{ t('resources.featured.start_here') }}</span>
         <span class="nx-featured-post__chip">{{ categoryLabel }}</span>
         <span class="nx-mono nx-featured-post__meta"
-          >{{ formattedDate }} · {{ post.readingTime }} min read</span
+          >{{ t('resources.featured.meta', { date: formattedDate, minutes: post.readingTime }) }}</span
         >
       </div>
       <h2 class="nx-featured-post__title">{{ post.title }}</h2>
@@ -18,7 +18,7 @@
         aria-controls="featured-post-panel"
         @click="expanded = !expanded"
       >
-        {{ expanded ? 'Show less' : 'Read more' }}
+        {{ expanded ? t('resources.featured.show_less') : t('resources.featured.read_more') }}
         <span class="nx-featured-post__chevron" :class="{ 'is-open': expanded }" aria-hidden="true">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
             <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
@@ -34,7 +34,7 @@
     </div>
 
     <div class="nx-featured-post__frame">
-      <NxBrowserFrame label="Featured · example data">
+      <NxBrowserFrame :label="t('resources.featured.browser_frame_label')">
         <img v-if="post.cover" :src="post.cover" :alt="post.title" class="nx-featured-post__cover-image" />
         <NxResourceCoverPlaceholder v-else />
       </NxBrowserFrame>
@@ -44,6 +44,8 @@
 
 <script setup lang="ts">
   import { resourceCategoryLabels, type ResourceSummary } from '#shared/utils/resourcesSchema'
+
+  const { t } = useI18n()
 
   const props = defineProps<{ post: ResourceSummary }>()
 

@@ -23,15 +23,16 @@
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
+  const { t } = useI18n()
+
   useSeoMeta({
-    title: "Contact Nexstack — Have a project in mind? Let's make it happen.",
-    description:
-      "Have an idea, need a website, or looking for a developer? I'd love to hear what you're working on."
+    title: () => t('contact.seo_title'),
+    description: () => t('contact.seo_description')
   })
 
   onMounted(() => {

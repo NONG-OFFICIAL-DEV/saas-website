@@ -7,25 +7,27 @@
         </svg>
       </span>
       <div>
-        <span class="nx-mono">04 · Productivity</span>
-        <h3 class="nx-future-row__name">Future Products</h3>
+        <span class="nx-mono">{{ t('products.future.category_line') }}</span>
+        <h3 class="nx-future-row__name">{{ t('products.future.name') }}</h3>
       </div>
-      <span class="nx-future-row__chip">Coming soon</span>
+      <span class="nx-future-row__chip">{{ t('products.common.coming_soon') }}</span>
     </div>
 
-    <p class="nx-future-row__desc">Additional products as they become available.</p>
+    <p class="nx-future-row__desc">{{ t('products.future.description') }}</p>
 
     <div class="nx-future-row__slots">
-      <span class="nx-future-row__slot">Slot 05</span>
-      <span class="nx-future-row__slot">Slot 06</span>
+      <span class="nx-future-row__slot">{{ t('products.future.slot_05') }}</span>
+      <span class="nx-future-row__slot">{{ t('products.future.slot_06') }}</span>
       <a href="/solutions#inquiry" class="nx-future-row__slot nx-future-row__slot--cta">
-        Suggest a tool
+        {{ t('products.future.suggest_cta') }}
       </a>
     </div>
   </article>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-future-row {

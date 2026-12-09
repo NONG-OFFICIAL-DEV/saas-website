@@ -8,7 +8,7 @@
         </svg>
       </span>
       <span class="nx-contact-info__body">
-        <span class="nx-mono nx-contact-info__label">Email</span>
+        <span class="nx-mono nx-contact-info__label">{{ t('contact.info.email_label') }}</span>
         <!-- TODO: replace with the real address once provided -->
         <a href="#" class="nx-contact-info__value nx-contact-info__link">[YOUR EMAIL]</a>
       </span>
@@ -25,7 +25,7 @@
         </svg>
       </span>
       <span class="nx-contact-info__body">
-        <span class="nx-mono nx-contact-info__label">Telegram</span>
+        <span class="nx-mono nx-contact-info__label">{{ t('contact.info.telegram_label') }}</span>
         <span class="nx-contact-info__value">[@YOUR_TELEGRAM]</span>
       </span>
     </li>
@@ -42,8 +42,8 @@
         </svg>
       </span>
       <span class="nx-contact-info__body">
-        <span class="nx-mono nx-contact-info__label">Location</span>
-        <span class="nx-contact-info__value">Phnom Penh, Cambodia</span>
+        <span class="nx-mono nx-contact-info__label">{{ t('contact.info.location_label') }}</span>
+        <span class="nx-contact-info__value">{{ t('contact.info.location_value') }}</span>
       </span>
     </li>
 
@@ -55,17 +55,17 @@
         </svg>
       </span>
       <span class="nx-contact-info__body">
-        <span class="nx-mono nx-contact-info__label">Availability</span>
-        <span class="nx-contact-info__value">[Open for new projects: add your status]</span>
-        <span class="nx-contact-info__note"
-          >Project inquiries welcome. [Typical reply time: add yours]</span
-        >
+        <span class="nx-mono nx-contact-info__label">{{ t('contact.info.availability_label') }}</span>
+        <span class="nx-contact-info__value">{{ t('contact.info.availability_value') }}</span>
+        <span class="nx-contact-info__note">{{ t('contact.info.availability_note') }}</span>
       </span>
     </li>
   </ul>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-contact-info {

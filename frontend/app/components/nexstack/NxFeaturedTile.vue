@@ -21,12 +21,14 @@
     </div>
 
     <a :href="href" class="nx-link nx-featured-tile__link"
-      >Explore {{ name }} <NxArrowIcon
+      >{{ t('products.common.explore') }} {{ name }} <NxArrowIcon
     /></a>
   </article>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{
     categoryLine: string
     name: string

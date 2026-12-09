@@ -3,14 +3,14 @@
     <div class="nx-container nx-menu__grid">
       <div class="nx-menu__visual nx-reveal">
         <NxPhoneFrame>
-          <p class="nx-menu__cafe-name">Golden Hour Café</p>
+          <p class="nx-menu__cafe-name">{{ t('home.menu_showcase.cafe_name') }}</p>
           <div class="nx-menu__chips">
             <span
               v-for="cat in categories"
-              :key="cat"
+              :key="cat.key"
               class="nx-menu__chip"
-              :class="{ 'is-active': cat === 'Coffee' }"
-              >{{ cat }}</span
+              :class="{ 'is-active': cat.key === 'coffee' }"
+              >{{ cat.label }}</span
             >
           </div>
           <ul class="nx-menu__items">
@@ -24,46 +24,63 @@
             </li>
           </ul>
           <button type="button" class="nx-btn nx-btn--primary nx-menu__order-btn">
-            View order · 2 items
+            {{ t('home.menu_showcase.order_btn') }}
           </button>
         </NxPhoneFrame>
 
         <div class="nx-menu__editor" aria-hidden="true">
-          <p class="nx-mono">Editor</p>
+          <p class="nx-mono">{{ t('home.menu_showcase.editor_label') }}</p>
           <p class="nx-menu__editor-price">$3.50</p>
-          <span class="nx-menu__editor-chip">Live in 1 second</span>
+          <span class="nx-menu__editor-chip">{{ t('home.menu_showcase.editor_chip') }}</span>
         </div>
       </div>
 
       <div class="nx-menu__copy nx-reveal">
-        <span class="nx-mono nx-mono--accent">Menu · Restaurants and cafés</span>
-        <h2 class="nx-menu__title">Your menu, one scan away.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('home.menu_showcase.eyebrow') }}</span>
+        <h2 class="nx-menu__title">{{ t('home.menu_showcase.title') }}</h2>
         <p class="nx-menu__lead">
-          Customers scan a code at their table and see your full menu instantly — photos, prices
-          and categories, always up to date.
+          {{ t('home.menu_showcase.lead') }}
         </p>
         <NxFeatureList
           numbered
           :items="[
-            { title: 'QR code for every table or counter' },
-            { title: 'Photos, categories and descriptions' },
-            { title: 'Edit prices and items in seconds' },
-            { title: 'Works on any phone, nothing to install' }
+            { title: t('home.menu_showcase.feature_1') },
+            { title: t('home.menu_showcase.feature_2') },
+            { title: t('home.menu_showcase.feature_3') },
+            { title: t('home.menu_showcase.feature_4') }
           ]"
         />
-        <a href="#menu" class="nx-link nx-menu__explore">Explore product <NxArrowIcon /></a>
+        <a href="#menu" class="nx-link nx-menu__explore">{{ t('home.menu_showcase.explore') }} <NxArrowIcon /></a>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  const categories = ['Coffee', 'Pastries', 'Breakfast']
+  const { t } = useI18n()
+
+  const categories = [
+    { key: 'coffee', label: t('home.menu_showcase.category_coffee') },
+    { key: 'pastries', label: t('home.menu_showcase.category_pastries') },
+    { key: 'breakfast', label: t('home.menu_showcase.category_breakfast') }
+  ]
 
   const items = [
-    { name: 'Flat white', description: 'Double shot, steamed milk', price: '$3.50' },
-    { name: 'Iced latte', description: 'Espresso over ice, milk of choice', price: '$4.00' },
-    { name: 'Butter croissant', description: 'Baked fresh every morning', price: '$2.75' }
+    {
+      name: t('home.menu_showcase.item_1_name'),
+      description: t('home.menu_showcase.item_1_description'),
+      price: '$3.50'
+    },
+    {
+      name: t('home.menu_showcase.item_2_name'),
+      description: t('home.menu_showcase.item_2_description'),
+      price: '$4.00'
+    },
+    {
+      name: t('home.menu_showcase.item_3_name'),
+      description: t('home.menu_showcase.item_3_description'),
+      price: '$2.75'
+    }
   ]
 </script>
 

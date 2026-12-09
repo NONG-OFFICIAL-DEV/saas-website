@@ -4,19 +4,19 @@
       <div class="nx-final-cta__copy">
         <h2 class="nx-final-cta__title">
           <span class="nx-mask-line nx-mask-line--scroll">
-            <span class="nx-mask-line__inner">Your next business upgrade</span>
+            <span class="nx-mask-line__inner">{{ t('home.final_cta.title_line1') }}</span>
           </span>
           <span class="nx-mask-line nx-mask-line--scroll nx-mask-line--delay">
             <span class="nx-mask-line__inner">
-              <span class="nx-final-cta__accent">starts here.</span>
+              <span class="nx-final-cta__accent">{{ t('home.final_cta.title_line2') }}</span>
             </span>
           </span>
         </h2>
         <p class="nx-final-cta__lead nx-reveal">
-          Discover digital products designed to make everyday business operations easier.
+          {{ t('home.final_cta.lead') }}
         </p>
         <a href="/products" class="nx-btn nx-btn--primary nx-reveal">
-          Explore Nexstack Products
+          {{ t('home.final_cta.cta') }}
           <NxArrowIcon />
         </a>
       </div>
@@ -66,7 +66,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-final-cta__inner {

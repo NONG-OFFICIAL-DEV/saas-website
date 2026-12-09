@@ -2,14 +2,14 @@
   <section class="nx-section nx-principle-columns">
     <div class="nx-container">
       <div class="nx-reveal">
-        <span class="nx-mono nx-mono--accent">Why Nexstack</span>
-        <h2 class="nx-principle-columns__title">Principles behind every product.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('products.principles.eyebrow') }}</span>
+        <h2 class="nx-principle-columns__title">{{ t('products.principles.title') }}</h2>
       </div>
 
       <div class="nx-principle-columns__grid nx-reveal">
         <div
           v-for="(item, index) in principles"
-          :key="item.title"
+          :key="index"
           class="nx-principle-columns__col"
         >
           <span class="nx-mono nx-principle-columns__number">{{
@@ -37,8 +37,8 @@
             </svg>
           </span>
 
-          <h3 class="nx-principle-columns__col-title">{{ item.title }}</h3>
-          <p class="nx-principle-columns__col-desc">{{ item.description }}</p>
+          <h3 class="nx-principle-columns__col-title">{{ t(item.titleKey) }}</h3>
+          <p class="nx-principle-columns__col-desc">{{ t(item.descKey) }}</p>
         </div>
       </div>
     </div>
@@ -46,22 +46,24 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   const principles = [
     {
-      title: 'Simple by design',
-      description: 'Easy-to-use tools without unnecessary complexity.'
+      titleKey: 'products.principles.item1_title',
+      descKey: 'products.principles.item1_desc'
     },
     {
-      title: 'Built for real businesses',
-      description: 'Designed around the way shops, cafés and studios actually operate.'
+      titleKey: 'products.principles.item2_title',
+      descKey: 'products.principles.item2_desc'
     },
     {
-      title: 'Modern technology',
-      description: 'Fast, reliable software that works on the devices you already use.'
+      titleKey: 'products.principles.item3_title',
+      descKey: 'products.principles.item3_desc'
     },
     {
-      title: 'Continuously evolving',
-      description: 'Regular improvements, and new products as the ecosystem grows.'
+      titleKey: 'products.principles.item4_title',
+      descKey: 'products.principles.item4_desc'
     }
   ]
 </script>

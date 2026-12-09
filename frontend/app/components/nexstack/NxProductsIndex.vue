@@ -3,11 +3,11 @@
     <div class="nx-container">
       <div class="nx-products-index__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">Our products</span>
-          <h2 class="nx-products-index__title">One ecosystem. Multiple possibilities.</h2>
+          <span class="nx-mono nx-mono--accent">{{ t('home.products_index.eyebrow') }}</span>
+          <h2 class="nx-products-index__title">{{ t('home.products_index.title') }}</h2>
         </div>
         <p class="nx-products-index__side">
-          Purpose-built digital tools designed to simplify everyday business operations.
+          {{ t('home.products_index.lead') }}
         </p>
       </div>
 
@@ -15,22 +15,22 @@
         <NxProductRow
           number="01"
           name="Nexstack Smart Store"
-          description="POS, inventory, orders, and business management for retail and restaurants."
+          :description="t('home.products_index.store_description')"
           href="#store"
         >
           <template #preview>
             <NxBrowserFrame>
               <div class="nx-products-index__kpis">
                 <div class="nx-products-index__kpi">
-                  <span class="nx-mono">Revenue</span>
+                  <span class="nx-mono">{{ t('home.products_index.kpi_revenue') }}</span>
                   <strong><NxCountUp :value="4120" prefix="$" /></strong>
                 </div>
                 <div class="nx-products-index__kpi">
-                  <span class="nx-mono">Orders</span>
+                  <span class="nx-mono">{{ t('home.products_index.kpi_orders') }}</span>
                   <strong><NxCountUp :value="186" /></strong>
                 </div>
                 <div class="nx-products-index__kpi">
-                  <span class="nx-mono">Avg. order</span>
+                  <span class="nx-mono">{{ t('home.products_index.kpi_avg_order') }}</span>
                   <strong><NxCountUp :value="22.15" prefix="$" :decimals="2" /></strong>
                 </div>
               </div>
@@ -41,30 +41,30 @@
         <NxProductRow
           number="02"
           name="Nexstack Menu"
-          description="Digital QR menus that help restaurants and cafés manage their menus and customer experience."
+          :description="t('home.products_index.menu_description')"
           href="#menu"
           reverse
         >
           <template #preview>
             <div class="nx-products-index__menu-preview">
               <NxPhoneFrame class="nx-products-index__menu-phone">
-                <p class="nx-mono">Golden Hour Café</p>
+                <p class="nx-mono">{{ t('home.products_index.cafe_name') }}</p>
                 <div class="nx-products-index__menu-item">
                   <span class="nx-products-index__menu-thumb" />
                   <span>
-                    <strong>Flat white</strong>
+                    <strong>{{ t('home.products_index.menu_item_1') }}</strong>
                     <span class="nx-products-index__menu-price">$3.50</span>
                   </span>
                 </div>
                 <div class="nx-products-index__menu-item">
                   <span class="nx-products-index__menu-thumb" />
                   <span>
-                    <strong>Iced latte</strong>
+                    <strong>{{ t('home.products_index.menu_item_2') }}</strong>
                     <span class="nx-products-index__menu-price">$4.00</span>
                   </span>
                 </div>
               </NxPhoneFrame>
-              <div class="nx-qr" role="img" aria-label="Example QR code linking to a digital menu">
+              <div class="nx-qr" role="img" :aria-label="t('home.products_index.qr_aria_label')">
                 <span v-for="(on, i) in qrPattern" :key="i" :class="{ 'is-on': on }" />
                 <span class="nx-qr__scan" aria-hidden="true" />
                 <span class="nx-qr__flash" aria-hidden="true" />
@@ -76,14 +76,14 @@
         <NxProductRow
           number="03"
           name="Nexstack Photo Studio"
-          description="A digital platform for photo studios to manage bookings, customers, and studio operations."
+          :description="t('home.products_index.studio_description')"
           href="#studio"
         >
           <template #preview>
             <div class="nx-cal-strip nx-scroll-x">
               <div
                 v-for="day in calendarDays"
-                :key="day.label"
+                :key="day.key"
                 class="nx-cal-strip__day"
                 :class="{ 'is-today': day.today }"
               >
@@ -100,17 +100,25 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   const qrPattern = [
     1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1,
     0, 1, 1, 1
   ].map(Boolean)
 
   const calendarDays = [
-    { label: 'Mon', booked: true, booked2: false },
-    { label: 'Tue', booked: false, booked2: true },
-    { label: 'Wed', booked: true, booked2: true, today: true },
-    { label: 'Thu', booked: false, booked2: false },
-    { label: 'Fri', booked: true, booked2: false }
+    { key: 'mon', label: t('home.products_index.day_mon'), booked: true, booked2: false },
+    { key: 'tue', label: t('home.products_index.day_tue'), booked: false, booked2: true },
+    {
+      key: 'wed',
+      label: t('home.products_index.day_wed'),
+      booked: true,
+      booked2: true,
+      today: true
+    },
+    { key: 'thu', label: t('home.products_index.day_thu'), booked: false, booked2: false },
+    { key: 'fri', label: t('home.products_index.day_fri'), booked: true, booked2: false }
   ]
 </script>
 

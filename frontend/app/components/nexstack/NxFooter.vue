@@ -3,7 +3,7 @@
     <div class="nx-container">
       <div class="nx-footer__top">
         <div class="nx-footer__brand">
-          <a href="/" class="nx-footer__logo">
+          <a :href="localePath('/')" class="nx-footer__logo">
             <span class="nx-footer__logo-mark" aria-hidden="true">
               <span />
               <span />
@@ -12,30 +12,29 @@
             <span class="nx-footer__wordmark">Nexstack</span>
           </a>
           <p class="nx-footer__desc">
-            A multi-product technology brand building digital tools for everyday business
-            operations.
+            {{ t('footer.brand_desc') }}
           </p>
         </div>
 
         <nav
           v-for="col in columns"
-          :key="col.title"
+          :key="col.titleKey"
           class="nx-footer__col"
-          :aria-label="col.title"
+          :aria-label="t(col.titleKey)"
         >
-          <p class="nx-mono nx-footer__col-title">{{ col.title }}</p>
+          <p class="nx-mono nx-footer__col-title">{{ t(col.titleKey) }}</p>
           <ul>
-            <li v-for="link in col.links" :key="link.label">
-              <a :href="link.href" class="nx-footer__link">{{ link.label }}</a>
+            <li v-for="link in col.links" :key="link.labelKey">
+              <a :href="localePath(link.href)" class="nx-footer__link">{{ t(link.labelKey) }}</a>
             </li>
           </ul>
         </nav>
       </div>
 
       <div class="nx-footer__bottom">
-        <p class="nx-footer__copyright">© 2026 Nexstack. All rights reserved.</p>
+        <p class="nx-footer__copyright">{{ t('footer.copyright') }}</p>
         <div class="nx-footer__social">
-          <a href="#" aria-label="Nexstack on X" class="nx-footer__social-link">
+          <a href="#" :aria-label="t('footer.social_x')" class="nx-footer__social-link">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path
                 d="M4 4l16 16M20 4L4 20"
@@ -46,13 +45,13 @@
               />
             </svg>
           </a>
-          <a href="#" aria-label="Nexstack on LinkedIn" class="nx-footer__social-link">
+          <a href="#" :aria-label="t('footer.social_linkedin')" class="nx-footer__social-link">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" />
               <path d="M8 10v7M8 7.5v.01M12 17v-4.5a2 2 0 0 1 4 0V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
           </a>
-          <a href="#" aria-label="Nexstack on Instagram" class="nx-footer__social-link">
+          <a href="#" :aria-label="t('footer.social_instagram')" class="nx-footer__social-link">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" />
               <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -66,39 +65,40 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+  const localePath = useLocalePath()
+
   const columns = [
     {
-      title: 'Services',
+      titleKey: 'footer.services_heading',
       links: [
-        { label: 'Website development', href: '/solutions#web' },
-        { label: 'Software and systems', href: '/solutions#software' },
-        { label: 'Mobile apps', href: '/solutions#mobile' },
-        { label: 'UI/UX and product design', href: '/solutions#design' },
-        { label: 'Cloud and DevOps', href: '/solutions#cloud' },
-        { label: 'API and integration', href: '/solutions#api' }
+        { labelKey: 'footer.service_web', href: '/solutions#web' },
+        { labelKey: 'footer.service_software', href: '/solutions#software' },
+        { labelKey: 'footer.service_mobile', href: '/solutions#mobile' },
+        { labelKey: 'footer.service_design', href: '/solutions#design' },
+        { labelKey: 'footer.service_cloud', href: '/solutions#cloud' },
+        { labelKey: 'footer.service_api', href: '/solutions#api' }
       ]
     },
     {
-      title: 'Products',
+      titleKey: 'footer.products_heading',
       links: [
-        { label: 'Smart Store', href: '/#store' },
-        { label: 'Menu', href: '/#menu' },
-        { label: 'Photo Studio', href: '/#studio' },
-        { label: 'All products', href: '/products' }
+        { labelKey: 'footer.product_smart_store', href: '/#store' },
+        { labelKey: 'footer.product_menu', href: '/#menu' },
+        { labelKey: 'footer.product_photo_studio', href: '/#studio' },
+        { labelKey: 'footer.product_all', href: '/products' }
       ]
     },
     {
-      title: 'Company',
+      titleKey: 'footer.company_heading',
       links: [
-        { label: 'About', href: '/about' },
-        { label: 'Contact', href: '/contact' }
+        { labelKey: 'nav.about', href: '/about' },
+        { labelKey: 'nav.contact', href: '/contact' }
       ]
     },
     {
-      title: 'Resources',
-      links: [
-        { label: 'Guides', href: '/resources' }
-      ]
+      titleKey: 'footer.resources_heading',
+      links: [{ labelKey: 'footer.resources_guides', href: '/resources' }]
     }
   ]
 </script>

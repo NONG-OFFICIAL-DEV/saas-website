@@ -31,7 +31,12 @@ function emptyValues(): ContactFormValues {
  * fast, accessible feedback). Validates on submit first, then live as each
  * field is fixed, per the brief.
  */
+// `helperText`/`serverErrorMessage` are i18n KEYS, not display text (same
+// convention as contactSchema.ts) — NxContactForm.vue translates them via
+// t(). This lets a server-origin message (contact.post.ts, no i18n
+// context) and a client-origin one share one translation path.
 export function useInquiryForm() {
+  const { locale } = useI18n()
   const values = reactive<ContactFormValues>(emptyValues())
   const errors = ref<ContactFieldErrors>({})
   const status = ref<InquiryFormStatus>('idle')
@@ -41,9 +46,9 @@ export function useInquiryForm() {
 
   const helperText = computed(() => {
     if (hasAttemptedSubmit.value && Object.keys(errors.value).length > 0) {
-      return 'A few fields need attention before this can be sent.'
+      return 'contact.errors.needs_attention'
     }
-    return 'Your details are only used to reply to your inquiry.'
+    return 'contact.form.helper_privacy'
   })
 
   const fieldRefs = new Map<ContactFieldName, HTMLElement>()
@@ -85,7 +90,10 @@ export function useInquiryForm() {
     try {
       const result = await $fetch<ContactSubmitResult>('/api/contact', {
         method: 'POST',
-        body: values
+        // `locale` isn't part of the validated form shape — it's metadata
+        // so the site owner's reply (and server-side message strings,
+        // once localized server-side) know which language to use.
+        body: { ...values, locale: locale.value }
       })
 
       if (result.success) {
@@ -99,8 +107,7 @@ export function useInquiryForm() {
       status.value = 'submit-error'
       await nextTickFocus()
     } catch {
-      serverErrorMessage.value =
-        'Something went wrong and your message was not sent. Please try again, or message me on Telegram.'
+      serverErrorMessage.value = 'contact.errors.network'
       status.value = 'submit-error'
     }
   }

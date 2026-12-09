@@ -2,14 +2,16 @@
   <section class="nx-section nx-resources-cta">
     <div class="nx-container nx-resources-cta__inner nx-reveal">
       <h2 class="nx-resources-cta__title">
-        Rather talk it through? <span class="nx-resources-cta__accent">Let's chat.</span>
+        {{ t('resources.cta.title_main') }} <span class="nx-resources-cta__accent">{{ t('resources.cta.title_accent') }}</span>
       </h2>
-      <a href="/contact" class="nx-btn nx-btn--primary">Start a conversation <NxArrowIcon /></a>
+      <a href="/contact" class="nx-btn nx-btn--primary">{{ t('resources.cta.button') }} <NxArrowIcon /></a>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-resources-cta__inner {

@@ -23,19 +23,20 @@
   // page instead.
   definePageMeta({ layout: false })
 
+  const { t } = useI18n()
+
   useHead({
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
   useSeoMeta({
-    title: 'Nexstack Products — Digital tools for the way businesses work.',
-    description:
-      'Explore Nexstack’s growing collection of thoughtfully designed software products, built to simplify operations and help businesses move forward.'
+    title: () => t('products.seo.title'),
+    description: () => t('products.seo.description')
   })
 
   onMounted(() => {

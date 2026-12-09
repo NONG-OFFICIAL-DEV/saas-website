@@ -4,7 +4,7 @@
       <span class="nx-mono nx-mono--accent nx-product-row__number">{{ number }}</span>
       <h3 class="nx-product-row__name">{{ name }}</h3>
       <p class="nx-product-row__desc">{{ description }}</p>
-      <a :href="href" class="nx-link">Explore product <NxArrowIcon /></a>
+      <a :href="href" class="nx-link">{{ t('home.product_row.explore') }} <NxArrowIcon /></a>
     </div>
     <div class="nx-product-row__preview">
       <div class="nx-product-row__preview-frame">
@@ -15,6 +15,8 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{
     number: string
     name: string

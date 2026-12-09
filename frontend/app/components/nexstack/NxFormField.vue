@@ -1,7 +1,7 @@
 <template>
   <div class="nx-field">
     <label :for="id" class="nx-mono nx-field__label" :class="{ 'has-error': error }">
-      {{ label }}<span v-if="optional"> (optional)</span>
+      {{ label }}<span v-if="optional"> ({{ t('contact.form.optional_suffix') }})</span>
     </label>
 
     <textarea
@@ -46,6 +46,8 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{
     id: string
     label: string

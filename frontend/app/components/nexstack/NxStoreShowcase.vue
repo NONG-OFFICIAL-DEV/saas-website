@@ -3,41 +3,41 @@
     <div class="nx-container">
       <div class="nx-store__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">Smart Store · Retail and restaurants</span>
-          <h2 class="nx-store__title">Everything your store needs. Nothing it doesn't.</h2>
+          <span class="nx-mono nx-mono--accent">{{ t('home.store_showcase.eyebrow') }}</span>
+          <h2 class="nx-store__title">{{ t('home.store_showcase.title') }}</h2>
         </div>
-        <a href="#store" class="nx-link">Explore product <NxArrowIcon /></a>
+        <a href="#store" class="nx-link">{{ t('home.store_showcase.explore') }} <NxArrowIcon /></a>
       </div>
 
       <NxBrowserFrame class="nx-reveal">
         <div ref="bodyEl" class="nx-store__body">
-          <aside class="nx-store__sidebar" aria-label="Example Smart Store navigation">
+          <aside class="nx-store__sidebar" :aria-label="t('home.store_showcase.nav_aria_label')">
             <span
               v-for="item in navItems"
-              :key="item"
+              :key="item.key"
               class="nx-store__nav-item"
-              :class="{ 'is-active': item === 'Dashboard' }"
-              >{{ item }}</span
+              :class="{ 'is-active': item.key === 'dashboard' }"
+              >{{ item.label }}</span
             >
           </aside>
 
           <div class="nx-store__main">
             <div class="nx-store__main-head">
-              <h3 class="nx-store__main-title">Sales overview</h3>
-              <span class="nx-store__week-chip">This week</span>
+              <h3 class="nx-store__main-title">{{ t('home.store_showcase.sales_overview') }}</h3>
+              <span class="nx-store__week-chip">{{ t('home.store_showcase.this_week') }}</span>
             </div>
 
             <div class="nx-store__kpis">
               <div class="nx-store__kpi">
-                <span class="nx-mono">Revenue</span>
+                <span class="nx-mono">{{ t('home.store_showcase.kpi_revenue') }}</span>
                 <strong><NxCountUp :value="6480" prefix="$" /></strong>
               </div>
               <div class="nx-store__kpi">
-                <span class="nx-mono">Orders</span>
+                <span class="nx-mono">{{ t('home.store_showcase.kpi_orders') }}</span>
                 <strong><NxCountUp :value="312" /></strong>
               </div>
               <div class="nx-store__kpi">
-                <span class="nx-mono">Avg. order</span>
+                <span class="nx-mono">{{ t('home.store_showcase.kpi_avg_order') }}</span>
                 <strong><NxCountUp :value="20.77" prefix="$" :decimals="2" /></strong>
               </div>
             </div>
@@ -48,7 +48,7 @@
 
             <div class="nx-store__lower">
               <div class="nx-store__panel">
-                <h4 class="nx-store__panel-title">Low stock</h4>
+                <h4 class="nx-store__panel-title">{{ t('home.store_showcase.low_stock') }}</h4>
                 <ul class="nx-store__stock-list">
                   <li v-for="(item, index) in stock" :key="item.name" class="nx-store__stock-item">
                     <div class="nx-store__stock-row">
@@ -69,14 +69,14 @@
               </div>
 
               <div class="nx-store__panel">
-                <h4 class="nx-store__panel-title">Recent orders</h4>
+                <h4 class="nx-store__panel-title">{{ t('home.store_showcase.recent_orders') }}</h4>
                 <table class="nx-store__table">
                   <thead>
                     <tr>
-                      <th scope="col">Order</th>
-                      <th scope="col">Items</th>
-                      <th scope="col">Total</th>
-                      <th scope="col">Status</th>
+                      <th scope="col">{{ t('home.store_showcase.col_order') }}</th>
+                      <th scope="col">{{ t('home.store_showcase.col_items') }}</th>
+                      <th scope="col">{{ t('home.store_showcase.col_total') }}</th>
+                      <th scope="col">{{ t('home.store_showcase.col_status') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -95,7 +95,7 @@
                           class="nx-store__status"
                           :class="[order.paid ? 'is-paid' : 'is-kitchen', { 'is-shown': isRevealed }]"
                           :style="{ transitionDelay: badgeDelay(index) + 'ms' }"
-                          >{{ order.paid ? 'Paid' : 'In kitchen' }}</span
+                          >{{ order.paid ? t('home.store_showcase.status_paid') : t('home.store_showcase.status_kitchen') }}</span
                         >
                       </td>
                     </tr>
@@ -111,10 +111,10 @@
         class="nx-store__features nx-reveal"
         direction="row"
         :items="[
-          { title: 'Checkout', description: 'Fast point of sale' },
-          { title: 'Inventory', description: 'Stock that updates with every sale' },
-          { title: 'Orders', description: 'Counter and table orders in one list' },
-          { title: 'Reports', description: 'Daily sales at a glance' }
+          { title: t('home.store_showcase.feature_1_title'), description: t('home.store_showcase.feature_1_description') },
+          { title: t('home.store_showcase.feature_2_title'), description: t('home.store_showcase.feature_2_description') },
+          { title: t('home.store_showcase.feature_3_title'), description: t('home.store_showcase.feature_3_description') },
+          { title: t('home.store_showcase.feature_4_title'), description: t('home.store_showcase.feature_4_description') }
         ]"
       />
     </div>
@@ -122,12 +122,21 @@
 </template>
 
 <script setup lang="ts">
-  const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
+  const { t } = useI18n()
+
+  const navItems = [
+    { key: 'dashboard', label: t('home.store_showcase.nav_dashboard') },
+    { key: 'sales', label: t('home.store_showcase.nav_sales') },
+    { key: 'orders', label: t('home.store_showcase.nav_orders') },
+    { key: 'inventory', label: t('home.store_showcase.nav_inventory') },
+    { key: 'customers', label: t('home.store_showcase.nav_customers') },
+    { key: 'staff', label: t('home.store_showcase.nav_staff') }
+  ]
 
   const stock = [
-    { name: 'Oat milk', pct: 18 },
-    { name: 'Coffee beans', pct: 64 },
-    { name: 'Paper cups', pct: 8 }
+    { name: t('home.store_showcase.stock_1'), pct: 18 },
+    { name: t('home.store_showcase.stock_2'), pct: 64 },
+    { name: t('home.store_showcase.stock_3'), pct: 8 }
   ]
 
   const orders = [

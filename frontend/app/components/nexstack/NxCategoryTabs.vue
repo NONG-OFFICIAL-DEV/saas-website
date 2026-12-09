@@ -1,6 +1,6 @@
 <template>
   <div class="nx-category-tabs nx-scroll-x">
-    <div class="nx-category-tabs__row" role="tablist" aria-label="Filter products by category">
+    <div class="nx-category-tabs__row" role="tablist" :aria-label="ariaLabel ?? t('common.filter_categories')">
       <button
         v-for="tab in tabs"
         :key="tab.id"
@@ -23,9 +23,12 @@
     tabs: Array<{ id: string; label: string }>
     modelValue: string
     count: (id: string) => number
+    ariaLabel?: string
   }>()
 
   defineEmits<{ 'update:modelValue': [id: string] }>()
+
+  const { t } = useI18n()
 </script>
 
 <style scoped>

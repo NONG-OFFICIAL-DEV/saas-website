@@ -3,14 +3,13 @@
     <div class="nx-container nx-inquiry__grid">
       <div class="nx-inquiry__copy nx-reveal">
         <h2 class="nx-inquiry__title">
-          Have a project?
-          <span class="nx-inquiry__accent">Let's build it.</span>
+          {{ t('solutions.inquiry.title_line1') }}
+          <span class="nx-inquiry__accent">{{ t('solutions.inquiry.title_accent') }}</span>
         </h2>
         <p class="nx-inquiry__lead">
-          Discover an agency and development studio that takes your project from first sketch to
-          a live, maintained product.
+          {{ t('solutions.inquiry.lead') }}
         </p>
-        <p class="nx-mono nx-inquiry__email">Prefer email? [YOUR EMAIL]</p>
+        <p class="nx-mono nx-inquiry__email">{{ t('solutions.inquiry.email_prompt') }}</p>
       </div>
 
       <div class="nx-reveal">
@@ -20,7 +19,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-inquiry__grid {

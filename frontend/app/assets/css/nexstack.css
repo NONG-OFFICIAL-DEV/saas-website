@@ -44,6 +44,22 @@
   box-sizing: inherit;
 }
 
+/* Manrope/Inter/JetBrains Mono have no Khmer glyphs, so Khmer text in any
+   element using these custom properties (almost everything in this file)
+   would otherwise fall through to the browser's own default Khmer font,
+   not Kantumruy Pro. This has to redeclare the custom properties
+   themselves (not just add a font-family override further down the
+   cascade) — .nx-page's own declaration above directly targets the same
+   element, so it would otherwise win over anything set higher up on
+   <html> regardless of that ancestor selector's specificity. Selector
+   specificity here (type + attribute + class) is what makes this win over
+   plain `.nx-page` for the variable's value on this same element. */
+html[lang='km'] .nx-page {
+  --nx-font-heading: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'Manrope', sans-serif;
+  --nx-font-body: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'Inter', sans-serif;
+  --nx-font-mono: 'Kantumruy Pro', 'Kantumruy Pro Fallback', 'JetBrains Mono', monospace;
+}
+
 .nx-page h1,
 .nx-page h2,
 .nx-page h3 {

@@ -2,18 +2,18 @@
   <section id="featured" class="nx-section nx-featured-products">
     <div class="nx-container">
       <div class="nx-reveal">
-        <span class="nx-mono">Featured products</span>
-        <h2 class="nx-featured-products__title">Built for real work.</h2>
+        <span class="nx-mono">{{ t('products.featured.eyebrow') }}</span>
+        <h2 class="nx-featured-products__title">{{ t('products.featured.title') }}</h2>
       </div>
 
       <NxFeaturedLarge class="nx-reveal" />
 
       <div class="nx-featured-products__grid nx-reveal">
         <NxFeaturedTile
-          category-line="02 · Restaurant & Retail"
+          :category-line="t('products.featured.menu_category_line')"
           name="Nexstack Menu"
-          description="Digital QR menus for restaurants and cafés."
-          :chips="['Available', 'QR menu', 'Edit live']"
+          :description="t('products.featured.menu_description')"
+          :chips="[t('products.common.available'), t('products.featured.menu_chip_qr'), t('products.featured.menu_chip_edit_live')]"
           href="/#menu"
           :span="5"
         >
@@ -42,7 +42,7 @@
                   <span><strong>Butter croissant</strong><span>$2.75</span></span>
                 </div>
                 <button type="button" class="nx-btn nx-btn--primary nx-featured-products__menu-cta">
-                  View order · 2 items
+                  {{ t('products.common.view_order_cta') }}
                 </button>
               </NxPhoneFrame>
             </div>
@@ -50,10 +50,10 @@
         </NxFeaturedTile>
 
         <NxFeaturedTile
-          category-line="03 · Creative & Studio"
+          :category-line="t('products.featured.studio_category_line')"
           name="Photo Studio"
-          description="Photography studio and booking management."
-          :chips="['Early access', 'Bookings', 'Clients']"
+          :description="t('products.featured.studio_description')"
+          :chips="[t('products.featured.studio_chip_early_access'), t('products.featured.studio_chip_bookings'), t('products.featured.studio_chip_clients')]"
           href="/#studio"
           :span="7"
         >
@@ -68,7 +68,7 @@
               <div class="nx-featured-products__calendar nx-scroll-x">
                 <div class="nx-featured-products__cal-row nx-featured-products__cal-row--head">
                   <span />
-                  <span v-for="day in days" :key="day" class="nx-mono">{{ day }}</span>
+                  <span v-for="day in days" :key="day" class="nx-mono">{{ t(dayLabelKeys[day] ?? '') }}</span>
                 </div>
                 <div v-for="time in times" :key="time" class="nx-featured-products__cal-row">
                   <span class="nx-mono">{{ time }}</span>
@@ -91,7 +91,16 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+  const dayLabelKeys: Record<string, string> = {
+    Mon: 'products.common.day_mon',
+    Tue: 'products.common.day_tue',
+    Wed: 'products.common.day_wed',
+    Thu: 'products.common.day_thu',
+    Fri: 'products.common.day_fri'
+  }
   const times = ['09:00', '11:00', '14:00']
 
   const schedule: Record<string, 'booked' | 'new'> = {

@@ -3,18 +3,19 @@
     <div class="nx-container">
       <div class="nx-product-directory__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">Product directory</span>
-          <h2 class="nx-product-directory__title">Find the right tool.</h2>
+          <span class="nx-mono nx-mono--accent">{{ t('products.directory.eyebrow') }}</span>
+          <h2 class="nx-product-directory__title">{{ t('products.directory.title') }}</h2>
         </div>
         <p class="nx-product-directory__side">
-          Search by name, browse by category, or filter by what is available today.
+          {{ t('products.directory.side') }}
         </p>
       </div>
 
       <NxCategoryTabs
         v-model="category"
-        :tabs="categoryTabs"
+        :tabs="translatedCategoryTabs"
         :count="categoryCount"
+        :aria-label="t('common.filter_categories')"
         class="nx-reveal"
       />
 
@@ -26,7 +27,8 @@
       />
 
       <p class="nx-product-directory__count" aria-live="polite">
-        {{ visibleCount }} {{ visibleCount === 1 ? 'product' : 'products' }}
+        {{ visibleCount }}
+        {{ visibleCount === 1 ? t('products.directory.unit_singular') : t('products.directory.unit_plural') }}
       </p>
 
       <ul class="nx-product-directory__list nx-reveal">
@@ -40,21 +42,27 @@
       </ul>
 
       <div v-if="!hasResults" class="nx-product-directory__empty">
-        <p>No products match. Try another search or reset the filters.</p>
-        <button type="button" class="nx-btn nx-btn--outline" @click="reset">Reset filters</button>
+        <p>{{ t('products.directory.empty_message') }}</p>
+        <button type="button" class="nx-btn nx-btn--outline" @click="reset">
+          {{ t('products.directory.reset_button') }}
+        </button>
       </div>
 
-      <p class="nx-mono nx-product-directory__note">
-        Availability and categories are working copy. [CONFIRM: real launch status of each
-        product]
-      </p>
+      <p class="nx-mono nx-product-directory__note">{{ t('products.directory.note') }}</p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { categoryTabs } from '~/config/products'
   import { useProductFilter } from '~/composables/useProductFilter'
+
+  const { t } = useI18n()
+
+  const translatedCategoryTabs = computed(() =>
+    categoryTabs.map((tab) => ({ id: tab.id, label: t(tab.label) }))
+  )
 
   const { category, availability, search, sort, rows, visibleCount, hasResults, categoryCount, reset } =
     useProductFilter()

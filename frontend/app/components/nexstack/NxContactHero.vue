@@ -7,23 +7,22 @@
         :class="{ 'nx-hero-anim': fontsReady }"
         style="animation-delay: 0ms"
       >
-        LET'S CONNECT
+        {{ t('contact.hero.eyebrow') }}
       </p>
       <h1
         class="nx-contact-hero__title"
         :class="{ 'nx-hero-anim': fontsReady }"
         style="animation-delay: 120ms"
       >
-        Have a project in mind?
-        <span class="nx-contact-hero__accent">Let's make it happen.</span>
+        {{ t('contact.hero.title_line1') }}
+        <span class="nx-contact-hero__accent">{{ t('contact.hero.title_accent') }}</span>
       </h1>
       <p
         class="nx-contact-hero__lead"
         :class="{ 'nx-hero-anim': fontsReady }"
         style="animation-delay: 240ms"
       >
-        Have an idea, need a website, or looking for a developer? I'd love to hear what you're
-        working on.
+        {{ t('contact.hero.lead') }}
       </p>
     </div>
   </section>
@@ -31,6 +30,8 @@
 
 <script setup lang="ts">
   import { ref, onMounted } from 'vue'
+
+  const { t } = useI18n()
 
   // The heading text visibly jumped mid-animation: Google Fonts' `display=
   // swap` can finish loading Manrope 800 partway through the 750-990ms

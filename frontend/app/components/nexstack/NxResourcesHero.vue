@@ -2,20 +2,22 @@
   <section class="nx-resources-hero">
     <div class="nx-container nx-resources-hero__grid">
       <div class="nx-resources-hero__main">
-        <p class="nx-mono nx-mono--accent nx-hero-anim" style="animation-delay: 0ms">Resources</p>
+        <p class="nx-mono nx-mono--accent nx-hero-anim" style="animation-delay: 0ms">{{ t('resources.hero.eyebrow') }}</p>
         <h1 class="nx-resources-hero__title nx-hero-anim" style="animation-delay: 120ms">
-          Notes on building <span class="nx-resources-hero__accent">for the web.</span>
+          {{ t('resources.hero.title_main') }}
+          <span class="nx-resources-hero__accent">{{ t('resources.hero.title_accent') }}</span>
         </h1>
       </div>
       <p class="nx-resources-hero__lead nx-hero-anim" style="animation-delay: 240ms">
-        Guides and practical writing on websites, software and design, for people who want to
-        build something good.
+        {{ t('resources.hero.lead') }}
       </p>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-resources-hero {

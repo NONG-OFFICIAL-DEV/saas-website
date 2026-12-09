@@ -1,8 +1,8 @@
 <template>
   <div v-if="submitted" class="nx-inquiry-form__success" role="status">
-    <h3 class="nx-inquiry-form__success-title">Thanks — we got it.</h3>
+    <h3 class="nx-inquiry-form__success-title">{{ t('solutions.inquiry.success_title') }}</h3>
     <p>
-      We'll reply to {{ form.email }} about your project soon.
+      {{ t('solutions.inquiry.success_message', { email: form.email }) }}
       <!-- TODO: replace this client-side-only success state once the real
            inquiry endpoint exists — see onSubmit() below. -->
     </p>
@@ -10,7 +10,7 @@
 
   <form v-else class="nx-inquiry-form" novalidate @submit.prevent="onSubmit">
     <div class="nx-inquiry-form__field">
-      <label for="nx-inquiry-name">Your name</label>
+      <label for="nx-inquiry-name">{{ t('solutions.inquiry.label_name') }}</label>
       <input
         id="nx-inquiry-name"
         v-model="form.name"
@@ -23,7 +23,7 @@
     </div>
 
     <div class="nx-inquiry-form__field">
-      <label for="nx-inquiry-email">Email</label>
+      <label for="nx-inquiry-email">{{ t('solutions.inquiry.label_email') }}</label>
       <input
         id="nx-inquiry-email"
         v-model="form.email"
@@ -38,16 +38,16 @@
     <NxSelect
       id="nx-inquiry-need"
       v-model="form.need"
-      label="What do you need?"
+      :label="t('solutions.inquiry.label_need')"
       name="need"
       required
-      placeholder="Select a service"
+      :placeholder="t('solutions.inquiry.placeholder_need')"
       :options="needOptions"
       :error="errors.need"
     />
 
     <div class="nx-inquiry-form__field">
-      <label for="nx-inquiry-message">Tell us about the project</label>
+      <label for="nx-inquiry-message">{{ t('solutions.inquiry.label_message') }}</label>
       <textarea
         id="nx-inquiry-message"
         v-model="form.message"
@@ -59,29 +59,34 @@
     </div>
 
     <button type="submit" class="nx-btn nx-btn--primary nx-inquiry-form__submit">
-      Send inquiry
+      {{ t('solutions.inquiry.submit_label') }}
       <NxArrowIcon />
     </button>
   </form>
 </template>
 
 <script setup lang="ts">
-  import { reactive, ref } from 'vue'
+  import { computed, reactive, ref } from 'vue'
   import { services } from '~/config/services'
+
+  const { t } = useI18n()
 
   const form = reactive({ name: '', email: '', need: '', message: '' })
   const errors = reactive({ name: '', email: '', need: '', message: '' })
   const submitted = ref(false)
 
-  const needOptions = [...services.map((service) => service.name), 'Not sure yet']
+  const needOptions = computed(() => [
+    ...services.map((service) => t(service.name)),
+    t('solutions.inquiry.need_option_other')
+  ])
 
   function validate() {
-    errors.name = form.name.trim() ? '' : 'Please enter your name.'
+    errors.name = form.name.trim() ? '' : t('solutions.inquiry.error_name')
     errors.email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
       ? ''
-      : 'Please enter a valid email address.'
-    errors.need = form.need ? '' : 'Please select what you need.'
-    errors.message = form.message.trim() ? '' : 'Please tell us a little about the project.'
+      : t('solutions.inquiry.error_email')
+    errors.need = form.need ? '' : t('solutions.inquiry.error_need')
+    errors.message = form.message.trim() ? '' : t('solutions.inquiry.error_message')
     return !errors.name && !errors.email && !errors.need && !errors.message
   }
 

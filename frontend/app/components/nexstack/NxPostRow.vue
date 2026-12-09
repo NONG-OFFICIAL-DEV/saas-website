@@ -22,7 +22,7 @@
           </span>
         </span>
       </span>
-      <span class="nx-mono nx-post-row__time">{{ post.readingTime }} min</span>
+      <span class="nx-mono nx-post-row__time">{{ t('resources.post.reading_time', { minutes: post.readingTime }) }}</span>
       <span class="nx-post-row__chevron" :class="{ 'is-open': expanded }" aria-hidden="true">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
           <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
@@ -43,6 +43,8 @@
 
 <script setup lang="ts">
   import { resourceCategoryLabels, type ResourceSummary } from '#shared/utils/resourcesSchema'
+
+  const { t } = useI18n()
 
   const props = defineProps<{ post: ResourceSummary; visible: boolean }>()
 

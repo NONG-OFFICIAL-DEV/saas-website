@@ -1,7 +1,7 @@
 <template>
   <div v-if="placeholder" class="nx-project-row nx-project-row--placeholder">
-    <p class="nx-mono">Client project · [YOUR PROJECT NAME]</p>
-    <a href="#inquiry" class="nx-link">Be the next project <NxArrowIcon /></a>
+    <p class="nx-mono">{{ t('solutions.projects.placeholder_label') }}</p>
+    <a href="#inquiry" class="nx-link">{{ t('solutions.projects.placeholder_cta') }} <NxArrowIcon /></a>
   </div>
 
   <article v-else class="nx-project-row" :class="{ 'nx-project-row--reverse': reverse }">
@@ -10,7 +10,7 @@
         <span v-for="chip in chips" :key="chip" class="nx-project-row__chip">{{ chip }}</span>
       </div>
       <h3 class="nx-project-row__title">{{ title }}</h3>
-      <a :href="href" class="nx-link">View project <NxArrowIcon /></a>
+      <a :href="href" class="nx-link">{{ t('solutions.projects.view_project_cta') }} <NxArrowIcon /></a>
     </div>
     <div class="nx-project-row__preview">
       <slot name="preview" />
@@ -19,6 +19,8 @@
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{
     title?: string
     chips?: string[]

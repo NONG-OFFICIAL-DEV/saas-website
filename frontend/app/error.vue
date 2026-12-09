@@ -5,23 +5,21 @@
       <section class="nx-error">
         <div class="nx-container nx-error__inner">
           <p class="nx-mono nx-mono--accent nx-error__eyebrow">
-            Error {{ error?.statusCode ?? 404 }}
+            {{ t('error.eyebrow', { code: error?.statusCode ?? 404 }) }}
           </p>
           <h1 class="nx-error__title">
-            {{ isNotFound ? 'Page not found.' : 'Something went wrong.' }}
+            {{ isNotFound ? t('error.not_found_title') : t('error.generic_title') }}
           </h1>
           <p class="nx-error__desc">
-            {{
-              isNotFound
-                ? "The page you're looking for doesn't exist or may have moved."
-                : (error?.statusMessage ?? 'An unexpected error occurred.')
-            }}
+            {{ isNotFound ? t('error.not_found_desc') : (error?.statusMessage || t('error.generic_desc')) }}
           </p>
           <div class="nx-error__actions">
-            <a href="/" class="nx-btn nx-btn--primary" @click.prevent="handleGoHome">
-              Back to home <NxArrowIcon />
+            <a :href="localePath('/')" class="nx-btn nx-btn--primary" @click.prevent="handleGoHome">
+              {{ t('error.back_home') }} <NxArrowIcon />
             </a>
-            <a href="/contact" class="nx-btn nx-btn--outline" @click.prevent="handleContact">Contact us</a>
+            <a :href="localePath('/contact')" class="nx-btn nx-btn--outline" @click.prevent="handleContact">{{
+              t('error.contact_us')
+            }}</a>
           </div>
         </div>
       </section>
@@ -35,11 +33,14 @@
 
   const props = defineProps<{ error: NuxtError }>()
 
+  const { t } = useI18n()
+  const localePath = useLocalePath()
+
   useHead({
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
@@ -47,10 +48,10 @@
   const isNotFound = computed(() => props.error?.statusCode === 404)
 
   function handleGoHome() {
-    clearError({ redirect: '/' })
+    clearError({ redirect: localePath('/') })
   }
   function handleContact() {
-    clearError({ redirect: '/contact' })
+    clearError({ redirect: localePath('/contact') })
   }
 </script>
 

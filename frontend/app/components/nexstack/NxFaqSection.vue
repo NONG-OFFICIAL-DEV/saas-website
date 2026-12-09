@@ -2,8 +2,8 @@
   <section class="nx-section nx-faq">
     <div class="nx-container nx-faq__grid">
       <div class="nx-reveal">
-        <span class="nx-mono nx-mono--accent">FAQ</span>
-        <h2 class="nx-faq__title">Before you get in touch.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('solutions.faq.eyebrow') }}</span>
+        <h2 class="nx-faq__title">{{ t('solutions.faq.title') }}</h2>
       </div>
 
       <div class="nx-faq__list nx-reveal">
@@ -14,33 +14,36 @@
 </template>
 
 <script setup lang="ts">
-  const items = [
+  import { computed } from 'vue'
+
+  const { t } = useI18n()
+
+  const items = computed(() => [
     {
-      question: 'How does a project start?',
-      answer:
-        'With a short discovery conversation about your goals, users and constraints — see the four-step process above.'
+      question: t('solutions.faq.q1'),
+      answer: t('solutions.faq.a1')
     },
     {
-      question: 'How long does a project take?',
-      answer: '[CONFIRM: typical project timelines by service type]'
+      question: t('solutions.faq.q2'),
+      answer: t('solutions.faq.a2')
     },
     {
-      question: 'How is pricing set?',
-      answer: '[CONFIRM: pricing model — fixed quote, hourly rate, retainer, etc.]'
+      question: t('solutions.faq.q3'),
+      answer: t('solutions.faq.a3')
     },
     {
-      question: 'Do you work with existing systems and designs?',
-      answer: '[CONFIRM: policy on integrating with existing systems and designs]'
+      question: t('solutions.faq.q4'),
+      answer: t('solutions.faq.a4')
     },
     {
-      question: 'Who owns the code and designs?',
-      answer: '[CONFIRM: code and design ownership/IP terms]'
+      question: t('solutions.faq.q5'),
+      answer: t('solutions.faq.a5')
     },
     {
-      question: 'Do you support the project after launch?',
-      answer: '[CONFIRM: post-launch support and maintenance terms]'
+      question: t('solutions.faq.q6'),
+      answer: t('solutions.faq.a6')
     }
-  ]
+  ])
 </script>
 
 <style scoped>

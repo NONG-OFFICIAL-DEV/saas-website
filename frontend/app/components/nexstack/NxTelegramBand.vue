@@ -2,9 +2,9 @@
   <section id="telegram" class="nx-section nx-telegram-band">
     <div class="nx-container nx-telegram-band__inner">
       <div class="nx-reveal">
-        <h2 class="nx-telegram-band__title">Prefer a quick conversation?</h2>
+        <h2 class="nx-telegram-band__title">{{ t('contact.telegram.title') }}</h2>
         <p class="nx-telegram-band__lead">
-          Reach out directly through Telegram for a faster conversation.
+          {{ t('contact.telegram.lead') }}
         </p>
       </div>
 
@@ -19,7 +19,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-telegram-band__inner {

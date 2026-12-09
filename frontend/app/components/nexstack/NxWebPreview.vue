@@ -10,27 +10,29 @@
         <span class="nx-web-preview__headline" />
         <span class="nx-web-preview__headline nx-web-preview__headline--short" />
         <button type="button" class="nx-btn nx-btn--primary nx-web-preview__cta">
-          Shop now
+          {{ t('solutions.web_preview.cta') }}
         </button>
       </div>
       <div class="nx-web-preview__tiles">
         <div v-for="n in 3" :key="n" class="nx-web-preview__tile">
           <span class="nx-web-preview__tile-thumb" />
           <span class="nx-web-preview__tile-line" />
-          <span class="nx-web-preview__tile-price">[PRICE]</span>
+          <span class="nx-web-preview__tile-price">{{ t('solutions.web_preview.price_placeholder') }}</span>
         </div>
       </div>
     </NxBrowserFrame>
 
     <div class="nx-web-preview__editor" aria-hidden="true">
-      <p class="nx-mono">Page title</p>
-      <p class="nx-web-preview__editor-field">Summer collection</p>
-      <span class="nx-web-preview__editor-chip">Publish</span>
+      <p class="nx-mono">{{ t('solutions.web_preview.editor_field_label') }}</p>
+      <p class="nx-web-preview__editor-field">{{ t('solutions.web_preview.editor_field_value') }}</p>
+      <span class="nx-web-preview__editor-chip">{{ t('solutions.web_preview.editor_publish_chip') }}</span>
     </div>
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-web-preview {
@@ -112,7 +114,7 @@
     position: absolute;
     top: -18px;
     right: -18px;
-    width: 160px;
+    min-width: 160px;
     background: var(--nx-surface);
     border: 1.5px solid var(--nx-ink);
     border-radius: 12px;
@@ -141,7 +143,7 @@
     .nx-web-preview__editor {
       position: static;
       margin: 16px 0 0 auto;
-      width: 160px;
+      min-width: 160px;
     }
   }
 </style>

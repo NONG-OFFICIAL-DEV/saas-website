@@ -2,14 +2,14 @@
   <section class="nx-section nx-why">
     <div class="nx-container nx-why__grid">
       <div class="nx-why__head nx-reveal">
-        <span class="nx-mono nx-mono--accent">Why Nexstack</span>
-        <h2 class="nx-why__title">Technology should make business simpler.</h2>
+        <span class="nx-mono nx-mono--accent">{{ t('home.why_section.eyebrow') }}</span>
+        <h2 class="nx-why__title">{{ t('home.why_section.title') }}</h2>
       </div>
 
       <div class="nx-why__rows nx-reveal">
         <NxPrincipleRow
-          title="Simple by design"
-          description="Easy-to-use tools without unnecessary complexity."
+          :title="t('home.why_section.principle_1_title')"
+          :description="t('home.why_section.principle_1_description')"
         >
           <template #icon>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -20,8 +20,8 @@
         </NxPrincipleRow>
 
         <NxPrincipleRow
-          title="Built for real businesses"
-          description="Solutions designed around real operational needs."
+          :title="t('home.why_section.principle_2_title')"
+          :description="t('home.why_section.principle_2_description')"
         >
           <template #icon>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -33,8 +33,8 @@
         </NxPrincipleRow>
 
         <NxPrincipleRow
-          title="Connected ecosystem"
-          description="Multiple products working toward better business operations."
+          :title="t('home.why_section.principle_3_title')"
+          :description="t('home.why_section.principle_3_description')"
         >
           <template #icon>
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -50,7 +50,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-why__grid {

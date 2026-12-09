@@ -5,7 +5,7 @@
     viewBox="0 0 560 220"
     preserveAspectRatio="xMidYMid meet"
     role="img"
-    :aria-label="ariaLabel"
+    :aria-label="resolvedAriaLabel"
   >
     <line
       v-for="g in 4"
@@ -37,13 +37,21 @@
         ${{ point.value }}
       </text>
       <text :x="index * barSlot + barSlot / 2" y="214" class="nx-sales-chart__label">
-        {{ point.label }}
+        {{ displayLabel(point.label) }}
       </text>
     </g>
   </svg>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
+  // Default data's labels are plain day-abbreviation keys (not translated
+  // here) — defineProps()'s defaults are hoisted out of setup() by the
+  // compiler, so they can't reference a locally declared composable like
+  // `t`. The keys are translated for display via displayLabel() below,
+  // which also transparently passes through any other caller-supplied
+  // label untouched.
   const props = withDefaults(
     defineProps<{
       data?: Array<{ label: string; value: number }>
@@ -51,17 +59,33 @@
     }>(),
     {
       data: () => [
-        { label: 'Mon', value: 420 },
-        { label: 'Tue', value: 480 },
-        { label: 'Wed', value: 390 },
-        { label: 'Thu', value: 510 },
-        { label: 'Fri', value: 610 },
-        { label: 'Sat', value: 740 },
-        { label: 'Sun', value: 560 }
-      ],
-      ariaLabel: 'Example weekly revenue chart, Monday through Sunday, Saturday highest'
+        { label: 'mon', value: 420 },
+        { label: 'tue', value: 480 },
+        { label: 'wed', value: 390 },
+        { label: 'thu', value: 510 },
+        { label: 'fri', value: 610 },
+        { label: 'sat', value: 740 },
+        { label: 'sun', value: 560 }
+      ]
     }
   )
+
+  const DAY_LABEL_KEYS: Record<string, string> = {
+    mon: 'home.sales_chart.day_mon',
+    tue: 'home.sales_chart.day_tue',
+    wed: 'home.sales_chart.day_wed',
+    thu: 'home.sales_chart.day_thu',
+    fri: 'home.sales_chart.day_fri',
+    sat: 'home.sales_chart.day_sat',
+    sun: 'home.sales_chart.day_sun'
+  }
+
+  function displayLabel(label: string) {
+    const key = DAY_LABEL_KEYS[label]
+    return key ? t(key) : label
+  }
+
+  const resolvedAriaLabel = computed(() => props.ariaLabel ?? t('home.sales_chart.aria_label'))
 
   const barSlot = 80
   const barWidth = 34

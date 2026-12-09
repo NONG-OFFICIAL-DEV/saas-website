@@ -18,19 +18,20 @@
   // app/components/nexstack/README.md for what that page used to be).
   definePageMeta({ layout: false })
 
+  const { t } = useI18n()
+
   useHead({
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
   useSeoMeta({
-    title: 'About Nexstack — A developer who turns ideas into digital experiences.',
-    description:
-      'Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.'
+    title: () => t('about.seo_title'),
+    description: () => t('about.seo_description')
   })
 
   onMounted(() => {

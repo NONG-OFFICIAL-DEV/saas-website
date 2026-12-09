@@ -1,7 +1,7 @@
 <template>
   <header class="nx-navbar">
     <div class="nx-container nx-navbar__inner">
-      <a href="/" class="nx-navbar__brand">
+      <a :href="localePath('/')" class="nx-navbar__brand">
         <span class="nx-navbar__logo" aria-hidden="true">
           <span class="nx-navbar__logo-bar" />
           <span class="nx-navbar__logo-bar" />
@@ -10,7 +10,7 @@
         <span class="nx-navbar__wordmark">Nexstack</span>
       </a>
 
-      <nav class="nx-navbar__center" aria-label="Primary">
+      <nav class="nx-navbar__center" :aria-label="t('nav.primary')">
         <div class="nx-nav-dropdown">
           <button
             type="button"
@@ -18,7 +18,7 @@
             :class="{ 'is-active': isActive('/products') }"
             aria-haspopup="true"
           >
-            Products
+            {{ t('nav.products') }}
             <svg
               class="nx-nav-dropdown__chevron"
               viewBox="0 0 16 16"
@@ -42,7 +42,7 @@
               <a
                 v-for="product in navProducts"
                 :key="product.id"
-                :href="product.href"
+                :href="localePath(product.href)"
                 class="nx-nav-dropdown__item"
               >
                 <span class="nx-nav-dropdown__icon" aria-hidden="true">
@@ -50,36 +50,48 @@
                 </span>
                 <span>
                   <span class="nx-nav-dropdown__name">{{ product.name }}</span>
-                  <span class="nx-nav-dropdown__desc">{{ product.description }}</span>
+                  <span class="nx-nav-dropdown__desc">{{ t(product.description) }}</span>
                 </span>
               </a>
-              <a href="/products" class="nx-nav-dropdown__all nx-link">
-                See all products <NxArrowIcon />
+              <a :href="localePath('/products')" class="nx-nav-dropdown__all nx-link">
+                {{ t('nav.see_all_products') }} <NxArrowIcon />
               </a>
             </div>
           </div>
         </div>
 
-        <a href="/solutions" class="nx-navbar__link" :class="{ 'is-active': isActive('/solutions') }"
-          >Solutions</a
+        <a
+          :href="localePath('/solutions')"
+          class="nx-navbar__link"
+          :class="{ 'is-active': isActive('/solutions') }"
+          >{{ t('nav.solutions') }}</a
         >
-        <a href="/resources" class="nx-navbar__link" :class="{ 'is-active': isActive('/resources') }"
-          >Resources</a
+        <a
+          :href="localePath('/resources')"
+          class="nx-navbar__link"
+          :class="{ 'is-active': isActive('/resources') }"
+          >{{ t('nav.resources') }}</a
         >
-        <a href="/about" class="nx-navbar__link" :class="{ 'is-active': isActive('/about') }">About</a>
-        <a href="/contact" class="nx-navbar__link" :class="{ 'is-active': isActive('/contact') }"
-          >Contact</a
+        <a :href="localePath('/about')" class="nx-navbar__link" :class="{ 'is-active': isActive('/about') }">{{
+          t('nav.about')
+        }}</a>
+        <a
+          :href="localePath('/contact')"
+          class="nx-navbar__link"
+          :class="{ 'is-active': isActive('/contact') }"
+          >{{ t('nav.contact') }}</a
         >
       </nav>
 
       <div class="nx-navbar__actions">
-        <a :href="ctaHref" class="nx-btn nx-btn--primary">{{ ctaLabel }}</a>
+        <NxLanguageSwitch />
+        <a :href="resolvedCtaHref" class="nx-btn nx-btn--primary">{{ resolvedCtaLabel }}</a>
       </div>
 
       <button
         type="button"
         class="nx-navbar__burger"
-        aria-label="Toggle menu"
+        :aria-label="t('nav.toggle_menu')"
         aria-controls="nx-mobile-panel"
         :aria-expanded="mobileOpen"
         @click="mobileOpen = !mobileOpen"
@@ -95,64 +107,71 @@
       class="nx-navbar__mobile-panel"
       :class="{ 'is-open': mobileOpen }"
     >
-      <nav class="nx-navbar__mobile-links" aria-label="Mobile">
+      <nav class="nx-navbar__mobile-links" :aria-label="t('nav.mobile')">
         <a
-          href="/products"
+          :href="localePath('/products')"
           class="nx-navbar__mobile-link"
           :class="{ 'is-active': isActive('/products') }"
           @click="mobileOpen = false"
-          >Products</a
+          >{{ t('nav.products') }}</a
         >
         <a
-          href="/solutions"
+          :href="localePath('/solutions')"
           class="nx-navbar__mobile-link"
           :class="{ 'is-active': isActive('/solutions') }"
           @click="mobileOpen = false"
-          >Solutions</a
+          >{{ t('nav.solutions') }}</a
         >
         <a
-          href="/resources"
+          :href="localePath('/resources')"
           class="nx-navbar__mobile-link"
           :class="{ 'is-active': isActive('/resources') }"
           @click="mobileOpen = false"
-          >Resources</a
+          >{{ t('nav.resources') }}</a
         >
         <a
-          href="/about"
+          :href="localePath('/about')"
           class="nx-navbar__mobile-link"
           :class="{ 'is-active': isActive('/about') }"
           @click="mobileOpen = false"
-          >About</a
+          >{{ t('nav.about') }}</a
         >
         <a
-          href="/contact"
+          :href="localePath('/contact')"
           class="nx-navbar__mobile-link"
           :class="{ 'is-active': isActive('/contact') }"
           @click="mobileOpen = false"
-          >Contact</a
+          >{{ t('nav.contact') }}</a
         >
       </nav>
+      <NxLanguageSwitch class="nx-navbar__mobile-lang" />
       <a
-        :href="ctaHref"
+        :href="resolvedCtaHref"
         class="nx-btn nx-btn--primary nx-navbar__mobile-cta"
         @click="mobileOpen = false"
-        >{{ ctaLabel }}</a
+        >{{ resolvedCtaLabel }}</a
       >
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { ref, computed } from 'vue'
   import { products } from '~/config/products'
 
-  withDefaults(defineProps<{ ctaLabel?: string; ctaHref?: string }>(), {
-    ctaLabel: 'Get started',
+  const props = withDefaults(defineProps<{ ctaLabel?: string; ctaHref?: string }>(), {
+    ctaLabel: undefined,
     // /get-started and /pricing were both removed — this points at the
     // same in-page section the hero's primary button uses, since there's
     // no standalone signup/pricing page left.
     ctaHref: '/#products'
   })
+
+  const { t } = useI18n()
+  const localePath = useLocalePath()
+
+  const resolvedCtaLabel = computed(() => props.ctaLabel ?? t('nav.cta_default'))
+  const resolvedCtaHref = computed(() => localePath(props.ctaHref))
 
   // "Future Products" is a placeholder, not a real navigable product — the
   // dropdown only ever lists real products, same single source of truth
@@ -161,9 +180,13 @@
 
   const mobileOpen = ref(false)
   const route = useRoute()
-  // Prefix match (not just exact) so e.g. /resources/<slug> still highlights
-  // "Resources" and /products/<slug> still highlights "Products".
-  const isActive = (path: string) => route.path === path || route.path.startsWith(`${path}/`)
+  // Prefix match (not just exact) against the LOCALIZED path — route.path is
+  // already locale-prefixed (e.g. /km/about), so comparing against the bare
+  // English path would never match on Khmer pages.
+  const isActive = (path: string) => {
+    const target = localePath(path)
+    return route.path === target || route.path.startsWith(`${target}/`)
+  }
 </script>
 
 <style scoped>
@@ -432,7 +455,7 @@
         opacity 450ms ease;
     }
     .nx-navbar__mobile-panel.is-open {
-      max-height: 480px;
+      max-height: 600px;
       opacity: 1;
       border-top-color: var(--nx-line);
     }
@@ -451,6 +474,9 @@
     }
     .nx-navbar__mobile-link.is-active {
       color: var(--nx-orange);
+    }
+    .nx-navbar__mobile-lang {
+      margin: 16px 16px 0;
     }
     .nx-navbar__mobile-cta {
       display: flex;

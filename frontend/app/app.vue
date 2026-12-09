@@ -65,6 +65,12 @@ const i18nHead = useLocaleHead()
 useHead(() => ({
   htmlAttrs: {
     ...i18nHead.value.htmlAttrs,
+    // Plain two-letter code ("en"/"km"), not the region-specific tag
+    // (locale.language, e.g. "km-KH") useLocaleHead() uses by default —
+    // the hreflang <link> alternates below still carry the more specific
+    // region tags, which is the actually-recommended SEO shape; this just
+    // keeps the visible <html lang> attribute itself simple.
+    lang: locale.value,
     class: isDark.value ? 'dark' : ''
   },
   link: [...(i18nHead.value.link || [])],

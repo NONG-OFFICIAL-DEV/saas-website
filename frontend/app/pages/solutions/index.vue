@@ -1,6 +1,6 @@
 <template>
   <div class="nx-page">
-    <NxNavbar cta-label="Start a project" cta-href="#inquiry" />
+    <NxNavbar :cta-label="t('solutions.nav.cta_label')" cta-href="#inquiry" />
     <main>
       <NxSolutionsHero />
       <NxServicesOverview />
@@ -10,9 +10,9 @@
         :key="service.id"
         :id="service.id"
         :number="service.number"
-        :name="service.name"
-        :paragraph="service.detailParagraph"
-        :sub-services="service.subServices"
+        :name="t(service.name)"
+        :paragraph="t(service.detailParagraph)"
+        :sub-services="service.subServices.map((key) => t(key))"
         :layout="service.layout"
       >
         <template #preview>
@@ -38,6 +38,8 @@
   // other route keeps the existing shadcn-vue/dark design system and CMS
   // content untouched (see frontend/CLAUDE.md).
   definePageMeta({ layout: false })
+
+  const { t } = useI18n()
 
   import { services } from '~/config/services'
   // Explicit imports — these components are only ever referenced here via
@@ -65,15 +67,14 @@
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
   useSeoMeta({
-    title: 'Nexstack Solutions — Design it. Build it. Ship it.',
-    description:
-      'Nexstack is a digital agency and development studio: websites, software, mobile apps, product design, cloud/DevOps and API integration, from concept to deployment.'
+    title: () => t('solutions.seo_title'),
+    description: () => t('solutions.seo_description')
   })
 
   // Smooth-scrolling anchor links (#web, #services, #inquiry, ...) is

@@ -21,186 +21,59 @@
       "live": "Live",
       "beta": "Beta",
       "coming_soon": "Coming Soon"
-    }
-  },
-  "coming_soon": {
-    "title": "Coming soon",
-    "desc": "We're still building this page. Check back soon."
+    },
+    "filter_categories": "Filter by category",
+    "interface_preview": "Interface preview · example data"
   },
   "button": {
     "delete": "Delete",
     "cancel": "Cancel",
     "yes": "Yes",
-    "learn_more": "Learn more",
-    "view_products": "View Products",
-    "chat_telegram": "Chat on Telegram",
-    "start_free_trial": "Start Free Trial",
-    "start_free": "Start free",
-    "get_started": "Get started",
-    "contact_sales": "Contact sales",
-    "visit_site": "Visit site",
-    "continue": "Continue",
-    "back": "Back",
-    "back_to_home": "Back to Nexstack",
-    "back_to_pricing": "Back to pricing",
-    "change_plan": "Change plan",
-    "create_account": "Create my account",
-    "sign_in": "Sign in",
-    "tap_to_upload": "Tap to upload",
     "view_privacy_policy": "View Privacy Policy",
     "view_terms_of_service": "View Terms of Service"
   },
-  "home": {
-    "biz": {
-      "tag": "BUILT FOR EVERY BUSINESS",
-      "title": "One system, every business type",
-      "restaurant": "Restaurant",
-      "cafe": "Cafe",
-      "minimart": "Mini Mart",
-      "retail": "Clothes shop",
-      "bakery": "Bakery"
-    },
-    "features": {
-      "tag": "FEWER TOOLS. FASTER OPERATIONS.",
-      "title": "Everything Runs on One System",
-      "qr_title": "QR Code Ordering",
-      "qr_desc": "Customers scan, browse, and order straight from their phone no app to download, no waiting for a server to take the order.",
-      "kitchen_title": "Real-Time Kitchen Display",
-      "kitchen_desc": "The moment an order's placed, it's on the kitchen screen. The moment it's ready, front-of-house knows instantly, automatically.",
-      "branch_title": "Multi-Branch Management",
-      "branch_desc": "Run one branch or twenty from a single account. Each location keeps its own stock and staff, but you see it all from one dashboard.",
-      "printing_title": "Receipt & Hardware Printing",
-      "printing_desc": "Clean, crisp receipts every time including proper Khmer script rendering, with no cut-off characters or layout glitches on your printer.",
-      "analytics_title": "Live Revenue Analytics",
-      "analytics_desc": "Know what's selling, what's not, and what each branch made today updated live, not after you close the register.",
-      "payments_title": "Digital Payments",
-      "payments_desc": "Accept the payment methods your customers already use, without a second device at the counter."
-    },
-    "inventory": {
-      "tag": "INVENTORY MANAGEMENT",
-      "title": "Always know what's in stock",
-      "sub": "Purchase orders, stock movements, adjustments, and low-stock alerts keep your shelves full and numbers accurate.",
-      "f1": "Sales and profit reports by period",
-      "f2": "Full stock movement ledger",
-      "f3": "Low stock alerts & reorder levels",
-      "f4": "Stock count & manual adjustments"
-    },
-    "products_teaser": {
-      "tag": "What I build",
-      "title": "Independent products, built to last",
-      "sub": "Each one solves a specific problem for a specific kind of business. More are on the way."
-    },
-    "benefits": {
-      "eyebrow": "Why Choose Nexstack",
-      "title": "Built to save you time and grow your revenue",
-      "items": {
-        "save_time": {
-          "title": "Save Time",
-          "desc": "Automate daily tasks so you can focus on your customers."
-        },
-        "reduce_errors": {
-          "title": "Reduce Errors",
-          "desc": "Fewer manual mistakes in sales, stock, and cash counts."
-        },
-        "increase_sales": {
-          "title": "Increase Sales",
-          "desc": "Spot your best sellers and act on them faster."
-        },
-        "real_time_reports": {
-          "title": "Real-Time Reports",
-          "desc": "Know exactly what's selling, right now, from any device."
-        },
-        "easy_to_use": {
-          "title": "Easy to Use",
-          "desc": "A clean interface your staff can learn in minutes."
-        },
-        "cloud_based": {
-          "title": "Cloud-Based",
-          "desc": "Access your business from anywhere, on any device."
-        },
-        "secure_data": {
-          "title": "Secure Data",
-          "desc": "Your sales and customer data stay encrypted and backed up."
-        },
-        "affordable": {
-          "title": "Affordable Pricing",
-          "desc": "Transparent plans with no hidden fees, ever."
-        }
-      }
-    },
-    "cta": {
-      "title": "Not sure where to start?",
-      "sub": "Browse everything I've built and pick what fits your business, or reach out directly if you want to talk it through first.",
-      "reassurance": {
-        "no_fees": "No agencies",
-        "setup": "Direct support",
-        "cancel_anytime": "More products coming"
-      }
-    },
-    "how_it_works": {
-      "tag": "How it works",
-      "title": "Up and running in three steps",
-      "sub": "No sales calls, no waiting on approval — you're using the real product within minutes.",
-      "step1_title": "Choose your product",
-      "step1_desc": "Pick the one built for your kind of business — Nexstack POS or Studio Management.",
-      "step2_title": "Tell us about your business",
-      "step2_desc": "A short form: business name, a few basics, and your login details. That's it.",
-      "step3_title": "Start right away",
-      "step3_desc": "Your account is created instantly — log in and start using it the same minute."
-    },
-    "showcase": {
-      "tag": "See it in action",
-      "title": "A closer look at what you get"
-    },
-    "faq_teaser": {
-      "tag": "FAQ",
-      "title": "Common questions",
-      "sub": "A few things people usually ask before getting started.",
-      "view_all": "View all questions"
-    }
-  },
-  "pos": {
-    "tag": "The All-in-One Smart POS for F&B Excellence",
-    "title": "Elevate Your Restaurant with Seamless Management",
-    "sub": "Streamline your entire operation—from table-side ordering to real-time kitchen sync—ensuring faster service and higher profitability.",
-    "f1": "Precision Table & Order Management",
-    "f2": "Optimized Staff Efficiency & Faster Turnaround",
-    "f3": "Works on Tablet & iPad",
-    "f4": "Real-Time Analytics & Secure Multi-Channel Payments"
-  },
-  "scan_menu": {
-    "tag": "Mobile Ordering",
-    "title": "Let Customers Order From Their Phone",
-    "subtitle": "Scan a QR code, browse the menu, and place orders no app download needed.",
-    "feat1": "Scan QR & Order Instantly",
-    "feat2": "Dine-In Ordering from Your Table",
-    "feat3": "Faster Service, Less Waiting Time",
-    "feat4": "Works on Mobile, Tablet & iPad"
+  "nav": {
+    "primary": "Primary",
+    "mobile": "Mobile",
+    "products": "Products",
+    "solutions": "Solutions",
+    "resources": "Resources",
+    "about": "About",
+    "contact": "Contact",
+    "see_all_products": "See all products",
+    "toggle_menu": "Toggle menu",
+    "cta_default": "Get started"
   },
   "footer": {
+    "brand_desc": "A multi-product technology brand building digital tools for everyday business operations.",
+    "copyright": "© 2026 Nexstack. All rights reserved.",
+    "social_x": "Nexstack on X",
+    "social_linkedin": "Nexstack on LinkedIn",
+    "social_instagram": "Nexstack on Instagram",
+    "services_heading": "Services",
+    "service_web": "Website development",
+    "service_software": "Software and systems",
+    "service_mobile": "Mobile apps",
+    "service_design": "UI/UX and product design",
+    "service_cloud": "Cloud and DevOps",
+    "service_api": "API and integration",
     "products_heading": "Products",
-    "links_heading": "Company",
-    "platform_heading": "Platform",
-    "web_only": "Web-based Platform",
-    "web_only_sub": "No download needed, works in any browser",
-    "follow_heading": "Follow Us",
-    "copy": "© 2026 Nexstack. All rights reserved."
+    "product_smart_store": "Smart Store",
+    "product_menu": "Menu",
+    "product_photo_studio": "Photo Studio",
+    "product_all": "All products",
+    "company_heading": "Company",
+    "resources_heading": "Resources",
+    "resources_guides": "Guides"
   },
-  "products_hub": {
-    "tag": "Products",
-    "title": "Everything I've built, in one place",
-    "sub": "Independent SaaS products, each solving one problem well. Pick one to see what it does and how to get started.",
-    "empty": "No products published yet check back soon."
-  },
-  "solutions_hub": {
-    "tag": "Solutions",
-    "title": "Built for your kind of business",
-    "sub": "Pick the business type closest to yours to see exactly which product fits and what it does for you.",
-    "empty": "No solutions published yet check back soon."
-  },
-  "testimonials": {
-    "eyebrow": "What business owners say",
-    "title": "Real businesses, real results"
+  "error": {
+    "eyebrow": "Error {code}",
+    "not_found_title": "Page not found.",
+    "generic_title": "Something went wrong.",
+    "not_found_desc": "The page you're looking for doesn't exist or may have moved.",
+    "generic_desc": "An unexpected error occurred.",
+    "back_home": "Back to home",
+    "contact_us": "Contact us"
   },
   "legal": {
     "last_updated": "Last updated",
@@ -276,36 +149,705 @@
       }
     }
   },
-  "contact_page": {
-    "tag": "Contact",
-    "title": "Let's talk",
-    "sub": "No ticket queues, no support bots — send a message directly, or pick whichever channel below is easiest.",
-    "email_label": "Email",
-    "phone_label": "Phone",
-    "telegram_label": "Telegram",
-    "telegram_value": "Chat directly",
-    "address_label": "Address",
-    "socials_title": "Or find me here",
-    "form_title": "Send a message",
-    "form_sub": "Opens your email app with this pre-filled — nothing is sent from here directly.",
-    "form_name": "Your name",
-    "form_name_placeholder": "e.g. Sokha Chan",
-    "form_email": "Your email",
-    "form_email_placeholder": "you{'@'}example.com",
-    "form_message": "Message",
-    "form_message_placeholder": "What can I help with?",
-    "form_submit": "Open email to send",
-    "form_error_name": "Please enter your name",
-    "form_error_email": "Please enter a valid email",
-    "form_error_message": "Please enter a message"
+  "home": {
+    "seo_title": "Nexstack — Build smarter. Run better.",
+    "seo_description": "Nexstack is a multi-product technology brand building digital tools for everyday business operations: Smart Store, Menu and Photo Studio.",
+    "hero": {
+      "eyebrow": "DIGITAL PRODUCTS · BUSINESS SOLUTIONS",
+      "line1_prefix": "Build",
+      "line1_accent": "smarter.",
+      "line2_prefix": "Run",
+      "line2_accent": "better.",
+      "lead": "Everything your business needs to operate, grow, and work smarter, powered by thoughtfully designed digital products.",
+      "cta_primary": "Explore our products",
+      "cta_secondary": "About Nexstack",
+      "card_menu_label": "Menu · Coffee",
+      "chip_menu_a": "Browsing",
+      "chip_menu_b": "Added",
+      "menu_item_name": "Flat white",
+      "card_store_label": "Smart Store · Order 1042",
+      "chip_store_a": "Pending",
+      "chip_store_b": "Paid",
+      "store_meta": "2 items · Table 6",
+      "card_studio_label": "Photo Studio · Saturday",
+      "chip_studio_a": "Requested",
+      "chip_studio_b": "Confirmed",
+      "studio_title": "Portrait session",
+      "studio_meta": "10:30 · Studio B",
+      "strip_accent": "More coming"
+    },
+    "final_cta": {
+      "title_line1": "Your next business upgrade",
+      "title_line2": "starts here.",
+      "lead": "Discover digital products designed to make everyday business operations easier.",
+      "cta": "Explore Nexstack Products"
+    },
+    "how_it_works": {
+      "eyebrow": "How it works",
+      "title": "Three steps. No friction.",
+      "step1_title": "Discover",
+      "step1_description": "Find the right digital solution for your business.",
+      "step2_title": "Get started",
+      "step2_description": "Set up your workspace and configure your products.",
+      "step3_title": "Grow",
+      "step3_description": "Manage your operations and improve your business."
+    },
+    "menu_showcase": {
+      "cafe_name": "Golden Hour Café",
+      "category_coffee": "Coffee",
+      "category_pastries": "Pastries",
+      "category_breakfast": "Breakfast",
+      "item_1_name": "Flat white",
+      "item_1_description": "Double shot, steamed milk",
+      "item_2_name": "Iced latte",
+      "item_2_description": "Espresso over ice, milk of choice",
+      "item_3_name": "Butter croissant",
+      "item_3_description": "Baked fresh every morning",
+      "order_btn": "View order · 2 items",
+      "editor_label": "Editor",
+      "editor_chip": "Live in 1 second",
+      "eyebrow": "Menu · Restaurants and cafés",
+      "title": "Your menu, one scan away.",
+      "lead": "Customers scan a code at their table and see your full menu instantly — photos, prices and categories, always up to date.",
+      "feature_1": "QR code for every table or counter",
+      "feature_2": "Photos, categories and descriptions",
+      "feature_3": "Edit prices and items in seconds",
+      "feature_4": "Works on any phone, nothing to install",
+      "explore": "Explore product"
+    },
+    "store_showcase": {
+      "eyebrow": "Smart Store · Retail and restaurants",
+      "title": "Everything your store needs. Nothing it doesn't.",
+      "explore": "Explore product",
+      "nav_aria_label": "Example Smart Store navigation",
+      "nav_dashboard": "Dashboard",
+      "nav_sales": "Sales",
+      "nav_orders": "Orders",
+      "nav_inventory": "Inventory",
+      "nav_customers": "Customers",
+      "nav_staff": "Staff",
+      "sales_overview": "Sales overview",
+      "this_week": "This week",
+      "kpi_revenue": "Revenue",
+      "kpi_orders": "Orders",
+      "kpi_avg_order": "Avg. order",
+      "low_stock": "Low stock",
+      "recent_orders": "Recent orders",
+      "col_order": "Order",
+      "col_items": "Items",
+      "col_total": "Total",
+      "col_status": "Status",
+      "status_paid": "Paid",
+      "status_kitchen": "In kitchen",
+      "stock_1": "Oat milk",
+      "stock_2": "Coffee beans",
+      "stock_3": "Paper cups",
+      "feature_1_title": "Checkout",
+      "feature_1_description": "Fast point of sale",
+      "feature_2_title": "Inventory",
+      "feature_2_description": "Stock that updates with every sale",
+      "feature_3_title": "Orders",
+      "feature_3_description": "Counter and table orders in one list",
+      "feature_4_title": "Reports",
+      "feature_4_description": "Daily sales at a glance"
+    },
+    "studio_showcase": {
+      "eyebrow": "Photo Studio · Studios and photographers",
+      "title_line1": "Every booking.",
+      "title_line2": "Every client.",
+      "title_line3": "One calendar.",
+      "schedule_title": "Studio schedule",
+      "day_mon": "Mon",
+      "day_tue": "Tue",
+      "day_wed": "Wed",
+      "day_thu": "Thu",
+      "day_fri": "Fri",
+      "client_name": "Maya Chen",
+      "client_meta": "Portrait session · Dec 12",
+      "lead": "Every booking, every client and every room in one shared calendar — so nothing gets double-booked and nothing falls through the cracks.",
+      "feature_1": "Online booking",
+      "feature_2": "Customer records",
+      "feature_3": "Studio and room schedule",
+      "explore": "Explore product",
+      "note": "Feature lists are working copy. Confirm against each product before launch."
+    },
+    "sales_chart": {
+      "day_mon": "Mon",
+      "day_tue": "Tue",
+      "day_wed": "Wed",
+      "day_thu": "Thu",
+      "day_fri": "Fri",
+      "day_sat": "Sat",
+      "day_sun": "Sun",
+      "aria_label": "Example weekly revenue chart, Monday through Sunday, Saturday highest"
+    },
+    "why_section": {
+      "eyebrow": "Why Nexstack",
+      "title": "Technology should make business simpler.",
+      "principle_1_title": "Simple by design",
+      "principle_1_description": "Easy-to-use tools without unnecessary complexity.",
+      "principle_2_title": "Built for real businesses",
+      "principle_2_description": "Solutions designed around real operational needs.",
+      "principle_3_title": "Connected ecosystem",
+      "principle_3_description": "Multiple products working toward better business operations."
+    },
+    "products_index": {
+      "eyebrow": "Our products",
+      "title": "One ecosystem. Multiple possibilities.",
+      "lead": "Purpose-built digital tools designed to simplify everyday business operations.",
+      "store_description": "POS, inventory, orders, and business management for retail and restaurants.",
+      "kpi_revenue": "Revenue",
+      "kpi_orders": "Orders",
+      "kpi_avg_order": "Avg. order",
+      "menu_description": "Digital QR menus that help restaurants and cafés manage their menus and customer experience.",
+      "cafe_name": "Golden Hour Café",
+      "menu_item_1": "Flat white",
+      "menu_item_2": "Iced latte",
+      "qr_aria_label": "Example QR code linking to a digital menu",
+      "studio_description": "A digital platform for photo studios to manage bookings, customers, and studio operations.",
+      "day_mon": "Mon",
+      "day_tue": "Tue",
+      "day_wed": "Wed",
+      "day_thu": "Thu",
+      "day_fri": "Fri"
+    },
+    "product_row": {
+      "explore": "Explore product"
+    }
   },
-  "docs_page": {
-    "tag": "Documentation",
-    "title": "See it in action",
-    "sub": "A short walkthrough of each product — written guides are on the way.",
-    "video_coming_soon": "Demo video coming soon.",
-    "watch_video": "Watch the demo",
-    "need_more_help": "Have a question the video didn't answer?",
-    "go_to_help": "Visit the Help Center"
+  "about": {
+    "seo_title": "About Nexstack — A developer who turns ideas into digital experiences.",
+    "seo_description": "Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.",
+    "hero": {
+      "eyebrow": "About",
+      "title_lead": "A developer who turns ideas into",
+      "title_accent": "digital experiences.",
+      "lead": "Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.",
+      "cta_work": "Work with me",
+      "cta_what": "What I do",
+      "photo_placeholder": "[Your photo]",
+      "fact_based_label": "Based in",
+      "fact_based_value": "Phnom Penh, Cambodia",
+      "fact_role_label": "Working as",
+      "fact_role_value": "Independent developer",
+      "fact_status_label": "Status",
+      "fact_status_value": "[Add availability]"
+    },
+    "services": {
+      "eyebrow": "What I do",
+      "title": "Three things, done well.",
+      "intro": "I work on a small number of projects at a time, so each one gets my full attention.",
+      "web_title": "Web Development",
+      "web_description": "Fast, clear websites that look right on every screen and are easy for you to update.",
+      "web_item1": "Business and corporate websites",
+      "web_item2": "E-commerce and landing pages",
+      "web_item3": "CMS development",
+      "mobile_title": "Mobile & Software Development",
+      "mobile_description": "Apps and custom systems built around the way your business actually works.",
+      "mobile_item1": "iOS, Android and cross-platform apps",
+      "mobile_item2": "Custom systems, POS and booking",
+      "mobile_item3": "APIs and integrations",
+      "design_title": "UI/UX Design",
+      "design_description": "Interfaces that are simple to understand and pleasant to use, designed before they are built.",
+      "design_item1": "Website and mobile app design",
+      "design_item2": "Dashboards and prototypes",
+      "design_item3": "Design systems"
+    },
+    "approach": {
+      "eyebrow": "My approach",
+      "title": "Understand. Build. Deliver.",
+      "step1_title": "Understand",
+      "step1_description": "We talk first. I learn your goals, your customers and what success looks like, then agree a simple plan.",
+      "step2_title": "Build",
+      "step2_description": "I design and develop in small steps and show you real progress along the way, so there are no surprises.",
+      "step3_title": "Deliver",
+      "step3_description": "I launch it, make sure it works, and walk you through everything so you can use it with confidence."
+    },
+    "cta": {
+      "title_line1": "Have an idea?",
+      "title_line2": "Let's build it.",
+      "lead": "Tell me what you have in mind. I'll reply with a few questions and a simple next step.",
+      "button": "Start a conversation",
+      "email_placeholder": "[Your email]"
+    }
+  },
+  "contact": {
+    "seo_title": "Contact Nexstack — Have a project in mind? Let's make it happen.",
+    "seo_description": "Have an idea, need a website, or looking for a developer? I'd love to hear what you're working on.",
+    "hero": {
+      "eyebrow": "LET'S CONNECT",
+      "title_line1": "Have a project in mind?",
+      "title_accent": "Let's make it happen.",
+      "lead": "Have an idea, need a website, or looking for a developer? I'd love to hear what you're working on."
+    },
+    "section": {
+      "title": "Let's start a conversation.",
+      "lead": "Tell me about your project, your goals, or simply say hello. I'm always open to discussing interesting ideas and opportunities."
+    },
+    "form": {
+      "title": "Tell me about your project.",
+      "honeypot_label": "Website",
+      "name_label": "Full name",
+      "email_label": "Email address",
+      "company_label": "Company / business name",
+      "project_type_label": "Project type",
+      "project_type_placeholder": "Select a type",
+      "budget_label": "Estimated budget",
+      "budget_placeholder": "e.g. $[amount]",
+      "description_label": "Project description",
+      "submit_sending": "Sending…",
+      "submit_cta": "Send Inquiry →",
+      "optional_suffix": "optional",
+      "success_title": "Thank you. Inquiry received.",
+      "success_lead_before": "I'll read it carefully and reply to",
+      "success_lead_after": "[reply time]. In the meantime, feel free to message me on Telegram.",
+      "success_reset_cta": "Send another inquiry",
+      "helper_privacy": "Your details are only used to reply to your inquiry."
+    },
+    "info": {
+      "email_label": "Email",
+      "telegram_label": "Telegram",
+      "location_label": "Location",
+      "location_value": "Phnom Penh, Cambodia",
+      "availability_label": "Availability",
+      "availability_value": "[Open for new projects: add your status]",
+      "availability_note": "Project inquiries welcome. [Typical reply time: add yours]"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Quick answers.",
+      "q1_question": "What types of projects do you work on?",
+      "q1_answer": "Business and portfolio websites, online stores, landing pages, custom business systems, mobile apps and UI/UX design. If it doesn't fit neatly, send it anyway.",
+      "q2_question": "How do we get started?",
+      "q2_answer": "Send the form or message me on Telegram. I reply with a few questions, then share a simple plan with scope, timeline and cost. Nothing starts until you're happy with it.",
+      "q3_question": "Do you provide ongoing support?",
+      "q3_answer": "[CONFIRM: your support options]"
+    },
+    "telegram": {
+      "title": "Prefer a quick conversation?",
+      "lead": "Reach out directly through Telegram for a faster conversation."
+    },
+    "errors": {
+      "name_required": "Please tell me your name.",
+      "email_required": "Please enter your email address.",
+      "email_invalid": "That email address looks incomplete. Check it and try again.",
+      "project_type_required": "Please choose a project type.",
+      "description_too_short": "Please add a few details about your project (at least 20 characters).",
+      "needs_attention": "A few fields need attention before this can be sent.",
+      "rate_limited": "Too many submissions — please wait a few minutes and try again.",
+      "network": "Something went wrong and your message was not sent. Please try again, or message me on Telegram."
+    },
+    "project_types": {
+      "website": "Website Development",
+      "software": "Software & System Development",
+      "mobile": "Mobile App Development",
+      "design": "UI/UX Design",
+      "other": "Other"
+    }
+  },
+  "products": {
+    "seo": {
+      "title": "Nexstack Products — Digital tools for the way businesses work.",
+      "description": "Explore Nexstack’s growing collection of thoughtfully designed software products, built to simplify operations and help businesses move forward."
+    },
+    "hero": {
+      "eyebrow": "ALL PRODUCTS · SOFTWARE BY NEXSTACK",
+      "title_main": "Digital tools for the way businesses",
+      "title_accent": "work.",
+      "lead": "Explore our growing collection of thoughtfully designed software products, built to simplify operations and help businesses move forward.",
+      "cta_browse": "Browse products ↓",
+      "cta_featured": "See featured",
+      "menu_chip_coffee": "Coffee",
+      "menu_chip_pastries": "Pastries",
+      "caption": "Interface preview · example data"
+    },
+    "common": {
+      "nav_dashboard": "Dashboard",
+      "nav_sales": "Sales",
+      "nav_orders": "Orders",
+      "nav_inventory": "Inventory",
+      "nav_customers": "Customers",
+      "nav_staff": "Staff",
+      "kpi_revenue": "Revenue",
+      "kpi_low_stock": "Low stock",
+      "day_mon": "Mon",
+      "day_tue": "Tue",
+      "day_wed": "Wed",
+      "day_thu": "Thu",
+      "day_fri": "Fri",
+      "view_order_cta": "View order · 2 items",
+      "available": "Available",
+      "coming_soon": "Coming soon",
+      "explore": "Explore"
+    },
+    "directory": {
+      "eyebrow": "Product directory",
+      "title": "Find the right tool.",
+      "side": "Search by name, browse by category, or filter by what is available today.",
+      "unit_singular": "product",
+      "unit_plural": "products",
+      "empty_message": "No products match. Try another search or reset the filters.",
+      "reset_button": "Reset filters",
+      "note": "Availability and categories are working copy. [CONFIRM: real launch status of each product]"
+    },
+    "filter": {
+      "search_label": "Search products",
+      "search_placeholder": "Search products…",
+      "availability_group_aria": "Filter by availability",
+      "sort_group_aria": "Sort products",
+      "availability_all": "All",
+      "availability_now": "Available now",
+      "sort_featured": "Featured",
+      "sort_az": "A to Z"
+    },
+    "featured": {
+      "eyebrow": "Featured products",
+      "title": "Built for real work.",
+      "menu_category_line": "02 · Restaurant & Retail",
+      "menu_description": "Digital QR menus for restaurants and cafés.",
+      "menu_chip_qr": "QR menu",
+      "menu_chip_edit_live": "Edit live",
+      "studio_category_line": "03 · Creative & Studio",
+      "studio_description": "Photography studio and booking management.",
+      "studio_chip_early_access": "Early access",
+      "studio_chip_bookings": "Bookings",
+      "studio_chip_clients": "Clients",
+      "large_category_line": "01 · Business management",
+      "large_description": "POS, sales, inventory, and business management.",
+      "large_chip_category": "Restaurant & Retail",
+      "large_feature_1": "Fast checkout and POS",
+      "large_feature_2": "Live inventory and low-stock alerts",
+      "large_feature_3": "Orders, customers and staff",
+      "large_feature_4": "Sales reports",
+      "large_sales_overview": "Sales overview",
+      "large_this_week": "This week",
+      "large_order_sample": "Order 1042 · Table 6",
+      "large_paid": "Paid"
+    },
+    "future": {
+      "category_line": "04 · Productivity",
+      "name": "Future Products",
+      "description": "Additional products as they become available.",
+      "slot_05": "Slot 05",
+      "slot_06": "Slot 06",
+      "suggest_cta": "Suggest a tool"
+    },
+    "ecosystem": {
+      "eyebrow": "Product ecosystem",
+      "title_line1": "Different products.",
+      "title_line2": "One vision.",
+      "side": "Every Nexstack product stands on its own — but each one shares the same account foundation, the same design language, and the same support team.",
+      "node_next_product": "Next product",
+      "tag_smart_store": "POS · Inventory",
+      "tag_menu": "QR menus",
+      "tag_photo_studio": "Bookings",
+      "bar_label": "Nexstack platform · shared by every product",
+      "bar_account": "One account",
+      "bar_design": "One design language",
+      "bar_support": "One support team",
+      "bar_connect": "Built to connect",
+      "note": "Shared foundations shown are the product vision. [CONFIRM: which capabilities are shared today]"
+    },
+    "principles": {
+      "eyebrow": "Why Nexstack",
+      "title": "Principles behind every product.",
+      "item1_title": "Simple by design",
+      "item1_desc": "Easy-to-use tools without unnecessary complexity.",
+      "item2_title": "Built for real businesses",
+      "item2_desc": "Designed around the way shops, cafés and studios actually operate.",
+      "item3_title": "Modern technology",
+      "item3_desc": "Fast, reliable software that works on the devices you already use.",
+      "item4_title": "Continuously evolving",
+      "item4_desc": "Regular improvements, and new products as the ecosystem grows."
+    },
+    "cta": {
+      "eyebrow": "Custom solutions",
+      "title_main": "Need something beyond",
+      "title_accent": "ready-made",
+      "title_suffix": "software?",
+      "lead": "We also design and develop custom digital solutions tailored to your business.",
+      "button": "Explore our solutions"
+    },
+    "config": {
+      "tab_all": "All Products",
+      "category_business": "Business Management",
+      "category_restaurant_retail": "Restaurant & Retail",
+      "category_creative_studio": "Creative & Studio",
+      "category_productivity": "Productivity",
+      "status_available": "Available",
+      "status_early_access": "Early access",
+      "status_coming_soon": "Coming soon",
+      "smart_store_description": "POS, sales, inventory, and business management.",
+      "smart_store_feature_1": "Fast checkout and POS",
+      "smart_store_feature_2": "Live inventory and low-stock alerts",
+      "smart_store_feature_3": "Orders, customers and staff",
+      "smart_store_feature_4": "Sales reports",
+      "menu_description": "Digital QR menus for restaurants and cafés.",
+      "menu_feature_1": "QR code menus",
+      "menu_feature_2": "Live price editing",
+      "menu_feature_3": "No app required",
+      "photo_studio_description": "Photography studio and booking management.",
+      "photo_studio_feature_1": "Online booking",
+      "photo_studio_feature_2": "Customer records",
+      "photo_studio_feature_3": "Studio and room scheduling",
+      "future_description": "Additional products as they become available."
+    }
+  },
+  "resources": {
+    "hero": {
+      "eyebrow": "Resources",
+      "title_main": "Notes on building",
+      "title_accent": "for the web.",
+      "lead": "Guides and practical writing on websites, software and design, for people who want to build something good."
+    },
+    "posts": {
+      "eyebrow": "All posts",
+      "title": "Read, search, filter.",
+      "empty": "No posts match. Try a different search or category.",
+      "reset": "Reset filters",
+      "load_more": "Load more"
+    },
+    "seo_title": "Resources — Notes on building for the web | Nexstack",
+    "seo_description": "Guides and practical writing on websites, software and design, for people who want to build something good.",
+    "seo_blog_name": "Nexstack Resources",
+    "categories": {
+      "all": "All posts"
+    },
+    "search": {
+      "label": "Search posts",
+      "placeholder": "Search posts…",
+      "count": "{count} post | {count} posts"
+    },
+    "post": {
+      "reading_time": "{minutes} min"
+    },
+    "featured": {
+      "start_here": "Start here",
+      "meta": "{date} · {minutes} min read",
+      "show_less": "Show less",
+      "read_more": "Read more",
+      "browser_frame_label": "Featured · example data"
+    },
+    "cta": {
+      "title_main": "Rather talk it through?",
+      "title_accent": "Let's chat.",
+      "button": "Start a conversation"
+    },
+    "email_signup": {
+      "title": "Get new posts by email.",
+      "lead": "One short email when I publish something new. No spam, and you can leave at any time.",
+      "field_label": "Email address",
+      "submit": "Subscribe",
+      "submitting": "Subscribing…",
+      "success": "You're subscribed — thanks for reading.",
+      "invalid_email": "Please enter a valid email address.",
+      "generic_error": "Something went wrong. Please try again."
+    }
+  },
+  "solutions": {
+    "nav": {
+      "cta_label": "Start a project"
+    },
+    "seo_title": "Nexstack Solutions — Design it. Build it. Ship it.",
+    "seo_description": "Nexstack is a digital agency and development studio: websites, software, mobile apps, product design, cloud/DevOps and API integration, from concept to deployment.",
+    "hero": {
+      "eyebrow": "SOLUTIONS · DIGITAL AGENCY AND DEVELOPMENT STUDIO",
+      "line1": "Design it.",
+      "line2": "Build it.",
+      "line3": "Ship it.",
+      "lead": "Nexstack is a digital agency and development studio. We take your project from first sketch to a live, maintained product, with one team from concept to deployment.",
+      "cta_primary": "Start a project",
+      "cta_secondary": "See services",
+      "rail_concept": "Concept",
+      "rail_design": "Design",
+      "rail_development": "Development",
+      "rail_live": "Live"
+    },
+    "services": {
+      "eyebrow": "What we do",
+      "title": "Six services. One studio.",
+      "side": "From first sketch to a live, maintained product — one team across design, engineering and operations."
+    },
+    "process": {
+      "eyebrow": "Development process",
+      "title_line1": "Discover. Design.",
+      "title_line2": "Develop. Deploy.",
+      "tabs_aria_label": "Development process steps",
+      "step_label": "Step",
+      "deliverables_label": "What you get",
+      "note": "Typical time: [CONFIRM]",
+      "step1_title": "Discover",
+      "step1_headline": "A workshop on your goals, users and constraints.",
+      "step1_paragraph": "We start by understanding what you need and why — your goals, your users, and any technical or business constraints we have to design around.",
+      "step1_deliverable1": "Goals and scope document",
+      "step1_deliverable2": "User and system review",
+      "step1_deliverable3": "Project plan with timeline and estimate",
+      "step2_title": "Design",
+      "step2_headline": "Structure, interface and a clickable prototype.",
+      "step2_paragraph": "We map the structure, design the interface, and put together a clickable prototype you can react to before any code is written.",
+      "step2_deliverable1": "Wireframes and user flows",
+      "step2_deliverable2": "High-fidelity screens",
+      "step2_deliverable3": "Clickable prototype and design system",
+      "step3_title": "Develop",
+      "step3_headline": "Built in short cycles, shown every step.",
+      "step3_paragraph": "We build in short cycles and show progress every step of the way — nothing disappears into a black box until launch day.",
+      "step3_deliverable1": "Working builds you can review",
+      "step3_deliverable2": "Tested code in your repository",
+      "step3_deliverable3": "Integrations and APIs connected",
+      "step4_title": "Deploy",
+      "step4_headline": "Hosting, pipelines, monitoring, launch and handover.",
+      "step4_paragraph": "We set up hosting and deployment pipelines, launch the project, and hand everything over with monitoring and documentation in place.",
+      "step4_deliverable1": "Production deployment",
+      "step4_deliverable2": "Monitoring and backups",
+      "step4_deliverable3": "Documentation and team handover"
+    },
+    "tech": {
+      "eyebrow": "Technology expertise",
+      "title": "The right tools for the job.",
+      "side": "We choose a stack for your project, not for ours.",
+      "note": "Confirm this list matches your real stack before launch.",
+      "cat_frontend": "Frontend",
+      "cat_backend": "Backend",
+      "cat_mobile": "Mobile",
+      "cat_data": "Data",
+      "cat_cloud_devops": "Cloud and DevOps",
+      "cat_integrations": "Integrations",
+      "placeholder_payment_providers": "[YOUR PAYMENT PROVIDERS]"
+    },
+    "projects": {
+      "eyebrow": "Selected projects",
+      "title": "Work we are proud to ship.",
+      "chip_nexstack_product": "Nexstack product",
+      "smart_store_chip_software": "Software",
+      "smart_store_chip_pos": "POS",
+      "menu_chip_web": "Web",
+      "menu_chip_qr_system": "QR system",
+      "photo_studio_chip_booking": "Booking",
+      "photo_studio_chip_design": "Design",
+      "kpi_revenue": "Revenue",
+      "kpi_amount_placeholder": "[AMOUNT]",
+      "kpi_orders": "Orders",
+      "kpi_count_placeholder": "[COUNT]",
+      "kpi_low_stock": "Low stock",
+      "menu_cafe_name_placeholder": "[CAFÉ NAME]",
+      "menu_item_placeholder": "[Item name] · [PRICE]",
+      "menu_editor_label": "Editor",
+      "menu_live_chip": "Live in 1 second",
+      "day_mon": "Mon",
+      "day_tue": "Tue",
+      "day_wed": "Wed",
+      "day_thu": "Thu",
+      "day_fri": "Fri",
+      "placeholder_label": "Client project · [YOUR PROJECT NAME]",
+      "placeholder_cta": "Be the next project",
+      "view_project_cta": "View project"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Before you get in touch.",
+      "q1": "How does a project start?",
+      "a1": "With a short discovery conversation about your goals, users and constraints — see the four-step process above.",
+      "q2": "How long does a project take?",
+      "a2": "[CONFIRM: typical project timelines by service type]",
+      "q3": "How is pricing set?",
+      "a3": "[CONFIRM: pricing model — fixed quote, hourly rate, retainer, etc.]",
+      "q4": "Do you work with existing systems and designs?",
+      "a4": "[CONFIRM: policy on integrating with existing systems and designs]",
+      "q5": "Who owns the code and designs?",
+      "a5": "[CONFIRM: code and design ownership/IP terms]",
+      "q6": "Do you support the project after launch?",
+      "a6": "[CONFIRM: post-launch support and maintenance terms]"
+    },
+    "inquiry": {
+      "title_line1": "Have a project?",
+      "title_accent": "Let's build it.",
+      "lead": "Discover an agency and development studio that takes your project from first sketch to a live, maintained product.",
+      "email_prompt": "Prefer email? [YOUR EMAIL]",
+      "success_title": "Thanks — we got it.",
+      "success_message": "We'll reply to {email} about your project soon.",
+      "label_name": "Your name",
+      "label_email": "Email",
+      "label_need": "What do you need?",
+      "placeholder_need": "Select a service",
+      "label_message": "Tell us about the project",
+      "submit_label": "Send inquiry",
+      "need_option_other": "Not sure yet",
+      "error_name": "Please enter your name.",
+      "error_email": "Please enter a valid email address.",
+      "error_need": "Please select what you need.",
+      "error_message": "Please tell us a little about the project."
+    },
+    "web_preview": {
+      "cta": "Shop now",
+      "price_placeholder": "[PRICE]",
+      "editor_field_label": "Page title",
+      "editor_field_value": "Summer collection",
+      "editor_publish_chip": "Publish"
+    },
+    "services_data": {
+      "web": {
+        "category": "WEB",
+        "name": "Website development",
+        "tile_description": "Marketing sites, storefronts and content-managed websites built to convert.",
+        "detail_paragraph": "We design and build fast, maintainable websites — from marketing sites to full e-commerce storefronts — with content you can manage yourself after launch.",
+        "sub_service_1": "Business websites",
+        "sub_service_2": "Corporate websites",
+        "sub_service_3": "E-commerce websites",
+        "sub_service_4": "Landing pages",
+        "sub_service_5": "CMS development"
+      },
+      "software": {
+        "category": "SOFTWARE",
+        "name": "Software and system development",
+        "tile_description": "Custom systems that match how your business actually runs.",
+        "detail_paragraph": "We build custom software for the exact way your business operates — from CRMs and ERPs to POS systems, booking tools, and the automations that connect them.",
+        "sub_service_1": "Custom business systems",
+        "sub_service_2": "ERP and CRM",
+        "sub_service_3": "POS systems",
+        "sub_service_4": "Booking management",
+        "sub_service_5": "Workflow automation"
+      },
+      "mobile": {
+        "category": "MOBILE",
+        "name": "Mobile app development",
+        "tile_description": "Native and cross-platform apps connected to the systems behind them.",
+        "detail_paragraph": "We build iOS, Android and cross-platform apps, connected to the APIs and systems that power them — one codebase where it makes sense, native where it matters.",
+        "sub_service_1": "iOS applications",
+        "sub_service_2": "Android applications",
+        "sub_service_3": "Cross-platform applications",
+        "sub_service_4": "Mobile API integration"
+      },
+      "design": {
+        "category": "DESIGN",
+        "name": "UI/UX and product design",
+        "tile_description": "Wireframes, interfaces and design systems before a single line of code.",
+        "detail_paragraph": "We design the product before we build it — wireframes, high-fidelity interfaces, clickable prototypes and the design systems that keep everything consistent as it grows.",
+        "sub_service_1": "Website design",
+        "sub_service_2": "Mobile app design",
+        "sub_service_3": "SaaS dashboard design",
+        "sub_service_4": "Prototyping",
+        "sub_service_5": "Design systems"
+      },
+      "cloud": {
+        "category": "DEVOPS",
+        "name": "Cloud and DevOps",
+        "tile_description": "Infrastructure and pipelines that ship safely and scale quietly.",
+        "detail_paragraph": "We set up the infrastructure, containers and pipelines your product runs on, so every change ships the same safe way, every time.",
+        "sub_service_1": "Cloud infrastructure",
+        "sub_service_2": "Docker deployment",
+        "sub_service_3": "CI/CD pipelines",
+        "sub_service_4": "Server configuration"
+      },
+      "api": {
+        "category": "API",
+        "name": "API and system integration",
+        "tile_description": "APIs and integrations that connect your product to the tools you already use.",
+        "detail_paragraph": "We build REST APIs and connect your product to the payment providers, accounting tools and third-party services your business already depends on.",
+        "sub_service_1": "REST API development",
+        "sub_service_2": "Third-party integrations",
+        "sub_service_3": "Payment integrations",
+        "sub_service_4": "Business automation"
+      }
+    }
   }
 }

@@ -13,8 +13,8 @@
       <section id="posts" class="nx-section nx-resources-posts">
         <div class="nx-container">
           <div class="nx-resources-posts__head nx-reveal">
-            <span class="nx-mono nx-mono--accent">All posts</span>
-            <h2 class="nx-resources-posts__title">Read, search, filter.</h2>
+            <span class="nx-mono nx-mono--accent">{{ t('resources.posts.eyebrow') }}</span>
+            <h2 class="nx-resources-posts__title">{{ t('resources.posts.title') }}</h2>
           </div>
 
           <NxCategoryTabs
@@ -29,12 +29,12 @@
           </ul>
 
           <div v-if="matchingCount === 0" class="nx-resources-posts__empty">
-            <p>No posts match. Try a different search or category.</p>
-            <button type="button" class="nx-btn nx-btn--outline" @click="reset">Reset filters</button>
+            <p>{{ t('resources.posts.empty') }}</p>
+            <button type="button" class="nx-btn nx-btn--outline" @click="reset">{{ t('resources.posts.reset') }}</button>
           </div>
 
           <div v-if="hasMore" class="nx-resources-posts__more">
-            <button type="button" class="nx-btn nx-btn--outline" @click="loadMore">Load more</button>
+            <button type="button" class="nx-btn nx-btn--outline" @click="loadMore">{{ t('resources.posts.load_more') }}</button>
           </div>
         </div>
       </section>
@@ -49,24 +49,24 @@
 <script setup lang="ts">
   import { resourceCategories, resourceCategoryLabels } from '#shared/utils/resourcesSchema'
 
+  const { t } = useI18n()
+
   definePageMeta({ layout: false })
 
   useHead({
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
   useSeoMeta({
-    title: 'Resources — Notes on building for the web | Nexstack',
-    description:
-      'Guides and practical writing on websites, software and design, for people who want to build something good.',
-    ogTitle: 'Resources — Notes on building for the web | Nexstack',
-    ogDescription:
-      'Guides and practical writing on websites, software and design, for people who want to build something good.',
+    title: () => t('resources.seo_title'),
+    description: () => t('resources.seo_description'),
+    ogTitle: () => t('resources.seo_title'),
+    ogDescription: () => t('resources.seo_description'),
     ogType: 'website',
     twitterCard: 'summary_large_image'
   })
@@ -78,7 +78,7 @@
   const featuredPost = computed(() => allPosts.value.find((post) => post.featured) ?? allPosts.value[0])
 
   const categoryTabs = computed(() => [
-    { id: 'all', label: 'All posts' },
+    { id: 'all', label: t('resources.categories.all') },
     ...resourceCategories.map((category) => ({ id: category, label: resourceCategoryLabels[category] }))
   ])
 
@@ -88,21 +88,20 @@
   // No blogPost/BlogPosting entries — each post only ever expands in place
   // on this one page, there's no per-article URL for a BlogPosting's own
   // `url` to honestly point at.
-  useHead({
+  useHead(() => ({
     script: [
       {
         type: 'application/ld+json',
         innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Blog',
-          name: 'Nexstack Resources',
-          description:
-            'Guides and practical writing on websites, software and design, for people who want to build something good.',
+          name: t('resources.seo_blog_name'),
+          description: t('resources.seo_description'),
           url: 'https://www.nexstacktech.com/resources'
         })
       }
     ]
-  })
+  }))
 
   onMounted(() => {
     document.documentElement.style.scrollBehavior = 'smooth'

@@ -9,27 +9,27 @@
         </svg>
       </span>
 
-      <span class="nx-mono">01 · Business management</span>
+      <span class="nx-mono">{{ t('products.featured.large_category_line') }}</span>
       <h3 class="nx-featured-large__name">Smart Store</h3>
-      <p class="nx-featured-large__desc">POS, sales, inventory, and business management.</p>
+      <p class="nx-featured-large__desc">{{ t('products.featured.large_description') }}</p>
 
       <div class="nx-featured-large__chips">
-        <span class="nx-featured-large__chip">Restaurant &amp; Retail</span>
-        <span class="nx-featured-large__chip is-available">Available</span>
+        <span class="nx-featured-large__chip">{{ t('products.featured.large_chip_category') }}</span>
+        <span class="nx-featured-large__chip is-available">{{ t('products.common.available') }}</span>
       </div>
 
       <NxFeatureList
         lettered
         :items="[
-          { title: 'Fast checkout and POS' },
-          { title: 'Live inventory and low-stock alerts' },
-          { title: 'Orders, customers and staff' },
-          { title: 'Sales reports' }
+          { title: t('products.featured.large_feature_1') },
+          { title: t('products.featured.large_feature_2') },
+          { title: t('products.featured.large_feature_3') },
+          { title: t('products.featured.large_feature_4') }
         ]"
       />
 
       <a href="/#store" class="nx-link nx-featured-large__link"
-        >Explore Smart Store <NxArrowIcon
+        >{{ t('products.common.explore') }} Smart Store <NxArrowIcon
       /></a>
     </div>
 
@@ -39,31 +39,31 @@
           <div class="nx-featured-large__body">
             <aside class="nx-featured-large__sidebar">
               <span
-                v-for="item in ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']"
+                v-for="item in navItems"
                 :key="item"
                 class="nx-featured-large__nav-item"
                 :class="{ 'is-active': item === 'Dashboard' }"
-                >{{ item }}</span
+                >{{ t(navItemLabelKeys[item] ?? '') }}</span
               >
             </aside>
 
             <div class="nx-featured-large__main">
               <div class="nx-featured-large__main-head">
-                <h4>Sales overview</h4>
-                <span class="nx-featured-large__week-chip">This week</span>
+                <h4>{{ t('products.featured.large_sales_overview') }}</h4>
+                <span class="nx-featured-large__week-chip">{{ t('products.featured.large_this_week') }}</span>
               </div>
 
               <div class="nx-featured-large__kpis">
                 <div class="nx-featured-large__kpi">
-                  <span class="nx-mono">Revenue</span>
+                  <span class="nx-mono">{{ t('products.common.kpi_revenue') }}</span>
                   <strong>$6,480</strong>
                 </div>
                 <div class="nx-featured-large__kpi">
-                  <span class="nx-mono">Orders</span>
+                  <span class="nx-mono">{{ t('products.common.nav_orders') }}</span>
                   <strong>312</strong>
                 </div>
                 <div class="nx-featured-large__kpi">
-                  <span class="nx-mono">Low stock</span>
+                  <span class="nx-mono">{{ t('products.common.kpi_low_stock') }}</span>
                   <strong>3</strong>
                 </div>
               </div>
@@ -73,8 +73,8 @@
               </div>
 
               <div class="nx-featured-large__order">
-                <span>Order 1042 · Table 6</span>
-                <span class="nx-featured-large__paid-chip">Paid</span>
+                <span>{{ t('products.featured.large_order_sample') }}</span>
+                <span class="nx-featured-large__paid-chip">{{ t('products.featured.large_paid') }}</span>
               </div>
             </div>
           </div>
@@ -84,7 +84,19 @@
   </article>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+
+  const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
+  const navItemLabelKeys: Record<string, string> = {
+    Dashboard: 'products.common.nav_dashboard',
+    Sales: 'products.common.nav_sales',
+    Orders: 'products.common.nav_orders',
+    Inventory: 'products.common.nav_inventory',
+    Customers: 'products.common.nav_customers',
+    Staff: 'products.common.nav_staff'
+  }
+</script>
 
 <style scoped>
   .nx-featured-large {
@@ -159,7 +171,7 @@
     min-width: 640px;
   }
   .nx-featured-large__sidebar {
-    width: 150px;
+    min-width: 150px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;

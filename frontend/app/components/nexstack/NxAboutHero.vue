@@ -2,41 +2,40 @@
   <section class="nx-about-hero">
     <div class="nx-container">
       <p class="nx-mono nx-mono--accent nx-about-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-        About
+        {{ t('about.hero.eyebrow') }}
       </p>
       <h1 class="nx-about-hero__title nx-hero-anim" style="animation-delay: 120ms">
-        A developer who turns ideas into
-        <span class="nx-about-hero__accent">digital experiences.</span>
+        {{ t('about.hero.title_lead') }}
+        <span class="nx-about-hero__accent">{{ t('about.hero.title_accent') }}</span>
       </h1>
 
       <div class="nx-about-hero__panel nx-hero-anim" style="animation-delay: 240ms">
         <div class="nx-about-hero__left">
           <p class="nx-about-hero__lead">
-            Nexstack is an independent freelance brand focused on building modern websites,
-            applications, and digital solutions that help businesses grow.
+            {{ t('about.hero.lead') }}
           </p>
           <div class="nx-about-hero__actions">
-            <a href="/contact" class="nx-btn nx-btn--primary">Work with me <NxArrowIcon /></a>
-            <a href="#what" class="nx-btn nx-btn--outline">What I do</a>
+            <a href="/contact" class="nx-btn nx-btn--primary">{{ t('about.hero.cta_work') }} <NxArrowIcon /></a>
+            <a href="#what" class="nx-btn nx-btn--outline">{{ t('about.hero.cta_what') }}</a>
           </div>
         </div>
 
         <div class="nx-about-hero__right">
           <div class="nx-about-hero__photo" aria-hidden="true">
-            <span class="nx-mono">[Your photo]</span>
+            <span class="nx-mono">{{ t('about.hero.photo_placeholder') }}</span>
           </div>
           <dl class="nx-about-hero__facts">
             <div class="nx-about-hero__fact">
-              <dt class="nx-mono">Based in</dt>
-              <dd>Phnom Penh, Cambodia</dd>
+              <dt class="nx-mono">{{ t('about.hero.fact_based_label') }}</dt>
+              <dd>{{ t('about.hero.fact_based_value') }}</dd>
             </div>
             <div class="nx-about-hero__fact">
-              <dt class="nx-mono">Working as</dt>
-              <dd>Independent developer</dd>
+              <dt class="nx-mono">{{ t('about.hero.fact_role_label') }}</dt>
+              <dd>{{ t('about.hero.fact_role_value') }}</dd>
             </div>
             <div class="nx-about-hero__fact">
-              <dt class="nx-mono">Status</dt>
-              <dd>[Add availability]</dd>
+              <dt class="nx-mono">{{ t('about.hero.fact_status_label') }}</dt>
+              <dd>{{ t('about.hero.fact_status_value') }}</dd>
             </div>
           </dl>
         </div>
@@ -45,7 +44,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-about-hero {

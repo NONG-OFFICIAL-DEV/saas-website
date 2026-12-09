@@ -31,18 +31,24 @@ export default defineEventHandler(async (event): Promise<ContactSubmitResult> =>
     setResponseStatus(event, 429)
     return {
       success: false,
-      message: 'Too many submissions — please wait a few minutes and try again.'
+      message: 'contact.errors.rate_limited'
     }
   }
 
   const body = await readBody(event)
   const parsed = contactSchema.safeParse(normalizeContactInput(body))
+  // Not part of the validated schema (it's metadata, not a form field) —
+  // read directly off the raw body, falling back to English. Only ever
+  // used for the human reading the notification email, never echoed back
+  // to the client or used to pick a response message (this route has no
+  // i18n context to translate one).
+  const submittedLocale = typeof body?.locale === 'string' && body.locale ? body.locale : 'en'
 
   if (!parsed.success) {
     setResponseStatus(event, 400)
     return {
       success: false,
-      message: 'A few fields need attention before this can be sent.',
+      message: 'contact.errors.needs_attention',
       fieldErrors: toFieldErrors(parsed.error)
     }
   }
@@ -81,7 +87,7 @@ export default defineEventHandler(async (event): Promise<ContactSubmitResult> =>
     setResponseStatus(event, 500)
     return {
       success: false,
-      message: 'Something went wrong and your message was not sent. Please try again, or message me on Telegram.'
+      message: 'contact.errors.network'
     }
   }
 
@@ -107,6 +113,11 @@ export default defineEventHandler(async (event): Promise<ContactSubmitResult> =>
         values.company ? `Company: ${values.company}` : null,
         `Project type: ${projectTypeLabel}`,
         values.budget ? `Budget: ${values.budget}` : null,
+        // Lets the person replying know which language the visitor used
+        // the site in, so they can reply in kind — this route has no i18n
+        // context itself, so it can only pass the locale code along, not
+        // translate anything.
+        `Submitted locale: ${submittedLocale}`,
         '',
         values.description
       ]
@@ -120,7 +131,7 @@ export default defineEventHandler(async (event): Promise<ContactSubmitResult> =>
     setResponseStatus(event, 500)
     return {
       success: false,
-      message: 'Something went wrong and your message was not sent. Please try again, or message me on Telegram.'
+      message: 'contact.errors.network'
     }
   }
 })

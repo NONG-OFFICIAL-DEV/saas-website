@@ -3,23 +3,22 @@
     <div class="nx-container nx-hero__grid">
       <div class="nx-hero__left">
         <p class="nx-mono nx-mono--accent nx-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-          DIGITAL PRODUCTS · BUSINESS SOLUTIONS
+          {{ t('home.hero.eyebrow') }}
         </p>
         <h1 class="nx-hero__title">
           <span class="nx-hero__line nx-hero-anim" style="animation-delay: 120ms"
-            >Build <span class="nx-hero__accent">smarter.</span></span
+            >{{ t('home.hero.line1_prefix') }} <span class="nx-hero__accent">{{ t('home.hero.line1_accent') }}</span></span
           >
           <span class="nx-hero__line nx-hero-anim" style="animation-delay: 240ms"
-            >Run <span class="nx-hero__accent">better.</span></span
+            >{{ t('home.hero.line2_prefix') }} <span class="nx-hero__accent">{{ t('home.hero.line2_accent') }}</span></span
           >
         </h1>
         <p class="nx-hero__lead nx-hero-anim" style="animation-delay: 360ms">
-          Everything your business needs to operate, grow, and work smarter, powered by
-          thoughtfully designed digital products.
+          {{ t('home.hero.lead') }}
         </p>
         <div class="nx-hero__actions nx-hero-anim" style="animation-delay: 480ms">
-          <a href="#products" class="nx-btn nx-btn--primary">Explore our products <NxArrowIcon /></a>
-          <a href="/about" class="nx-btn nx-btn--outline">About Nexstack</a>
+          <a href="#products" class="nx-btn nx-btn--primary">{{ t('home.hero.cta_primary') }} <NxArrowIcon /></a>
+          <a href="/about" class="nx-btn nx-btn--outline">{{ t('home.hero.cta_secondary') }}</a>
         </div>
       </div>
 
@@ -68,16 +67,16 @@
 
           <NxFloatingFragment ref="cardMenuEl" class="nx-hero__card nx-hero__card--1">
             <div class="nx-hero__card-head">
-              <p class="nx-mono nx-hero__card-label">Menu · Coffee</p>
+              <p class="nx-mono nx-hero__card-label">{{ t('home.hero.card_menu_label') }}</p>
               <span class="nx-hero__chip-stack nx-hero__chip-stack--1">
-                <span class="nx-hero__chip-state nx-hero__chip-state--a">Browsing</span>
-                <span class="nx-hero__chip-state nx-hero__chip-state--b">Added</span>
+                <span class="nx-hero__chip-state nx-hero__chip-state--a">{{ t('home.hero.chip_menu_a') }}</span>
+                <span class="nx-hero__chip-state nx-hero__chip-state--b">{{ t('home.hero.chip_menu_b') }}</span>
               </span>
             </div>
             <div class="nx-hero__menu-row">
               <span class="nx-hero__menu-thumb" />
               <span class="nx-hero__menu-copy">
-                <span class="nx-hero__menu-name">Flat white</span>
+                <span class="nx-hero__menu-name">{{ t('home.hero.menu_item_name') }}</span>
                 <span class="nx-hero__menu-price">$3.50</span>
               </span>
               <span class="nx-hero__menu-add">+</span>
@@ -86,13 +85,13 @@
 
           <NxFloatingFragment ref="cardStoreEl" class="nx-hero__card nx-hero__card--2">
             <div class="nx-hero__card-head">
-              <p class="nx-mono nx-hero__card-label">Smart Store · Order 1042</p>
+              <p class="nx-mono nx-hero__card-label">{{ t('home.hero.card_store_label') }}</p>
               <span class="nx-hero__chip-stack nx-hero__chip-stack--2">
-                <span class="nx-hero__chip-state nx-hero__chip-state--a">Pending</span>
-                <span class="nx-hero__chip-state nx-hero__chip-state--b">Paid</span>
+                <span class="nx-hero__chip-state nx-hero__chip-state--a">{{ t('home.hero.chip_store_a') }}</span>
+                <span class="nx-hero__chip-state nx-hero__chip-state--b">{{ t('home.hero.chip_store_b') }}</span>
               </span>
             </div>
-            <p class="nx-hero__card-meta">2 items · Table 6</p>
+            <p class="nx-hero__card-meta">{{ t('home.hero.store_meta') }}</p>
             <p class="nx-hero__card-price">$18.50</p>
             <div class="nx-hero__progress"><span /></div>
           </NxFloatingFragment>
@@ -100,14 +99,14 @@
           <NxFloatingFragment ref="cardStudioEl" class="nx-hero__card nx-hero__card--3">
             <div class="nx-hero__booking">
               <div class="nx-hero__card-head">
-                <p class="nx-mono nx-hero__card-label">Photo Studio · Saturday</p>
+                <p class="nx-mono nx-hero__card-label">{{ t('home.hero.card_studio_label') }}</p>
                 <span class="nx-hero__chip-stack nx-hero__chip-stack--3">
-                  <span class="nx-hero__chip-state nx-hero__chip-state--a">Requested</span>
-                  <span class="nx-hero__chip-state nx-hero__chip-state--b">Confirmed</span>
+                  <span class="nx-hero__chip-state nx-hero__chip-state--a">{{ t('home.hero.chip_studio_a') }}</span>
+                  <span class="nx-hero__chip-state nx-hero__chip-state--b">{{ t('home.hero.chip_studio_b') }}</span>
                 </span>
               </div>
-              <p class="nx-hero__booking-title">Portrait session</p>
-              <p class="nx-mono nx-hero__booking-meta">10:30 · Studio B</p>
+              <p class="nx-hero__booking-title">{{ t('home.hero.studio_title') }}</p>
+              <p class="nx-mono nx-hero__booking-meta">{{ t('home.hero.studio_meta') }}</p>
             </div>
           </NxFloatingFragment>
         </div>
@@ -116,7 +115,7 @@
 
     <div class="nx-container">
       <p class="nx-mono nx-hero__strip">
-        Smart Store · Menu · Photo Studio · <span class="nx-hero__strip-accent">More coming</span>
+        Smart Store · Menu · Photo Studio · <span class="nx-hero__strip-accent">{{ t('home.hero.strip_accent') }}</span>
       </p>
     </div>
   </section>
@@ -124,6 +123,8 @@
 
 <script setup lang="ts">
   import type { ComponentPublicInstance } from 'vue'
+
+  const { t } = useI18n()
 
   // Fixed design-time size of the diagram — cards are pixel-widths within
   // it, not percentages, so overlap can be reasoned about directly instead

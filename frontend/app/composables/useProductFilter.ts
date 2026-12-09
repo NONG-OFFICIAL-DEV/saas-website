@@ -17,6 +17,7 @@ export type SortOption = 'featured' | 'az'
  * requirement — so filtering never breaks focus/scroll position.
  */
 export function useProductFilter() {
+  const { t } = useI18n()
   const category = ref<'all' | ProductCategory>('all')
   const availability = ref<AvailabilityFilter>('all')
   const search = ref('')
@@ -36,8 +37,8 @@ export function useProductFilter() {
     if (query) {
       const haystack = [
         product.name,
-        product.description,
-        ...product.categories.map((c) => categoryLabels[c])
+        t(product.description),
+        ...product.categories.map((c) => t(categoryLabels[c]))
       ]
         .join(' ')
         .toLowerCase()

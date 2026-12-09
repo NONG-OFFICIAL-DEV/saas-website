@@ -3,10 +3,10 @@
     <div class="nx-container">
       <div class="nx-tech-expertise__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">Technology expertise</span>
-          <h2 class="nx-tech-expertise__title">The right tools for the job.</h2>
+          <span class="nx-mono nx-mono--accent">{{ t('solutions.tech.eyebrow') }}</span>
+          <h2 class="nx-tech-expertise__title">{{ t('solutions.tech.title') }}</h2>
         </div>
-        <p class="nx-tech-expertise__side">We choose a stack for your project, not for ours.</p>
+        <p class="nx-tech-expertise__side">{{ t('solutions.tech.side') }}</p>
       </div>
 
       <div class="nx-reveal">
@@ -19,21 +19,43 @@
       </div>
 
       <p class="nx-mono nx-tech-expertise__note">
-        Confirm this list matches your real stack before launch.
+        {{ t('solutions.tech.note') }}
       </p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  const rows = [
-    { category: 'Frontend', items: ['React', 'Next.js', 'Vue', 'TypeScript', 'Tailwind CSS'] },
-    { category: 'Backend', items: ['Node.js', 'Laravel', 'Python', 'REST', 'GraphQL'] },
-    { category: 'Mobile', items: ['Swift', 'Kotlin', 'Flutter', 'React Native'] },
-    { category: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'] },
-    { category: 'Cloud and DevOps', items: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS'] },
-    { category: 'Integrations', items: ['Stripe', 'Webhooks', 'OAuth', '[YOUR PAYMENT PROVIDERS]'] }
-  ]
+  import { computed } from 'vue'
+
+  const { t } = useI18n()
+
+  const rows = computed(() => [
+    {
+      category: t('solutions.tech.cat_frontend'),
+      items: ['React', 'Next.js', 'Vue', 'TypeScript', 'Tailwind CSS']
+    },
+    {
+      category: t('solutions.tech.cat_backend'),
+      items: ['Node.js', 'Laravel', 'Python', 'REST', 'GraphQL']
+    },
+    {
+      category: t('solutions.tech.cat_mobile'),
+      items: ['Swift', 'Kotlin', 'Flutter', 'React Native']
+    },
+    {
+      category: t('solutions.tech.cat_data'),
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis']
+    },
+    {
+      category: t('solutions.tech.cat_cloud_devops'),
+      items: ['Docker', 'GitHub Actions', 'Nginx', 'Linux', 'AWS']
+    },
+    {
+      category: t('solutions.tech.cat_integrations'),
+      items: ['Stripe', 'Webhooks', 'OAuth', t('solutions.tech.placeholder_payment_providers')]
+    }
+  ])
 </script>
 
 <style scoped>

@@ -3,31 +3,30 @@
     <div class="nx-container nx-solutions-hero__grid">
       <div class="nx-solutions-hero__left">
         <p class="nx-mono nx-mono--accent nx-solutions-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-          SOLUTIONS · DIGITAL AGENCY AND DEVELOPMENT STUDIO
+          {{ t('solutions.hero.eyebrow') }}
         </p>
         <h1 class="nx-solutions-hero__title">
           <span class="nx-solutions-hero__line nx-hero-anim" style="animation-delay: 120ms"
-            >Design it.</span
+            >{{ t('solutions.hero.line1') }}</span
           >
           <span class="nx-solutions-hero__line nx-hero-anim" style="animation-delay: 240ms"
-            >Build it.</span
+            >{{ t('solutions.hero.line2') }}</span
           >
           <span
             class="nx-solutions-hero__line nx-solutions-hero__line--accent nx-hero-anim"
             style="animation-delay: 360ms"
-            >Ship it.</span
+            >{{ t('solutions.hero.line3') }}</span
           >
         </h1>
       </div>
 
       <div class="nx-solutions-hero__right nx-hero-anim" style="animation-delay: 480ms">
         <p class="nx-solutions-hero__lead">
-          Nexstack is a digital agency and development studio. We take your project from first
-          sketch to a live, maintained product, with one team from concept to deployment.
+          {{ t('solutions.hero.lead') }}
         </p>
         <div class="nx-solutions-hero__actions">
-          <a href="#inquiry" class="nx-btn nx-btn--primary">Start a project <NxArrowIcon /></a>
-          <a href="#services" class="nx-btn nx-btn--outline">See services</a>
+          <a href="#inquiry" class="nx-btn nx-btn--primary">{{ t('solutions.hero.cta_primary') }} <NxArrowIcon /></a>
+          <a href="#services" class="nx-btn nx-btn--outline">{{ t('solutions.hero.cta_secondary') }}</a>
         </div>
       </div>
     </div>
@@ -37,16 +36,18 @@
         <span class="nx-solutions-hero__rail-dot" aria-hidden="true" />
       </div>
       <div class="nx-mono nx-solutions-hero__rail-labels">
-        <span>Concept</span>
-        <span>Design</span>
-        <span>Development</span>
-        <span class="nx-solutions-hero__rail-live">Live</span>
+        <span>{{ t('solutions.hero.rail_concept') }}</span>
+        <span>{{ t('solutions.hero.rail_design') }}</span>
+        <span>{{ t('solutions.hero.rail_development') }}</span>
+        <span class="nx-solutions-hero__rail-live">{{ t('solutions.hero.rail_live') }}</span>
       </div>
     </div>
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-solutions-hero {

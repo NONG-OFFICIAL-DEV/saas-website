@@ -14,17 +14,17 @@
         <circle cx="11" cy="11" r="7" />
         <path d="m21 21-4.3-4.3" />
       </svg>
-      <span class="nx-sr-only">Search products</span>
+      <span class="nx-sr-only">{{ t('products.filter.search_label') }}</span>
       <input
         type="search"
-        aria-label="Search products"
-        placeholder="Search products…"
+        :aria-label="t('products.filter.search_label')"
+        :placeholder="t('products.filter.search_placeholder')"
         :value="search"
         @input="$emit('update:search', ($event.target as HTMLInputElement).value)"
       />
     </label>
 
-    <div class="nx-filter-bar__chips" role="group" aria-label="Filter by availability">
+    <div class="nx-filter-bar__chips" role="group" :aria-label="t('products.filter.availability_group_aria')">
       <button
         v-for="option in availabilityOptions"
         :key="option.id"
@@ -34,11 +34,11 @@
         :aria-pressed="availability === option.id"
         @click="$emit('update:availability', option.id)"
       >
-        {{ option.label }}
+        {{ t(option.labelKey) }}
       </button>
     </div>
 
-    <div class="nx-filter-bar__chips" role="group" aria-label="Sort products">
+    <div class="nx-filter-bar__chips" role="group" :aria-label="t('products.filter.sort_group_aria')">
       <button
         v-for="option in sortOptions"
         :key="option.id"
@@ -48,13 +48,15 @@
         :aria-pressed="sort === option.id"
         @click="$emit('update:sort', option.id)"
       >
-        {{ option.label }}
+        {{ t(option.labelKey) }}
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{
     search: string
     availability: string
@@ -68,14 +70,14 @@
   }>()
 
   const availabilityOptions = [
-    { id: 'all', label: 'All' },
-    { id: 'available-now', label: 'Available now' },
-    { id: 'coming-soon', label: 'Coming soon' }
+    { id: 'all', labelKey: 'products.filter.availability_all' },
+    { id: 'available-now', labelKey: 'products.filter.availability_now' },
+    { id: 'coming-soon', labelKey: 'products.common.coming_soon' }
   ]
 
   const sortOptions = [
-    { id: 'featured', label: 'Featured' },
-    { id: 'az', label: 'A to Z' }
+    { id: 'featured', labelKey: 'products.filter.sort_featured' },
+    { id: 'az', labelKey: 'products.filter.sort_az' }
   ]
 </script>
 

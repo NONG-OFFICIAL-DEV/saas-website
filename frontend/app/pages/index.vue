@@ -22,19 +22,20 @@
   // shadcn-vue/dark design system untouched (see frontend/CLAUDE.md).
   definePageMeta({ layout: false })
 
+  const { t } = useI18n()
+
   useHead({
     link: [
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap'
+        href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Kantumruy+Pro:wght@400;500;600;700&display=swap'
       }
     ]
   })
 
   useSeoMeta({
-    title: 'Nexstack — Build smarter. Run better.',
-    description:
-      'Nexstack is a multi-product technology brand building digital tools for everyday business operations: Smart Store, Menu and Photo Studio.'
+    title: () => t('home.seo_title'),
+    description: () => t('home.seo_description')
   })
 
   // Smooth-scrolling anchor links (#products, #store, #menu, #studio) is

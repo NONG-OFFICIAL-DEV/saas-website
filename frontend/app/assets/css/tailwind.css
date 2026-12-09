@@ -245,7 +245,91 @@
     scroll-behavior: auto !important;
   }
 }
-/* Font-family (Google Sans + Hanuman Khmer fallback) stays scoped to the
-   public-site layout only (app/layouts/default.vue), matching the original
-   app's behavior exactly — the admin panel never used this font, and this
-   migration doesn't introduce a new global font (e.g. Inter/Geist) either. */
+/* Khmer typography overrides — [lang="km"] is set on <html> by
+   useLocaleHead() in app.vue whenever the route is under /km. Kantumruy Pro
+   (400–700, font-display: swap) is loaded per-page alongside the Latin
+   fonts (see the Google Fonts <link> in each page's useHead()). Scoped to
+   real text content only, not every element, and uses !important only
+   where it must win over a more specific scoped-component rule (the same
+   pattern already established for the prefers-reduced-motion rule above)
+   — Latin-locale pages are completely unaffected since none of this
+   matches outside [lang="km"]. */
+[lang='km'] {
+  font-family:
+    'Kantumruy Pro',
+    'Kantumruy Pro Fallback',
+    'Inter',
+    sans-serif;
+}
+
+[lang='km'] h1,
+[lang='km'] h2,
+[lang='km'] h3,
+[lang='km'] h4 {
+  /* English headings in this design system lean on tight negative
+     letter-spacing (e.g. -0.045em) — that collapses Khmer diacritic
+     clusters into neighboring glyphs, so it's reset to normal here. */
+  letter-spacing: 0 !important;
+  line-height: 1.25 !important;
+  font-weight: 700;
+}
+
+[lang='km'] p,
+[lang='km'] li,
+[lang='km'] dd,
+[lang='km'] dt,
+[lang='km'] span,
+[lang='km'] a,
+[lang='km'] button,
+[lang='km'] label {
+  line-height: 1.25;
+}
+
+/* Khmer has no case distinction — mono "eyebrow" labels and similar chips
+   across the design system use CSS text-transform: uppercase on the
+   Latin copy; under Khmer that's a no-op visually but trips some font
+   rendering engines into mis-shaping clusters, so it's turned off. */
+[lang='km'] .nx-mono,
+[lang='km'] [class*='mono'] {
+  text-transform: none !important;
+}
+
+[lang='km'] em,
+[lang='km'] i,
+[lang='km'] .italic {
+  font-style: normal !important;
+}
+
+/* Khmer script doesn't use inter-word spaces the way Latin does, so the
+   usual overflow-wrap/break-word rules (tuned for long unbroken Latin
+   tokens like URLs) can break mid-cluster. `normal` + `anywhere` lets the
+   browser's own Khmer line-breaking dictionary do the work instead of
+   forcing arbitrary breaks, while still preventing horizontal overflow in
+   narrow containers (buttons, chips, cards). */
+[lang='km'] {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
+/* Never truncate mid-cluster with an ellipsis under Khmer — any component
+   using line-clamp/ellipsis for English copy shows full text instead. */
+[lang='km'] [style*='-webkit-line-clamp'],
+[lang='km'] .nx-line-clamp,
+[lang='km'] .truncate {
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+@media (min-width: 0px) {
+  /* Khmer glyphs run both taller and wider than Latin at the same
+     font-size — the Home hero's clamp() is tuned for Latin headline
+     lengths, so it's dialed back a step under Khmer to avoid overflow at
+     narrow widths. */
+  [lang='km'] .nx-hero__title,
+  [lang='km'] .nx-hero-title {
+    font-size: clamp(2.5rem, 6.2vw, 6rem) !important;
+  }
+}

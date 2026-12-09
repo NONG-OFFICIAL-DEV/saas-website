@@ -6,30 +6,39 @@ import { z } from 'zod'
 // trust the client). Lives in `shared/` so Nuxt auto-imports it into both
 // the app and server contexts from the one file.
 
+// `label` is an i18n key, not display text — NxContactForm.vue translates it
+// via t() before handing options to NxSelect (which just renders whatever
+// label string it's given, English or Khmer alike).
 export const projectTypes = [
-  { value: 'website', label: 'Website Development' },
-  { value: 'software', label: 'Software & System Development' },
-  { value: 'mobile', label: 'Mobile App Development' },
-  { value: 'design', label: 'UI/UX Design' },
-  { value: 'other', label: 'Other' }
+  { value: 'website', label: 'contact.project_types.website' },
+  { value: 'software', label: 'contact.project_types.software' },
+  { value: 'mobile', label: 'contact.project_types.mobile' },
+  { value: 'design', label: 'contact.project_types.design' },
+  { value: 'other', label: 'contact.project_types.other' }
 ] as const
 
 export type ProjectType = (typeof projectTypes)[number]['value']
 
+// Every validation message below is an i18n KEY, not display text — this
+// schema is shared with server/api/contact.post.ts (no Nuxt i18n context
+// there), so translation happens client-side only, in NxContactForm.vue,
+// by running whichever key ends up in `errors`/`serverErrorMessage`
+// through t(). Keep these in sync with the `contact.errors.*` keys in
+// i18n/locales/{en,km}.json.
 export const contactSchema = z.object({
-  name: z.string().trim().min(1, 'Please tell me your name.'),
+  name: z.string().trim().min(1, 'contact.errors.name_required'),
   email: z
     .string()
     .trim()
-    .min(1, 'Please enter your email address.')
-    .email('That email address looks incomplete. Check it and try again.'),
+    .min(1, 'contact.errors.email_required')
+    .email('contact.errors.email_invalid'),
   company: z.string().trim(),
-  projectType: z.string().min(1, 'Please choose a project type.'),
+  projectType: z.string().min(1, 'contact.errors.project_type_required'),
   budget: z.string().trim(),
   description: z
     .string()
     .trim()
-    .min(20, 'Please add a few details about your project (at least 20 characters).'),
+    .min(20, 'contact.errors.description_too_short'),
   // Honeypot — real visitors never see or fill this field in (see
   // NxContactForm.vue's visually-hidden markup); bots that blindly fill
   // every input usually do. Deliberately has NO length/format constraint

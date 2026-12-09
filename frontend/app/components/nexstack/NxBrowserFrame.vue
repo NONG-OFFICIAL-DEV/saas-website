@@ -4,7 +4,7 @@
       <span class="nx-browser-frame__dot" />
       <span class="nx-browser-frame__dot" />
       <span class="nx-browser-frame__dot" />
-      <span class="nx-browser-frame__label nx-mono">{{ label }}</span>
+      <span class="nx-browser-frame__label nx-mono">{{ label ?? t('common.interface_preview') }}</span>
     </div>
     <div class="nx-browser-frame__body nx-scroll-x">
       <slot />
@@ -13,9 +13,8 @@
 </template>
 
 <script setup lang="ts">
-  withDefaults(defineProps<{ label?: string }>(), {
-    label: 'Interface preview · example data'
-  })
+  defineProps<{ label?: string }>()
+  const { t } = useI18n()
 </script>
 
 <style scoped>

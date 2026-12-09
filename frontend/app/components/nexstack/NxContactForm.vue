@@ -3,14 +3,14 @@
     <NxFormSuccess v-if="status === 'success'" :email="successEmail" @reset="reset" />
 
     <form v-else novalidate @submit.prevent="submit">
-      <h2 class="nx-contact-form__title">Tell me about your project.</h2>
+      <h2 class="nx-contact-form__title">{{ t('contact.form.title') }}</h2>
 
       <!-- Honeypot — visually hidden from real visitors (not display:none,
            which some bots detect and skip), never focusable, excluded from
            autofill. A bot that blindly fills every field usually fills
            this one too; server/api/contact.post.ts checks it. -->
       <div class="nx-contact-form__honeypot" aria-hidden="true">
-        <label for="nx-contact-website">Website</label>
+        <label for="nx-contact-website">{{ t('contact.form.honeypot_label') }}</label>
         <input
           id="nx-contact-website"
           v-model="values.website"
@@ -25,10 +25,10 @@
         <NxFormField
           id="nx-contact-name"
           v-model="values.name"
-          label="Full name"
+          :label="t('contact.form.name_label')"
           required
           autocomplete="name"
-          :error="errors.name"
+          :error="errors.name && t(errors.name)"
           @blur="validateIfTouched"
           @register="(el) => registerField('name', el)"
         />
@@ -36,11 +36,11 @@
         <NxFormField
           id="nx-contact-email"
           v-model="values.email"
-          label="Email address"
+          :label="t('contact.form.email_label')"
           type="email"
           required
           autocomplete="email"
-          :error="errors.email"
+          :error="errors.email && t(errors.email)"
           @blur="validateIfTouched"
           @register="(el) => registerField('email', el)"
         />
@@ -48,10 +48,10 @@
         <NxFormField
           id="nx-contact-company"
           v-model="values.company"
-          label="Company / business name"
+          :label="t('contact.form.company_label')"
           optional
           autocomplete="organization"
-          :error="errors.company"
+          :error="errors.company && t(errors.company)"
           @blur="validateIfTouched"
           @register="(el) => registerField('company', el)"
         />
@@ -60,12 +60,12 @@
           <NxSelect
             id="nx-contact-project-type"
             v-model="values.projectType"
-            label="Project type"
+            :label="t('contact.form.project_type_label')"
             name="projectType"
             required
-            placeholder="Select a type"
-            :options="projectTypes"
-            :error="errors.projectType"
+            :placeholder="t('contact.form.project_type_placeholder')"
+            :options="translatedProjectTypes"
+            :error="errors.projectType && t(errors.projectType)"
             @blur="validateIfTouched"
             @register="(el) => registerField('projectType', el)"
           />
@@ -73,10 +73,10 @@
           <NxFormField
             id="nx-contact-budget"
             v-model="values.budget"
-            label="Estimated budget"
+            :label="t('contact.form.budget_label')"
             optional
-            placeholder="e.g. $[amount]"
-            :error="errors.budget"
+            :placeholder="t('contact.form.budget_placeholder')"
+            :error="errors.budget && t(errors.budget)"
             @blur="validateIfTouched"
             @register="(el) => registerField('budget', el)"
           />
@@ -85,11 +85,11 @@
         <NxFormField
           id="nx-contact-description"
           v-model="values.description"
-          label="Project description"
+          :label="t('contact.form.description_label')"
           type="textarea"
           required
           :rows="5"
-          :error="errors.description"
+          :error="errors.description && t(errors.description)"
           @blur="validateIfTouched"
           @register="(el) => registerField('description', el)"
         />
@@ -97,7 +97,7 @@
 
       <p v-if="status === 'submit-error'" class="nx-contact-form__server-error" role="alert">
         <span class="nx-contact-form__server-error-icon" aria-hidden="true">!</span>
-        {{ serverErrorMessage }}
+        {{ t(serverErrorMessage) }}
       </p>
 
       <div class="nx-contact-form__submit-row">
@@ -107,19 +107,28 @@
           :disabled="status === 'sending'"
           :aria-disabled="status === 'sending'"
         >
-          {{ status === 'sending' ? 'Sending…' : 'Send Inquiry →' }}
+          {{ status === 'sending' ? t('contact.form.submit_sending') : t('contact.form.submit_cta') }}
         </button>
-        <p class="nx-contact-form__helper">{{ helperText }}</p>
+        <p class="nx-contact-form__helper">{{ t(helperText) }}</p>
       </div>
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { projectTypes } from '#shared/utils/contactSchema'
 
+  const { t } = useI18n()
   const { values, errors, status, serverErrorMessage, helperText, successEmail, registerField, validateIfTouched, submit, reset } =
     useInquiryForm()
+
+  // `projectTypes[].label` is an i18n key (see contactSchema.ts) — translate
+  // here before handing options to NxSelect, which just renders whatever
+  // label string it's given.
+  const translatedProjectTypes = computed(() =>
+    projectTypes.map((option) => ({ value: option.value, label: t(option.label) }))
+  )
 </script>
 
 <style scoped>

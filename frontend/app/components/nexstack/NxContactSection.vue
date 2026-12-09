@@ -2,10 +2,9 @@
   <section id="inquiry" class="nx-section nx-contact-section">
     <div class="nx-container nx-contact-section__grid">
       <div class="nx-contact-section__info nx-reveal">
-        <h2 class="nx-contact-section__title">Let's start a conversation.</h2>
+        <h2 class="nx-contact-section__title">{{ t('contact.section.title') }}</h2>
         <p class="nx-contact-section__lead">
-          Tell me about your project, your goals, or simply say hello. I'm always open to
-          discussing interesting ideas and opportunities.
+          {{ t('contact.section.lead') }}
         </p>
         <NxContactInfoList />
       </div>
@@ -17,7 +16,9 @@
   </section>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+  const { t } = useI18n()
+</script>
 
 <style scoped>
   .nx-contact-section__grid {

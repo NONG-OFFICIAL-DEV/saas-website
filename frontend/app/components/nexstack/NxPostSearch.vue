@@ -12,21 +12,23 @@
         <circle cx="8.5" cy="8.5" r="6" />
         <path d="m17 17-4-4" stroke-linecap="round" />
       </svg>
-      <span class="nx-visually-hidden">Search posts</span>
+      <span class="nx-visually-hidden">{{ t('resources.search.label') }}</span>
       <input
         type="search"
         class="nx-post-search__input"
-        placeholder="Search posts…"
-        aria-label="Search posts"
+        :placeholder="t('resources.search.placeholder')"
+        :aria-label="t('resources.search.label')"
         :value="modelValue"
         @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
       />
     </label>
-    <p class="nx-mono nx-post-search__count" aria-live="polite">{{ count }} post{{ count === 1 ? '' : 's' }}</p>
+    <p class="nx-mono nx-post-search__count" aria-live="polite">{{ t('resources.search.count', { count }, count) }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
+  const { t } = useI18n()
+
   defineProps<{ modelValue: string; count: number }>()
   defineEmits<{ 'update:modelValue': [value: string] }>()
 </script>
