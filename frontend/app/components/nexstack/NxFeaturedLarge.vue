@@ -1,15 +1,16 @@
 <template>
   <article class="nx-featured-large">
     <div class="nx-featured-large__text">
-      <span class="nx-featured-large__icon" aria-hidden="true">
-        <svg viewBox="0 0 44 44" fill="none" stroke="var(--nx-orange)" stroke-width="1.5">
-          <rect x="6" y="6" width="32" height="32" rx="6" />
-          <path d="M13 18h18M13 24h10" stroke-linecap="round" />
-          <circle cx="29" cy="24" r="2.4" fill="var(--nx-orange)" stroke="none" />
-        </svg>
-      </span>
-
-      <span class="nx-mono">{{ t('products.featured.large_category_line') }}</span>
+      <div class="nx-featured-large__head">
+        <span class="nx-featured-large__icon" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none" stroke="var(--nx-orange)" stroke-width="1.5">
+            <rect x="6" y="6" width="32" height="32" rx="6" />
+            <path d="M13 18h18M13 24h10" stroke-linecap="round" />
+            <circle cx="29" cy="24" r="2.4" fill="var(--nx-orange)" stroke="none" />
+          </svg>
+        </span>
+        <span class="nx-mono">{{ t('products.featured.large_category_line') }}</span>
+      </div>
       <h3 class="nx-featured-large__name">Smart Store</h3>
       <p class="nx-featured-large__desc">{{ t('products.featured.large_description') }}</p>
 
@@ -116,13 +117,22 @@
     min-width: 0;
   }
 
+  .nx-featured-large__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
   .nx-featured-large__icon {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     width: 44px;
     height: 44px;
     border: 1px solid var(--nx-line);
     border-radius: 8px;
-    margin-bottom: 20px;
   }
 
   .nx-featured-large__name {
