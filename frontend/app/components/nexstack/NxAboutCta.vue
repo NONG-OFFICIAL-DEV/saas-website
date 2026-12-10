@@ -10,7 +10,7 @@
         <p class="nx-about-cta__lead">
           {{ t('about.cta.lead') }}
         </p>
-        <a href="/contact" class="nx-btn nx-btn--primary">{{ t('about.cta.button') }} <NxArrowIcon /></a>
+        <a :href="localePath('/contact')" class="nx-btn nx-btn--primary">{{ t('about.cta.button') }} <NxArrowIcon /></a>
         <p class="nx-mono nx-about-cta__email">{{ t('about.cta.email_placeholder') }}</p>
       </div>
     </div>
@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

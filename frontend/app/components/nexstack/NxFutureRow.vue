@@ -18,7 +18,7 @@
     <div class="nx-future-row__slots">
       <span class="nx-future-row__slot">{{ t('products.future.slot_05') }}</span>
       <span class="nx-future-row__slot">{{ t('products.future.slot_06') }}</span>
-      <a href="/solutions#inquiry" class="nx-future-row__slot nx-future-row__slot--cta">
+      <a :href="localePath('/solutions#inquiry')" class="nx-future-row__slot nx-future-row__slot--cta">
         {{ t('products.future.suggest_cta') }}
       </a>
     </div>
@@ -27,6 +27,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

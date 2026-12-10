@@ -14,7 +14,7 @@
         <p class="nx-custom-cta__lead">
           {{ t('products.cta.lead') }}
         </p>
-        <a href="/solutions" class="nx-btn nx-btn--primary">{{ t('products.cta.button') }} <NxArrowIcon /></a>
+        <a :href="localePath('/solutions')" class="nx-btn nx-btn--primary">{{ t('products.cta.button') }} <NxArrowIcon /></a>
       </div>
     </div>
   </section>
@@ -22,6 +22,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

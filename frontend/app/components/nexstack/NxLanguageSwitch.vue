@@ -54,6 +54,19 @@
       background-color 200ms ease,
       color 200ms ease;
   }
+  /* The "ខ្មែរ" option is Khmer-script text even while viewing the English
+     page (it's the link that switches TO Khmer) — the sitewide
+     `html[lang='km'] .nx-page { --nx-font-mono: ... }` override in
+     nexstack.css only applies once you're already on a Khmer page, so on
+     the English page this option fell back to the plain --nx-font-mono
+     value (JetBrains Mono, no Khmer glyphs at all) and the browser
+     substituted its own default Khmer font instead of Kantumruy Pro. This
+     targets the option by its own `lang="km"` attribute (already set in
+     the template) instead, so it always gets Kantumruy Pro regardless of
+     which page's locale is currently active. */
+  .nx-lang-switch__option:lang(km) {
+    font-family: 'Kantumruy Pro', 'Kantumruy Pro Fallback', var(--nx-font-mono);
+  }
   .nx-lang-switch__option:hover {
     background: var(--nx-tint);
   }

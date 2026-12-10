@@ -15,7 +15,7 @@
         <p class="nx-final-cta__lead nx-reveal">
           {{ t('home.final_cta.lead') }}
         </p>
-        <a href="/products" class="nx-btn nx-btn--primary nx-reveal">
+        <a :href="localePath('/products')" class="nx-btn nx-btn--primary nx-reveal">
           {{ t('home.final_cta.cta') }}
           <NxArrowIcon />
         </a>
@@ -68,6 +68,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

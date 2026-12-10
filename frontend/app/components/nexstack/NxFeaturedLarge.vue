@@ -29,7 +29,7 @@
         ]"
       />
 
-      <a href="/#store" class="nx-link nx-featured-large__link"
+      <a :href="localePath('/#store')" class="nx-link nx-featured-large__link"
         >{{ t('products.common.explore') }} Smart Store <NxArrowIcon
       /></a>
     </div>
@@ -87,6 +87,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 
   const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
   const navItemLabelKeys: Record<string, string> = {

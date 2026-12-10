@@ -15,7 +15,7 @@
             {{ t('about.hero.lead') }}
           </p>
           <div class="nx-about-hero__actions">
-            <a href="/contact" class="nx-btn nx-btn--primary">{{ t('about.hero.cta_work') }} <NxArrowIcon /></a>
+            <a :href="localePath('/contact')" class="nx-btn nx-btn--primary">{{ t('about.hero.cta_work') }} <NxArrowIcon /></a>
             <a href="#what" class="nx-btn nx-btn--outline">{{ t('about.hero.cta_what') }}</a>
           </div>
         </div>
@@ -46,6 +46,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

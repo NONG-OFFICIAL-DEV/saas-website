@@ -4,13 +4,14 @@
       <h2 class="nx-resources-cta__title">
         {{ t('resources.cta.title_main') }} <span class="nx-resources-cta__accent">{{ t('resources.cta.title_accent') }}</span>
       </h2>
-      <a href="/contact" class="nx-btn nx-btn--primary">{{ t('resources.cta.button') }} <NxArrowIcon /></a>
+      <a :href="localePath('/contact')" class="nx-btn nx-btn--primary">{{ t('resources.cta.button') }} <NxArrowIcon /></a>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

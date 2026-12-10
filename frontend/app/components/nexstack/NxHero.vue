@@ -18,7 +18,7 @@
         </p>
         <div class="nx-hero__actions nx-hero-anim" style="animation-delay: 480ms">
           <a href="#products" class="nx-btn nx-btn--primary">{{ t('home.hero.cta_primary') }} <NxArrowIcon /></a>
-          <a href="/about" class="nx-btn nx-btn--outline">{{ t('home.hero.cta_secondary') }}</a>
+          <a :href="localePath('/about')" class="nx-btn nx-btn--outline">{{ t('home.hero.cta_secondary') }}</a>
         </div>
       </div>
 
@@ -125,6 +125,7 @@
   import type { ComponentPublicInstance } from 'vue'
 
   const { t } = useI18n()
+  const localePath = useLocalePath()
 
   // Fixed design-time size of the diagram — cards are pixel-widths within
   // it, not percentages, so overlap can be reasoned about directly instead

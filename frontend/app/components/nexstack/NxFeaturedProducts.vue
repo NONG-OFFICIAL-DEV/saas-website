@@ -14,7 +14,7 @@
           name="Nexstack Menu"
           :description="t('products.featured.menu_description')"
           :chips="[t('products.common.available'), t('products.featured.menu_chip_qr'), t('products.featured.menu_chip_edit_live')]"
-          href="/#menu"
+          :href="localePath('/#menu')"
           :span="5"
         >
           <template #icon>
@@ -54,7 +54,7 @@
           name="Photo Studio"
           :description="t('products.featured.studio_description')"
           :chips="[t('products.featured.studio_chip_early_access'), t('products.featured.studio_chip_bookings'), t('products.featured.studio_chip_clients')]"
-          href="/#studio"
+          :href="localePath('/#studio')"
           :span="7"
         >
           <template #icon>
@@ -92,6 +92,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
   const dayLabelKeys: Record<string, string> = {

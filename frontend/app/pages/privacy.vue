@@ -6,11 +6,11 @@
       <section class="nx-section nx-legal">
         <div class="nx-container nx-legal__grid">
           <aside class="nx-legal__toc">
-            <a href="/" class="nx-legal__back">
+            <a :href="localePath('/')" class="nx-legal__back">
               <NxArrowIcon class="nx-legal__back-icon" />
-              Back to home
+              {{ t('legal.back_to_home') }}
             </a>
-            <p class="nx-mono nx-mono--accent nx-legal__toc-label">On this page</p>
+            <p class="nx-mono nx-mono--accent nx-legal__toc-label">{{ t('legal.on_this_page') }}</p>
             <ol class="nx-legal__toc-list">
               <li v-for="(section, i) in privacySections" :key="i">
                 <a :href="`#privacy-${i}`">{{ t(section.title) }}</a>
@@ -19,8 +19,8 @@
           </aside>
 
           <div class="nx-legal__content">
-            <p class="nx-mono nx-mono--accent">Privacy policy</p>
-            <h1 class="nx-legal__title">Privacy Policy</h1>
+            <p class="nx-mono nx-mono--accent">{{ t('common.privacy_policy') }}</p>
+            <h1 class="nx-legal__title">{{ t('common.privacy_policy') }}</h1>
             <p class="nx-mono nx-legal__date">
               {{ t('legal.last_updated') }}: {{ t('legal.privacy.updated') }}
             </p>
@@ -48,7 +48,7 @@
                   support@nextstack.app
                 </a>
               </p>
-              <a href="/terms" class="nx-link">{{ t('button.view_terms_of_service') }} <NxArrowIcon /></a>
+              <a :href="localePath('/terms')" class="nx-link">{{ t('button.view_terms_of_service') }} <NxArrowIcon /></a>
             </div>
           </div>
         </div>
@@ -72,6 +72,7 @@
   })
 
   const { t } = useI18n()
+  const localePath = useLocalePath()
 
   useSeoMeta({
     title: 'Privacy Policy — Nexstack',

@@ -14,7 +14,7 @@
             t('solutions.projects.smart_store_chip_software'),
             t('solutions.projects.smart_store_chip_pos')
           ]"
-          href="/#store"
+          :href="localePath('/#store')"
         >
           <template #preview>
             <NxBrowserFrame>
@@ -74,7 +74,7 @@
             t('solutions.projects.photo_studio_chip_booking'),
             t('solutions.projects.photo_studio_chip_design')
           ]"
-          href="/#studio"
+          :href="localePath('/#studio')"
         >
           <template #preview>
             <div class="nx-selected-projects__cal">
@@ -102,6 +102,7 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+  const localePath = useLocalePath()
 </script>
 
 <style scoped>

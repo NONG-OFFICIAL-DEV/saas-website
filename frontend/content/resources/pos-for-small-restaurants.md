@@ -1,5 +1,6 @@
 ---
-title: What a small restaurant actually needs from a POS system
+title: What a small restaur
+ant actually needs from a POS system
 slug: pos-for-small-restaurants
 excerpt: Most point-of-sale software is built for chains with twenty locations. Here's what actually matters when you're running one counter.
 category: business
