@@ -19,10 +19,6 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             ProductSeeder::class,
             ProductFeatureSectionSeeder::class,
-            SolutionSeeder::class,
-            TestimonialSeeder::class,
-            BlogPostSeeder::class,
-            DocumentationSeeder::class,
             SiteContentSeeder::class,
         ]);
     }

@@ -104,36 +104,6 @@
       match: (path: string) => path === '/admin' || path.startsWith('/admin/products')
     },
     {
-      to: '/admin/solutions',
-      icon: 'mdi-lightbulb-outline',
-      title: 'Solutions',
-      match: (path: string) => path.startsWith('/admin/solutions')
-    },
-    {
-      to: '/admin/testimonials',
-      icon: 'mdi-comment-quote-outline',
-      title: 'Testimonials',
-      match: (path: string) => path.startsWith('/admin/testimonials')
-    },
-    {
-      to: '/admin/blog',
-      icon: 'mdi-newspaper-variant-outline',
-      title: 'Blog',
-      match: (path: string) => path.startsWith('/admin/blog')
-    },
-    {
-      to: '/admin/documentation/categories',
-      icon: 'mdi-book-open-outline',
-      title: 'Doc Categories',
-      match: (path: string) => path.startsWith('/admin/documentation/categories')
-    },
-    {
-      to: '/admin/documentation/articles',
-      icon: 'mdi-file-document-outline',
-      title: 'Doc Articles',
-      match: (path: string) => path.startsWith('/admin/documentation/articles')
-    },
-    {
       to: '/admin/site-content',
       icon: 'mdi-file-document-edit-outline',
       title: 'Site Content',
