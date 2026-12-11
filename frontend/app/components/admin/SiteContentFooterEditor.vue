@@ -20,6 +20,26 @@
           <Label>Address</Label>
           <Input v-model="ftr.address" />
         </div>
+        <div class="field">
+          <Label>Telegram handle</Label>
+          <Input v-model="footerData.telegram_handle" placeholder="Nong_Phloeut" />
+        </div>
+        <div class="field">
+          <Label>Telegram URL</Label>
+          <Input v-model="footerData.telegram_url" placeholder="https://t.me/..." />
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Availability</h3>
+      <div class="field-grid">
+        <div class="field">
+          <Label>Status</Label>
+          <Input v-model="ftr.availability_status" placeholder="e.g. Open for new projects" />
+        </div>
+        <div class="field">
+          <Label>Note</Label>
+          <Input v-model="ftr.availability_note" placeholder="e.g. Typical reply time: 24 hours" />
+        </div>
       </div>
 
       <h3 class="sub-heading">Social links</h3>
@@ -77,12 +97,14 @@ function splitFallback() {
 const FALLBACK = splitFallback()
 
 function blankTr() {
-  return { address: '' }
+  return { address: '', availability_status: '', availability_note: '' }
 }
 
 const footerData = reactive<Record<string, any>>({
   email: '',
   phone: '',
+  telegram_handle: '',
+  telegram_url: '',
   socials: [] as { name: string, href: string }[],
   ...FALLBACK.data
 })

@@ -11,9 +11,9 @@
       <div class="nx-featured-products__grid nx-reveal">
         <NxFeaturedTile
           :category-line="t('products.featured.menu_category_line')"
-          name="Nexstack Menu"
-          :description="t('products.featured.menu_description')"
-          :chips="[t('products.common.available'), t('products.featured.menu_chip_qr'), t('products.featured.menu_chip_edit_live')]"
+          :name="menuProduct?.name || ''"
+          :description="menuProduct?.summary || menuProduct?.description || ''"
+          :chips="menuChips"
           :href="localePath('/#menu')"
           :span="5"
         >
@@ -51,8 +51,8 @@
 
         <NxFeaturedTile
           :category-line="t('products.featured.studio_category_line')"
-          name="Photo Studio"
-          :description="t('products.featured.studio_description')"
+          :name="studioProduct?.name || ''"
+          :description="studioProduct?.summary || studioProduct?.description || ''"
           :chips="[t('products.featured.studio_chip_early_access'), t('products.featured.studio_chip_bookings'), t('products.featured.studio_chip_clients')]"
           :href="localePath('/#studio')"
           :span="7"
@@ -93,6 +93,18 @@
 <script setup lang="ts">
   const { t } = useI18n()
   const localePath = useLocalePath()
+
+  // Own useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with NxFeaturedLarge.vue's own fetchProducts() call.
+  const productsStore = useProductsStore()
+  await useAsyncData('featured-products-tiles', () => productsStore.fetchProducts())
+  const menuProduct = computed(() => productsStore.products.find(p => p.slug === 'menu'))
+  const studioProduct = computed(() => productsStore.products.find(p => p.slug === 'photo-studio'))
+  const menuChips = computed(() => [
+    ...(menuProduct.value?.status === 'live' ? [t('products.common.available')] : []),
+    t('products.featured.menu_chip_qr'),
+    t('products.featured.menu_chip_edit_live')
+  ])
 
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
   const dayLabelKeys: Record<string, string> = {

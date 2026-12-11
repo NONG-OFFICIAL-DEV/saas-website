@@ -15,7 +15,10 @@
         </div>
         <div class="field field--full">
           <Label>Heading</Label>
-          <Input v-model="atr.hero_heading" />
+          <div class="field-pair">
+            <Input v-model="atr.hero_heading_lead" placeholder="A developer who turns ideas into" />
+            <Input v-model="atr.hero_heading_accent" placeholder="digital experiences. (shown in accent color)" />
+          </div>
         </div>
         <div class="field field--full">
           <Label>Description</Label>
@@ -181,6 +184,18 @@
           <Label>Contact email</Label>
           <Input v-model="aboutData.email" />
         </div>
+        <div class="field">
+          <Label>Based in</Label>
+          <Input v-model="atr.profile_based_in" placeholder="Phnom Penh, Cambodia" />
+        </div>
+        <div class="field">
+          <Label>Working as</Label>
+          <Input v-model="atr.profile_role" placeholder="Independent developer" />
+        </div>
+        <div class="field">
+          <Label>Availability status</Label>
+          <Input v-model="atr.profile_availability_status" placeholder="e.g. Open for new projects" />
+        </div>
       </div>
 
       <h4 class="sub-heading sub-heading--sm">Skills</h4>
@@ -216,7 +231,10 @@
       <div class="field-grid">
         <div class="field field--full">
           <Label>Heading</Label>
-          <Input v-model="atr.cta_title" />
+          <div class="field-pair">
+            <Input v-model="atr.cta_title_line1" placeholder="Have an idea?" />
+            <Input v-model="atr.cta_title_line2" placeholder="Let's build it." />
+          </div>
         </div>
         <div class="field field--full">
           <Label>Description</Label>
@@ -280,7 +298,8 @@ const FALLBACK = splitFallback()
 function blankTr() {
   return {
     hero_tag: '',
-    hero_heading: '',
+    hero_heading_lead: '',
+    hero_heading_accent: '',
     hero_description: '',
     hero_cta_primary_label: '',
     hero_cta_secondary_label: '',
@@ -300,7 +319,11 @@ function blankTr() {
     profile_name: '',
     profile_bio: '',
     profile_skills: [] as string[],
-    cta_title: '',
+    profile_based_in: '',
+    profile_role: '',
+    profile_availability_status: '',
+    cta_title_line1: '',
+    cta_title_line2: '',
     cta_description: '',
     cta_primary_label: '',
     cta_secondary_label: ''
@@ -417,6 +440,17 @@ async function save() {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .field-pair {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sub-heading {

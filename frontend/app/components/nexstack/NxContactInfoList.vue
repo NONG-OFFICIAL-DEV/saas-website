@@ -9,8 +9,7 @@
       </span>
       <span class="nx-contact-info__body">
         <span class="nx-mono nx-contact-info__label">{{ t('contact.info.email_label') }}</span>
-        <!-- TODO: replace with the real address once provided -->
-        <a href="#" class="nx-contact-info__value nx-contact-info__link">[YOUR EMAIL]</a>
+        <a v-if="footer.email" :href="`mailto:${footer.email}`" class="nx-contact-info__value nx-contact-info__link">{{ footer.email }}</a>
       </span>
     </li>
 
@@ -26,7 +25,7 @@
       </span>
       <span class="nx-contact-info__body">
         <span class="nx-mono nx-contact-info__label">{{ t('contact.info.telegram_label') }}</span>
-        <span class="nx-contact-info__value">[@YOUR_TELEGRAM]</span>
+        <a v-if="footer.telegram_url" :href="footer.telegram_url" class="nx-contact-info__value nx-contact-info__link">@{{ footer.telegram_handle }}</a>
       </span>
     </li>
 
@@ -43,7 +42,7 @@
       </span>
       <span class="nx-contact-info__body">
         <span class="nx-mono nx-contact-info__label">{{ t('contact.info.location_label') }}</span>
-        <span class="nx-contact-info__value">{{ t('contact.info.location_value') }}</span>
+        <span class="nx-contact-info__value">{{ footer.address }}</span>
       </span>
     </li>
 
@@ -56,8 +55,8 @@
       </span>
       <span class="nx-contact-info__body">
         <span class="nx-mono nx-contact-info__label">{{ t('contact.info.availability_label') }}</span>
-        <span class="nx-contact-info__value">{{ t('contact.info.availability_value') }}</span>
-        <span class="nx-contact-info__note">{{ t('contact.info.availability_note') }}</span>
+        <span class="nx-contact-info__value">{{ footer.availability_status }}</span>
+        <span class="nx-contact-info__note">{{ footer.availability_note }}</span>
       </span>
     </li>
   </ul>
@@ -65,6 +64,12 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+
+  // Own useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with NxTelegramBand.vue's own fetchFooter() call.
+  const siteContent = useSiteContentStore()
+  await useAsyncData('contact-info-content', () => siteContent.fetchFooter())
+  const footer = computed(() => siteContent.footer)
 </script>
 
 <style scoped>

@@ -289,8 +289,15 @@ export interface NavSection {
 export interface HeroContent {
   id?: string
   badge_text?: string
-  headline?: string
-  subheadline?: string
+  // Split prefix/accent rather than one `headline` string: the UI renders
+  // the last word/phrase in an accent color, and Khmer has no spaces to
+  // safely join two translated fragments back together with — see
+  // backend/app/Console/Commands/SeedCmsFromFrontend.php for the full
+  // rationale.
+  headline_prefix?: string
+  headline_accent?: string
+  subheadline_prefix?: string
+  subheadline_accent?: string
   description?: string
   trust_line?: string
   cta_primary_label?: string
@@ -317,7 +324,9 @@ export interface AboutAudienceExample {
 export interface AboutContent {
   id?: string
   hero_tag?: string
-  hero_heading?: string
+  // Split lead/accent for the same reason as HeroContent above.
+  hero_heading_lead?: string
+  hero_heading_accent?: string
   hero_description?: string
   hero_cta_primary_label?: string
   hero_cta_secondary_label?: string
@@ -339,8 +348,14 @@ export interface AboutContent {
   profile_name?: string
   profile_bio?: string
   profile_skills?: string[]
+  // Shown in NxAboutHero.vue's fact list.
+  profile_based_in?: string
+  profile_role?: string
+  profile_availability_status?: string
   socials?: SocialLink[]
-  cta_title?: string
+  // Split line1/line2 for the same reason as HeroContent's headline.
+  cta_title_line1?: string
+  cta_title_line2?: string
   cta_description?: string
   cta_primary_label?: string
   cta_secondary_label?: string
@@ -352,6 +367,10 @@ export interface FooterContent {
   email?: string
   phone?: string
   address?: string
+  telegram_handle?: string
+  telegram_url?: string
+  availability_status?: string
+  availability_note?: string
   socials?: SocialLink[]
   [key: string]: unknown
 }

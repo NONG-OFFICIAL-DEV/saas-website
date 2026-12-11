@@ -34,29 +34,16 @@
       <div class="nx-footer__bottom">
         <p class="nx-footer__copyright">{{ t('footer.copyright') }}</p>
         <div class="nx-footer__social">
-          <a href="#" :aria-label="t('footer.social_x')" class="nx-footer__social-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path
-                d="M4 4l16 16M20 4L4 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-            </svg>
-          </a>
-          <a href="#" :aria-label="t('footer.social_linkedin')" class="nx-footer__social-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" />
-              <path d="M8 10v7M8 7.5v.01M12 17v-4.5a2 2 0 0 1 4 0V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-          </a>
-          <a href="#" :aria-label="t('footer.social_instagram')" class="nx-footer__social-link">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" />
-              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" />
-              <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none" />
-            </svg>
+          <a
+            v-for="s in footer.socials"
+            :key="s.name"
+            :href="s.href"
+            :aria-label="s.name"
+            class="nx-footer__social-link"
+            target="_blank"
+            rel="noopener"
+          >
+            <SocialIcon :name="s.name.toLowerCase()" />
           </a>
         </div>
       </div>
@@ -67,6 +54,15 @@
 <script setup lang="ts">
   const { t } = useI18n()
   const localePath = useLocalePath()
+
+  // Rendered on every page (each page is self-contained, no shared layout —
+  // see pages/*.vue) — own useAsyncData key since other components on the
+  // same page (NxContactInfoList.vue/NxTelegramBand.vue on contact.vue)
+  // also call fetchFooter(); see the comment in NxAboutCta.vue for why a
+  // shared key races during SSR.
+  const siteContent = useSiteContentStore()
+  await useAsyncData('footer-content', () => siteContent.fetchFooter())
+  const footer = computed(() => siteContent.footer)
 
   const columns = [
     {

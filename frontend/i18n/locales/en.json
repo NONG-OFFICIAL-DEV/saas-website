@@ -47,9 +47,6 @@
   "footer": {
     "brand_desc": "A multi-product technology brand building digital tools for everyday business operations.",
     "copyright": "© 2026 Nexstack. All rights reserved.",
-    "social_x": "Nexstack on X",
-    "social_linkedin": "Nexstack on LinkedIn",
-    "social_instagram": "Nexstack on Instagram",
     "services_heading": "Services",
     "service_web": "Website development",
     "service_software": "Software and systems",
@@ -155,14 +152,6 @@
     "seo_title": "Nexstack — Build smarter. Run better.",
     "seo_description": "Nexstack is a multi-product technology brand building digital tools for everyday business operations: Smart Store, Menu and Photo Studio.",
     "hero": {
-      "eyebrow": "DIGITAL PRODUCTS · BUSINESS SOLUTIONS",
-      "line1_prefix": "Build",
-      "line1_accent": "smarter.",
-      "line2_prefix": "Run",
-      "line2_accent": "better.",
-      "lead": "Everything your business needs to operate, grow, and work smarter, powered by thoughtfully designed digital products.",
-      "cta_primary": "Explore our products",
-      "cta_secondary": "About Nexstack",
       "card_menu_label": "Menu · Coffee",
       "chip_menu_a": "Browsing",
       "chip_menu_b": "Added",
@@ -297,16 +286,13 @@
       "eyebrow": "Our products",
       "title": "One ecosystem. Multiple possibilities.",
       "lead": "Purpose-built digital tools designed to simplify everyday business operations.",
-      "store_description": "POS, inventory, orders, and business management for retail and restaurants.",
       "kpi_revenue": "Revenue",
       "kpi_orders": "Orders",
       "kpi_avg_order": "Avg. order",
-      "menu_description": "Digital QR menus that help restaurants and cafés manage their menus and customer experience.",
       "cafe_name": "Golden Hour Café",
       "menu_item_1": "Flat white",
       "menu_item_2": "Iced latte",
       "qr_aria_label": "Example QR code linking to a digital menu",
-      "studio_description": "A digital platform for photo studios to manage bookings, customers, and studio operations.",
       "day_mon": "Mon",
       "day_tue": "Tue",
       "day_wed": "Wed",
@@ -321,19 +307,10 @@
     "seo_title": "About Nexstack — A developer who turns ideas into digital experiences.",
     "seo_description": "Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.",
     "hero": {
-      "eyebrow": "About",
-      "title_lead": "A developer who turns ideas into",
-      "title_accent": "digital experiences.",
-      "lead": "Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.",
-      "cta_work": "Work with me",
-      "cta_what": "What I do",
       "photo_placeholder": "[Your photo]",
       "fact_based_label": "Based in",
-      "fact_based_value": "Phnom Penh, Cambodia",
       "fact_role_label": "Working as",
-      "fact_role_value": "Independent developer",
-      "fact_status_label": "Status",
-      "fact_status_value": "[Add availability]"
+      "fact_status_label": "Status"
     },
     "services": {
       "eyebrow": "What I do",
@@ -366,10 +343,6 @@
       "step3_description": "I launch it, make sure it works, and walk you through everything so you can use it with confidence."
     },
     "cta": {
-      "title_line1": "Have an idea?",
-      "title_line2": "Let's build it.",
-      "lead": "Tell me what you have in mind. I'll reply with a few questions and a simple next step.",
-      "button": "Start a conversation",
       "email_placeholder": "[Your email]"
     }
   },
@@ -410,10 +383,7 @@
       "email_label": "Email",
       "telegram_label": "Telegram",
       "location_label": "Location",
-      "location_value": "Phnom Penh, Cambodia",
-      "availability_label": "Availability",
-      "availability_value": "[Open for new projects: add your status]",
-      "availability_note": "Project inquiries welcome. [Typical reply time: add yours]"
+      "availability_label": "Availability"
     },
     "faq": {
       "eyebrow": "FAQ",
@@ -507,16 +477,13 @@
       "eyebrow": "Featured products",
       "title": "Built for real work.",
       "menu_category_line": "02 · Restaurant & Retail",
-      "menu_description": "Digital QR menus for restaurants and cafés.",
       "menu_chip_qr": "QR menu",
       "menu_chip_edit_live": "Edit live",
       "studio_category_line": "03 · Creative & Studio",
-      "studio_description": "Photography studio and booking management.",
       "studio_chip_early_access": "Early access",
       "studio_chip_bookings": "Bookings",
       "studio_chip_clients": "Clients",
       "large_category_line": "01 · Business management",
-      "large_description": "POS, sales, inventory, and business management.",
       "large_chip_category": "Restaurant & Retail",
       "large_feature_1": "Fast checkout and POS",
       "large_feature_2": "Live inventory and low-stock alerts",

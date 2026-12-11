@@ -10,20 +10,34 @@ export const useProductsStore = defineStore('products', () => {
   const loadingProduct = ref(false)
   const error = ref<string | null>(null)
 
+  // Cache the in-flight PROMISE, not just a loaded check — several sibling
+  // marketing components (NxFeaturedLarge/NxFeaturedProducts/NxProductsIndex)
+  // all call fetchProducts(); a boolean/length guard only stops a second
+  // network request, it doesn't make the second caller wait for the first
+  // fetch to finish, so it can return an empty list if called while the
+  // first fetch is still in flight (see the matching fix in
+  // stores/siteContent.ts for the SSR race this caused there).
+  let productsPromise: Promise<Product[]> | null = null
+
   /**
    * Load the published products list once; cached across hub/detail navigation.
    */
-  async function fetchProducts() {
-    if (products.value.length) return
-    loading.value = true
-    error.value = null
-    try {
-      products.value = await getProducts()
-    } catch (err: any) {
-      error.value = err?.message ?? 'Failed to load products'
-    } finally {
-      loading.value = false
+  function fetchProducts() {
+    if (!productsPromise) {
+      productsPromise = (async () => {
+        loading.value = true
+        error.value = null
+        try {
+          products.value = await getProducts()
+        } catch (err: any) {
+          error.value = err?.message ?? 'Failed to load products'
+        } finally {
+          loading.value = false
+        }
+        return products.value
+      })()
     }
+    return productsPromise
   }
 
   /**

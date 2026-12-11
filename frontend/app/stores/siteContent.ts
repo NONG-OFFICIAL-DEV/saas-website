@@ -3,33 +3,30 @@ import { ref } from 'vue'
 import { getHero, getAbout, getFooter } from '~/services/cms/siteContent'
 import type { HeroContent, AboutContent, FooterContent } from '~/types'
 
-// Mirrors the CMS backend's seeded content — used if the API is
-// unreachable so the site never breaks or shows blank sections.
+// Mirrors the CMS backend's seeded content (see
+// backend/app/Console/Commands/SeedCmsFromFrontend.php) — used if the API
+// is unreachable so the site never breaks or shows blank sections.
 export const FALLBACK_HERO: HeroContent = {
-  badge_text: '🇰🇭 Independent SaaS builder',
-  headline: 'One Builder.',
-  subheadline: 'Multiple Products, Real Support.',
+  badge_text: 'DIGITAL PRODUCTS · BUSINESS SOLUTIONS',
+  headline_prefix: 'Build',
+  headline_accent: 'smarter.',
+  subheadline_prefix: 'Run',
+  subheadline_accent: 'better.',
   description:
-    'I design, build, and personally support small SaaS products for real businesses — starting with point-of-sale, and growing from there.',
-  trust_line: 'No agencies · No account managers · Direct support from the person who builds it',
-  cta_primary_label: 'View Products',
-  cta_secondary_label: 'Talk to Me',
-  cta_secondary_url: 'https://t.me/Nong_Phloeut',
-  stats: [
-    { num: '2+', label: 'Products Live' },
-    { num: '300+', label: 'Businesses Served' },
-    { num: '24/7', label: 'Direct Support' },
-    { num: '🇰🇭', label: 'Built in Cambodia' }
-  ]
+    'Everything your business needs to operate, grow, and work smarter, powered by thoughtfully designed digital products.',
+  cta_primary_label: 'Explore our products',
+  cta_secondary_label: 'About Nexstack',
+  cta_secondary_url: '/about'
 }
 
 export const FALLBACK_ABOUT: AboutContent = {
   hero_tag: 'About',
-  hero_heading: 'Building simple software for real businesses.',
+  hero_heading_lead: 'A developer who turns ideas into',
+  hero_heading_accent: 'digital experiences.',
   hero_description:
-    "I'm an independent software developer focused on creating practical tools that help small businesses manage their daily operations more easily.",
-  hero_cta_primary_label: 'Explore My Products',
-  hero_cta_secondary_label: 'Contact Me',
+    'Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.',
+  hero_cta_primary_label: 'Work with me',
+  hero_cta_secondary_label: 'What I do',
 
   story_title: 'Why I build these products',
   story_content:
@@ -112,6 +109,9 @@ export const FALLBACK_ABOUT: AboutContent = {
   profile_bio:
     "I'm a software developer who enjoys turning real-world business problems into simple software products.",
   profile_skills: [],
+  profile_based_in: 'Phnom Penh, Cambodia',
+  profile_role: 'Independent developer',
+  profile_availability_status: '[Add availability]',
   socials: [
     { name: 'Email', href: 'mailto:phloeutnong@gmail.com' },
     { name: 'Telegram', href: 'https://t.me/Nong_Phloeut' },
@@ -119,17 +119,21 @@ export const FALLBACK_ABOUT: AboutContent = {
     { name: 'TikTok', href: 'https://www.tiktok.com/@nexstack.tech?_r=1' }
   ],
 
-  cta_title: 'Have a business problem I can help solve?',
-  cta_description:
-    'Whether you need a business management system or have an idea for custom software, feel free to get in touch.',
-  cta_primary_label: 'Contact Me',
-  cta_secondary_label: 'Explore Products'
+  cta_title_line1: 'Have an idea?',
+  cta_title_line2: "Let's build it.",
+  cta_description: "Tell me what you have in mind. I'll reply with a few questions and a simple next step.",
+  cta_primary_label: 'Start a conversation',
+  cta_secondary_label: ''
 }
 
 export const FALLBACK_FOOTER: FooterContent = {
   email: 'phloeutnong@gmail.com',
   phone: '066 53 86 01',
   address: 'Phnom Penh, Cambodia',
+  telegram_handle: 'Nong_Phloeut',
+  telegram_url: 'https://t.me/Nong_Phloeut',
+  availability_status: '[Open for new projects: add your status]',
+  availability_note: "Project inquiries welcome. [Typical reply time: add yours]",
   socials: [
     { name: 'Telegram', href: 'https://t.me/Nong_Phloeut' },
     { name: 'Facebook', href: 'https://www.facebook.com/share/18nWjqydNc/?mibextid=wwXIfr' },
@@ -143,43 +147,65 @@ export const useSiteContentStore = defineStore('siteContent', () => {
   const hero = ref<HeroContent>({ ...FALLBACK_HERO })
   const about = ref<AboutContent>({ ...FALLBACK_ABOUT })
   const footer = ref<FooterContent>({ ...FALLBACK_FOOTER })
-  const loaded = ref({ hero: false, about: false, footer: false })
+  // Cache the in-flight PROMISE, not just a loaded boolean. Multiple sibling
+  // components fetch the same block (e.g. NxAboutHero + NxAboutCta both call
+  // fetchAbout()) — a boolean guard only stops a second network request, it
+  // doesn't make the second caller wait for the first's fetch to finish, so
+  // it could return the pre-fetch fallback if called while the first fetch
+  // is still in flight. Sharing one promise means every caller genuinely
+  // awaits the same resolution regardless of call order.
+  let heroPromise: Promise<HeroContent> | null = null
+  let aboutPromise: Promise<AboutContent> | null = null
+  let footerPromise: Promise<FooterContent> | null = null
 
-  async function fetchHero() {
-    if (loaded.value.hero) return
-    loaded.value.hero = true
-    try {
-      const data = await getHero()
-      if (data) hero.value = data
-    } catch {
-      // keep fallback
+  function fetchHero() {
+    if (!heroPromise) {
+      heroPromise = (async () => {
+        try {
+          const data = await getHero()
+          if (data) hero.value = data
+        } catch {
+          // keep fallback
+        }
+        return hero.value
+      })()
     }
+    return heroPromise
   }
 
-  async function fetchAbout() {
-    if (loaded.value.about) return
-    loaded.value.about = true
-    try {
-      const data = await getAbout()
-      // Merge over the fallback rather than replace it outright: if the CMS
-      // row hasn't been re-saved yet through the new About admin form, it
-      // may still be missing newer fields — this keeps the page from
-      // rendering with undefined arrays instead of falling back cleanly.
-      if (data) about.value = { ...FALLBACK_ABOUT, ...data }
-    } catch {
-      // keep fallback
+  function fetchAbout() {
+    if (!aboutPromise) {
+      aboutPromise = (async () => {
+        try {
+          const data = await getAbout()
+          // Merge over the fallback rather than replace it outright: if the
+          // CMS row hasn't been re-saved yet through the new About admin
+          // form, it may still be missing newer fields — this keeps the
+          // page from rendering with undefined arrays instead of falling
+          // back cleanly.
+          if (data) about.value = { ...FALLBACK_ABOUT, ...data }
+        } catch {
+          // keep fallback
+        }
+        return about.value
+      })()
     }
+    return aboutPromise
   }
 
-  async function fetchFooter() {
-    if (loaded.value.footer) return
-    loaded.value.footer = true
-    try {
-      const data = await getFooter()
-      if (data) footer.value = data
-    } catch {
-      // keep fallback
+  function fetchFooter() {
+    if (!footerPromise) {
+      footerPromise = (async () => {
+        try {
+          const data = await getFooter()
+          if (data) footer.value = data
+        } catch {
+          // keep fallback
+        }
+        return footer.value
+      })()
     }
+    return footerPromise
   }
 
   return { hero, about, footer, fetchHero, fetchAbout, fetchFooter }

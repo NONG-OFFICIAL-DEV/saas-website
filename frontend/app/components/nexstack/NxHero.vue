@@ -3,22 +3,24 @@
     <div class="nx-container nx-hero__grid">
       <div class="nx-hero__left">
         <p class="nx-mono nx-mono--accent nx-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-          {{ t('home.hero.eyebrow') }}
+          {{ hero.badge_text }}
         </p>
         <h1 class="nx-hero__title">
           <span class="nx-hero__line nx-hero-anim" style="animation-delay: 120ms"
-            >{{ t('home.hero.line1_prefix') }} <span class="nx-hero__accent">{{ t('home.hero.line1_accent') }}</span></span
+            >{{ hero.headline_prefix }} <span class="nx-hero__accent">{{ hero.headline_accent }}</span></span
           >
           <span class="nx-hero__line nx-hero-anim" style="animation-delay: 240ms"
-            >{{ t('home.hero.line2_prefix') }} <span class="nx-hero__accent">{{ t('home.hero.line2_accent') }}</span></span
+            >{{ hero.subheadline_prefix }} <span class="nx-hero__accent">{{ hero.subheadline_accent }}</span></span
           >
         </h1>
         <p class="nx-hero__lead nx-hero-anim" style="animation-delay: 360ms">
-          {{ t('home.hero.lead') }}
+          {{ hero.description }}
         </p>
         <div class="nx-hero__actions nx-hero-anim" style="animation-delay: 480ms">
-          <a href="#products" class="nx-btn nx-btn--primary">{{ t('home.hero.cta_primary') }} <NxArrowIcon /></a>
-          <a :href="localePath('/about')" class="nx-btn nx-btn--outline">{{ t('home.hero.cta_secondary') }}</a>
+          <a href="#products" class="nx-btn nx-btn--primary">{{ hero.cta_primary_label }} <NxArrowIcon /></a>
+          <a :href="localePath(hero.cta_secondary_url || '/about')" class="nx-btn nx-btn--outline">{{
+            hero.cta_secondary_label
+          }}</a>
         </div>
       </div>
 
@@ -126,6 +128,15 @@
 
   const { t } = useI18n()
   const localePath = useLocalePath()
+
+  // No `watch: [locale]` here — switching language is always a hard
+  // navigation (see useLanguageSwitcher.ts), which gets a fresh SSR
+  // response (and a fresh Pinia store) in the new locale on its own. The
+  // store's own fetchHero() only ever fetches once per store instance
+  // (see stores/siteContent.ts), which is exactly right for that reason.
+  const siteContent = useSiteContentStore()
+  await useAsyncData('home-hero-content', () => siteContent.fetchHero())
+  const hero = computed(() => siteContent.hero)
 
   // Fixed design-time size of the diagram — cards are pixel-widths within
   // it, not percentages, so overlap can be reasoned about directly instead

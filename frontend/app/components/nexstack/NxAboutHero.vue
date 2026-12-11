@@ -2,40 +2,41 @@
   <section class="nx-about-hero">
     <div class="nx-container">
       <p class="nx-mono nx-mono--accent nx-about-hero__eyebrow nx-hero-anim" style="animation-delay: 0ms">
-        {{ t('about.hero.eyebrow') }}
+        {{ about.hero_tag }}
       </p>
       <h1 class="nx-about-hero__title nx-hero-anim" style="animation-delay: 120ms">
-        {{ t('about.hero.title_lead') }}
-        <span class="nx-about-hero__accent">{{ t('about.hero.title_accent') }}</span>
+        {{ about.hero_heading_lead }}
+        <span class="nx-about-hero__accent">{{ about.hero_heading_accent }}</span>
       </h1>
 
       <div class="nx-about-hero__panel nx-hero-anim" style="animation-delay: 240ms">
         <div class="nx-about-hero__left">
           <p class="nx-about-hero__lead">
-            {{ t('about.hero.lead') }}
+            {{ about.hero_description }}
           </p>
           <div class="nx-about-hero__actions">
-            <a :href="localePath('/contact')" class="nx-btn nx-btn--primary">{{ t('about.hero.cta_work') }} <NxArrowIcon /></a>
-            <a href="#what" class="nx-btn nx-btn--outline">{{ t('about.hero.cta_what') }}</a>
+            <a :href="localePath('/contact')" class="nx-btn nx-btn--primary">{{ about.hero_cta_primary_label }} <NxArrowIcon /></a>
+            <a href="#what" class="nx-btn nx-btn--outline">{{ about.hero_cta_secondary_label }}</a>
           </div>
         </div>
 
         <div class="nx-about-hero__right">
-          <div class="nx-about-hero__photo" aria-hidden="true">
-            <span class="nx-mono">{{ t('about.hero.photo_placeholder') }}</span>
+          <div class="nx-about-hero__photo">
+            <img v-if="about.profile_photo_url" :src="about.profile_photo_url" :alt="about.profile_name || ''" />
+            <span v-else class="nx-mono" aria-hidden="true">{{ t('about.hero.photo_placeholder') }}</span>
           </div>
           <dl class="nx-about-hero__facts">
             <div class="nx-about-hero__fact">
               <dt class="nx-mono">{{ t('about.hero.fact_based_label') }}</dt>
-              <dd>{{ t('about.hero.fact_based_value') }}</dd>
+              <dd>{{ about.profile_based_in }}</dd>
             </div>
             <div class="nx-about-hero__fact">
               <dt class="nx-mono">{{ t('about.hero.fact_role_label') }}</dt>
-              <dd>{{ t('about.hero.fact_role_value') }}</dd>
+              <dd>{{ about.profile_role }}</dd>
             </div>
             <div class="nx-about-hero__fact">
               <dt class="nx-mono">{{ t('about.hero.fact_status_label') }}</dt>
-              <dd>{{ t('about.hero.fact_status_value') }}</dd>
+              <dd>{{ about.profile_availability_status }}</dd>
             </div>
           </dl>
         </div>
@@ -47,6 +48,13 @@
 <script setup lang="ts">
   const { t } = useI18n()
   const localePath = useLocalePath()
+
+  // Shared with NxAboutCta.vue — fetched once, both just read the store.
+  // Own useAsyncData key — see the matching comment in NxAboutCta.vue for
+  // why this can't share a key with that component.
+  const siteContent = useSiteContentStore()
+  await useAsyncData('about-hero-content', () => siteContent.fetchAbout())
+  const about = computed(() => siteContent.about)
 </script>
 
 <style scoped>
@@ -115,6 +123,13 @@
     padding: 8px;
     border: 1.5px dashed var(--nx-line);
     border-radius: 10px;
+    overflow: hidden;
+  }
+  .nx-about-hero__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
   }
 
   .nx-about-hero__facts {

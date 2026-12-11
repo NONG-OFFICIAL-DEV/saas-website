@@ -14,8 +14,8 @@
       <div class="nx-products-index__rows">
         <NxProductRow
           number="01"
-          name="Nexstack Smart Store"
-          :description="t('home.products_index.store_description')"
+          :name="storeProduct?.name || ''"
+          :description="storeProduct?.summary || storeProduct?.description || ''"
           href="#store"
         >
           <template #preview>
@@ -40,8 +40,8 @@
 
         <NxProductRow
           number="02"
-          name="Nexstack Menu"
-          :description="t('home.products_index.menu_description')"
+          :name="menuProduct?.name || ''"
+          :description="menuProduct?.summary || menuProduct?.description || ''"
           href="#menu"
           reverse
         >
@@ -75,8 +75,8 @@
 
         <NxProductRow
           number="03"
-          name="Nexstack Photo Studio"
-          :description="t('home.products_index.studio_description')"
+          :name="studioProduct?.name || ''"
+          :description="studioProduct?.summary || studioProduct?.description || ''"
           href="#studio"
         >
           <template #preview>
@@ -101,6 +101,15 @@
 
 <script setup lang="ts">
   const { t } = useI18n()
+
+  // Own useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with the other components that also call
+  // fetchProducts() (NxFeaturedLarge.vue / NxFeaturedProducts.vue).
+  const productsStore = useProductsStore()
+  await useAsyncData('products-index-rows', () => productsStore.fetchProducts())
+  const storeProduct = computed(() => productsStore.products.find(p => p.slug === 'smart-store'))
+  const menuProduct = computed(() => productsStore.products.find(p => p.slug === 'menu'))
+  const studioProduct = computed(() => productsStore.products.find(p => p.slug === 'photo-studio'))
 
   const qrPattern = [
     1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1,

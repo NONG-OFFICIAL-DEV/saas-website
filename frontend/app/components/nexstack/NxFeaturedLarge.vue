@@ -11,12 +11,12 @@
         </span>
         <span class="nx-mono">{{ t('products.featured.large_category_line') }}</span>
       </div>
-      <h3 class="nx-featured-large__name">Smart Store</h3>
-      <p class="nx-featured-large__desc">{{ t('products.featured.large_description') }}</p>
+      <h3 class="nx-featured-large__name">{{ product?.name }}</h3>
+      <p class="nx-featured-large__desc">{{ product?.summary || product?.description }}</p>
 
       <div class="nx-featured-large__chips">
         <span class="nx-featured-large__chip">{{ t('products.featured.large_chip_category') }}</span>
-        <span class="nx-featured-large__chip is-available">{{ t('products.common.available') }}</span>
+        <span v-if="product?.status === 'live'" class="nx-featured-large__chip is-available">{{ t('products.common.available') }}</span>
       </div>
 
       <NxFeatureList
@@ -30,7 +30,7 @@
       />
 
       <a :href="localePath('/#store')" class="nx-link nx-featured-large__link"
-        >{{ t('products.common.explore') }} Smart Store <NxArrowIcon
+        >{{ t('products.common.explore') }} {{ product?.name }} <NxArrowIcon
       /></a>
     </div>
 
@@ -88,6 +88,13 @@
 <script setup lang="ts">
   const { t } = useI18n()
   const localePath = useLocalePath()
+
+  // Own useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with the other components on this page that also
+  // call fetchProducts() (NxFeaturedProducts.vue).
+  const productsStore = useProductsStore()
+  await useAsyncData('featured-large-products', () => productsStore.fetchProducts())
+  const product = computed(() => productsStore.products.find(p => p.slug === 'smart-store'))
 
   const navItems = ['Dashboard', 'Sales', 'Orders', 'Inventory', 'Customers', 'Staff']
   const navItemLabelKeys: Record<string, string> = {

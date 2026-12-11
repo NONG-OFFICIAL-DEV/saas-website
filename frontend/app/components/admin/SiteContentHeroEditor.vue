@@ -13,12 +13,18 @@
           <Input v-model="htr.badge_text" />
         </div>
         <div class="field">
-          <Label>Headline</Label>
-          <Input v-model="htr.headline" />
+          <Label>Headline (line 1)</Label>
+          <div class="field-pair">
+            <Input v-model="htr.headline_prefix" placeholder="Build" />
+            <Input v-model="htr.headline_accent" placeholder="smarter. (shown in accent color)" />
+          </div>
         </div>
         <div class="field">
-          <Label>Subheadline</Label>
-          <Input v-model="htr.subheadline" />
+          <Label>Subheadline (line 2)</Label>
+          <div class="field-pair">
+            <Input v-model="htr.subheadline_prefix" placeholder="Run" />
+            <Input v-model="htr.subheadline_accent" placeholder="better. (shown in accent color)" />
+          </div>
         </div>
         <div class="field field--full">
           <Label>Description</Label>
@@ -103,8 +109,10 @@ const FALLBACK = splitFallback()
 function blankTr() {
   return {
     badge_text: '',
-    headline: '',
-    subheadline: '',
+    headline_prefix: '',
+    headline_accent: '',
+    subheadline_prefix: '',
+    subheadline_accent: '',
     description: '',
     trust_line: '',
     cta_primary_label: '',
@@ -182,6 +190,17 @@ async function save() {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .field-pair {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sub-heading {

@@ -7,7 +7,7 @@ import cmsApi from '~/services/cms/api'
 export const DATA_KEYS: Record<string, string[]> = {
   hero: ['cta_secondary_url'],
   about: ['email', 'socials', 'profile_photo_url'],
-  footer: ['email', 'phone', 'socials']
+  footer: ['email', 'phone', 'socials', 'telegram_handle', 'telegram_url']
 }
 
 function flatten(block: any): Record<string, any> | null {
