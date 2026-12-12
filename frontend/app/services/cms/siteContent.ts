@@ -6,7 +6,7 @@ import cmsApi from '~/services/cms/api'
 // half when we send an update back.
 export const DATA_KEYS: Record<string, string[]> = {
   hero: ['cta_secondary_url'],
-  about: ['email', 'socials', 'profile_photo_url'],
+  about: ['email', 'profile_photo_url'],
   footer: ['email', 'phone', 'socials', 'telegram_handle', 'telegram_url']
 }
 

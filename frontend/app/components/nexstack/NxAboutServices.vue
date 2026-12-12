@@ -3,28 +3,28 @@
     <div class="nx-container">
       <div class="nx-about-services__head nx-reveal">
         <div>
-          <span class="nx-mono nx-mono--accent">{{ t('about.services.eyebrow') }}</span>
-          <h2 class="nx-about-services__title">{{ t('about.services.title') }}</h2>
+          <span class="nx-mono nx-mono--accent">{{ about.services_tag }}</span>
+          <h2 class="nx-about-services__title">{{ about.services_title }}</h2>
         </div>
         <p class="nx-about-services__intro">
-          {{ t('about.services.intro') }}
+          {{ about.services_intro }}
         </p>
       </div>
 
       <div class="nx-about-services__rows nx-reveal">
-        <div v-for="(row, index) in rows" :key="row.key" class="nx-about-row">
+        <div v-for="(row, index) in rowsWithIcon" :key="index" class="nx-about-row">
           <div class="nx-about-row__lead">
             <span class="nx-mono nx-mono--accent nx-about-row__number">{{ String(index + 1).padStart(2, '0') }}</span>
             <span class="nx-about-row__icon" aria-hidden="true" v-html="row.icon" />
           </div>
 
           <div class="nx-about-row__copy">
-            <h3 class="nx-about-row__title">{{ t(row.titleKey) }}</h3>
-            <p class="nx-about-row__desc">{{ t(row.descriptionKey) }}</p>
+            <h3 class="nx-about-row__title">{{ row.title }}</h3>
+            <p class="nx-about-row__desc">{{ row.description }}</p>
           </div>
 
           <ul class="nx-about-row__list">
-            <li v-for="itemKey in row.itemKeys" :key="itemKey">{{ t(itemKey) }}</li>
+            <li v-for="(item, itemIndex) in row.items" :key="itemIndex">{{ item }}</li>
           </ul>
 
           <span class="nx-about-row__arrow" aria-hidden="true"><NxArrowIcon /></span>
@@ -35,31 +35,24 @@
 </template>
 
 <script setup lang="ts">
-  const { t } = useI18n()
+  // Row icons are decorative, not real content — stay in code, keyed by
+  // position, while title/description/items come from the CMS. Own
+  // useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with the other About components also calling
+  // fetchAbout().
+  const siteContent = useSiteContentStore()
+  await useAsyncData('about-services-content', () => siteContent.fetchAbout())
+  const about = computed(() => siteContent.about)
 
-  const rows = [
-    {
-      key: 'web',
-      titleKey: 'about.services.web_title',
-      descriptionKey: 'about.services.web_description',
-      itemKeys: ['about.services.web_item1', 'about.services.web_item2', 'about.services.web_item3'],
-      icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 9 5 16l6 7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9l6 7-6 7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    },
-    {
-      key: 'mobile',
-      titleKey: 'about.services.mobile_title',
-      descriptionKey: 'about.services.mobile_description',
-      itemKeys: ['about.services.mobile_item1', 'about.services.mobile_item2', 'about.services.mobile_item3'],
-      icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="4" width="14" height="24" rx="3"/><line x1="14" y1="24" x2="18" y2="24" stroke-linecap="round"/></svg>'
-    },
-    {
-      key: 'design',
-      titleKey: 'about.services.design_title',
-      descriptionKey: 'about.services.design_description',
-      itemKeys: ['about.services.design_item1', 'about.services.design_item2', 'about.services.design_item3'],
-      icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5 24 13l-7.2 2.3L14 24 8 5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    }
+  const ROW_ICONS = [
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 9 5 16l6 7" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 9l6 7-6 7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="4" width="14" height="24" rx="3"/><line x1="14" y1="24" x2="18" y2="24" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5 24 13l-7.2 2.3L14 24 8 5Z" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   ]
+
+  const rowsWithIcon = computed(() =>
+    (about.value.services_rows ?? []).map((row, index) => ({ ...row, icon: ROW_ICONS[index] ?? ROW_ICONS[0] }))
+  )
 </script>
 
 <style scoped>

@@ -28,95 +28,49 @@ export const FALLBACK_ABOUT: AboutContent = {
   hero_cta_primary_label: 'Work with me',
   hero_cta_secondary_label: 'What I do',
 
-  story_title: 'Why I build these products',
-  story_content:
-    'Many small businesses still rely on notebooks, spreadsheets, chat messages, or several disconnected tools to manage their daily operations.\n\nI wanted to build something simpler — software that business owners can understand, use, and grow with without needing technical knowledge.',
-
-  approach_tag: 'My Approach',
-  approach_title: 'How I build',
-  approach_cards: [
-    {
-      icon: 'mdi-lightbulb-outline',
-      title: 'Simple',
-      description: "Software should be easy to understand, even if you're not technical."
-    },
-    {
-      icon: 'mdi-target',
-      title: 'Practical',
-      description: 'I focus on solving real business problems rather than adding unnecessary complexity.'
-    },
-    {
-      icon: 'mdi-currency-usd',
-      title: 'Affordable',
-      description: 'I want useful business software to be accessible to small and growing businesses.'
-    },
-    {
-      icon: 'mdi-refresh',
-      title: 'Always Improving',
-      description: 'Products evolve through real feedback, testing, and continuous improvement.'
-    }
-  ],
-
-  audience_tag: 'Who I Build For',
-  audience_title: 'Built for small businesses',
-  audience_description: "Technology shouldn't be the difficult part of running a business.",
-  audience_examples: [
-    {
-      icon: 'mdi-camera-outline',
-      label: 'Photography Studios',
-      description: 'Manage bookings, packages, and client galleries in one simple system.',
-      image_url: 'https://jonathantaylorphotography.com/wp-content/uploads/2019/01/photography-studio-rental-bangkok.jpg',
-      featured: false
-    },
-    {
-      icon: 'mdi-coffee-outline',
-      label: 'Coffee Shops',
-      description: 'Quick order taking, till management, and simple daily sales tracking.',
-      image_url: '',
-      featured: false
-    },
-    {
-      icon: 'mdi-silverware-fork-knife',
-      label: 'Restaurants',
-      description: 'Table orders, kitchen display, and multi-branch management in one POS.',
-      image_url: '',
-      featured: true
-    },
-    {
-      icon: 'mdi-storefront-outline',
-      label: 'Retail Stores',
-      description: 'Track inventory, ring up sales, and know what’s moving off the shelves.',
-      image_url: '',
-      featured: false
-    },
-    {
-      icon: 'mdi-store-outline',
-      label: 'Small Businesses',
-      description: 'Any business that needs simple, reliable tools without the complexity.',
-      image_url: '',
-      featured: false
-    }
-  ],
-
-  products_tag: 'What I Build',
-  products_title: 'What I build',
-  products_description: 'I create practical software designed around real business workflows.',
-
   email: 'phloeutnong@gmail.com',
   profile_photo_url: '',
-  profile_greeting: "Hi, I'm Nong.",
   profile_name: 'Nong Phloeut',
-  profile_bio:
-    "I'm a software developer who enjoys turning real-world business problems into simple software products.",
-  profile_skills: [],
   profile_based_in: 'Phnom Penh, Cambodia',
   profile_role: 'Independent developer',
   profile_availability_status: '[Add availability]',
-  socials: [
-    { name: 'Email', href: 'mailto:phloeutnong@gmail.com' },
-    { name: 'Telegram', href: 'https://t.me/Nong_Phloeut' },
-    { name: 'Facebook', href: 'https://www.facebook.com/share/18nWjqydNc/?mibextid=wwXIfr' },
-    { name: 'TikTok', href: 'https://www.tiktok.com/@nexstack.tech?_r=1' }
+
+  services_tag: 'What I do',
+  services_title: 'Three things, done well.',
+  services_intro: 'I work on a small number of projects at a time, so each one gets my full attention.',
+  services_rows: [
+    {
+      title: 'Web Development',
+      description: 'Fast, clear websites that look right on every screen and are easy for you to update.',
+      items: ['Business and corporate websites', 'E-commerce and landing pages', 'CMS development']
+    },
+    {
+      title: 'Mobile & Software Development',
+      description: 'Apps and custom systems built around the way your business actually works.',
+      items: ['iOS, Android and cross-platform apps', 'Custom systems, POS and booking', 'APIs and integrations']
+    },
+    {
+      title: 'UI/UX Design',
+      description: 'Interfaces that are simple to understand and pleasant to use, designed before they are built.',
+      items: ['Website and mobile app design', 'Dashboards and prototypes', 'Design systems']
+    }
+  ],
+
+  approach_tag: 'My approach',
+  approach_title: 'Understand. Build. Deliver.',
+  approach_steps: [
+    {
+      title: 'Understand',
+      description: 'We talk first. I learn your goals, your customers and what success looks like, then agree a simple plan.'
+    },
+    {
+      title: 'Build',
+      description: 'I design and develop in small steps and show you real progress along the way, so there are no surprises.'
+    },
+    {
+      title: 'Deliver',
+      description: 'I launch it, make sure it works, and walk you through everything so you can use it with confidence.'
+    }
   ],
 
   cta_title_line1: 'Have an idea?',

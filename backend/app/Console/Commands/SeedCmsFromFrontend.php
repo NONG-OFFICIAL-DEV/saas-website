@@ -84,45 +84,161 @@ class SeedCmsFromFrontend extends Command
         $this->line("  - site_content_blocks.{$key} upserted (en + km)");
     }
 
+    /**
+     * Hardcoded per-locale, NOT pulled from i18n: `home.hero.*` was
+     * deliberately deleted from the frontend's en.json/km.json once
+     * NxHero.vue was wired to read these straight from the CMS (same
+     * reasoning as seedAbout()'s $heroAndCta below) — re-deriving them
+     * from i18n here would silently wipe them back to empty strings on
+     * every re-run, which is exactly what happened once already.
+     */
     private function seedHero(): void
     {
-        $build = fn(array $d) => [
-            'badge_text' => $this->t($d, 'home.hero.eyebrow'),
-            'headline_prefix' => $this->t($d, 'home.hero.line1_prefix'),
-            'headline_accent' => $this->t($d, 'home.hero.line1_accent'),
-            'subheadline_prefix' => $this->t($d, 'home.hero.line2_prefix'),
-            'subheadline_accent' => $this->t($d, 'home.hero.line2_accent'),
-            'description' => $this->t($d, 'home.hero.lead'),
-            'cta_primary_label' => $this->t($d, 'home.hero.cta_primary'),
-            'cta_secondary_label' => $this->t($d, 'home.hero.cta_secondary'),
+        $content = [
+            'en' => [
+                'badge_text' => 'DIGITAL PRODUCTS · BUSINESS SOLUTIONS',
+                'headline_prefix' => 'Build',
+                'headline_accent' => 'smarter.',
+                'subheadline_prefix' => 'Run',
+                'subheadline_accent' => 'better.',
+                'description' => 'Everything your business needs to operate, grow, and work smarter, powered by thoughtfully designed digital products.',
+                'cta_primary_label' => 'Explore our products',
+                'cta_secondary_label' => 'About Nexstack',
+            ],
+            'km' => [
+                'badge_text' => 'ផលិតផលឌីជីថល · ដំណោះស្រាយអាជីវកម្ម',
+                'headline_prefix' => 'សាងសង់',
+                'headline_accent' => 'ឱ្យឆ្លាតវៃជាងមុន',
+                'subheadline_prefix' => 'ដំណើរការ',
+                'subheadline_accent' => 'ឱ្យកាន់តែប្រសើរ',
+                'description' => 'អ្វីៗគ្រប់យ៉ាងដែលអាជីវកម្មរបស់អ្នកត្រូវការសម្រាប់ប្រតិបត្តិការ រីកចម្រើន និងធ្វើការឱ្យឆ្លាតវៃជាងមុន ដោយមានផលិតផលឌីជីថលរចនាយ៉ាងយកចិត្តទុកដាក់ជាកម្លាំងជំរុញ។',
+                'cta_primary_label' => 'ស្វែងយល់ផលិតផលរបស់យើង',
+                'cta_secondary_label' => 'អំពី Nexstack',
+            ],
         ];
 
         $this->upsertBlock(
             'hero',
             ['cta_secondary_url' => '/about'],
-            $build($this->en),
-            $build($this->km)
+            $content['en'],
+            $content['km']
         );
     }
 
+    /**
+     * `services_*`/`approach_*` replace an older `story_*`/`audience_*`/
+     * `products_*`/`approach_cards` schema that matched a pre-redesign
+     * version of the About page — those sections (Story, Audience
+     * examples, Products intro, 4 approach cards) don't exist on the
+     * current page at all. The current page instead has a "My Services"
+     * section (3 rows: Web/Mobile/Design) and a 3-step "Approach"
+     * timeline, both pulled here from `about.services.*`/`about.approach.*`.
+     * Row/step icons and numbers stay in the Vue components' own code
+     * (decorative/positional, not real content).
+     */
+    /**
+     * Entirely hardcoded per-locale, NOT pulled from i18n. Every i18n key
+     * this used to read from (`about.hero.*`, `about.cta.*`,
+     * `about.services.*`, `about.approach.*`) was deliberately deleted from
+     * the frontend's en.json/km.json once the matching Vue component was
+     * wired to read it straight from the CMS instead (the CMS became the
+     * sole source of truth for all of it) — re-deriving any of it from
+     * i18n here would silently wipe it back to empty strings on every
+     * re-run, which is exactly what happened (twice) before this was
+     * caught. Values below are the real copy, captured before each round
+     * of i18n cleanup landed.
+     */
     private function seedAbout(): void
     {
-        $build = fn(array $d) => [
-            'hero_tag' => $this->t($d, 'about.hero.eyebrow'),
-            'hero_heading_lead' => $this->t($d, 'about.hero.title_lead'),
-            'hero_heading_accent' => $this->t($d, 'about.hero.title_accent'),
-            'hero_description' => $this->t($d, 'about.hero.lead'),
-            'hero_cta_primary_label' => $this->t($d, 'about.hero.cta_work'),
-            'hero_cta_secondary_label' => $this->t($d, 'about.hero.cta_what'),
-            'profile_based_in' => $this->t($d, 'about.hero.fact_based_value'),
-            'profile_role' => $this->t($d, 'about.hero.fact_role_value'),
-            // Genuinely unfilled on the live site today — seeded with the
-            // same placeholder text so there's something to edit, not blank.
-            'profile_availability_status' => $this->t($d, 'about.hero.fact_status_value'),
-            'cta_title_line1' => $this->t($d, 'about.cta.title_line1'),
-            'cta_title_line2' => $this->t($d, 'about.cta.title_line2'),
-            'cta_description' => $this->t($d, 'about.cta.lead'),
-            'cta_primary_label' => $this->t($d, 'about.cta.button'),
+        $content = [
+            'en' => [
+                'hero_tag' => 'About',
+                'hero_heading_lead' => 'A developer who turns ideas into',
+                'hero_heading_accent' => 'digital experiences.',
+                'hero_description' => 'Nexstack is an independent freelance brand focused on building modern websites, applications, and digital solutions that help businesses grow.',
+                'hero_cta_primary_label' => 'Work with me',
+                'hero_cta_secondary_label' => 'What I do',
+                'profile_name' => 'Nong Phloeut',
+                'profile_based_in' => 'Phnom Penh, Cambodia',
+                'profile_role' => 'Independent developer',
+                'profile_availability_status' => '[Add availability]',
+                'services_tag' => 'What I do',
+                'services_title' => 'Three things, done well.',
+                'services_intro' => 'I work on a small number of projects at a time, so each one gets my full attention.',
+                'services_rows' => [
+                    [
+                        'title' => 'Web Development',
+                        'description' => 'Fast, clear websites that look right on every screen and are easy for you to update.',
+                        'items' => ['Business and corporate websites', 'E-commerce and landing pages', 'CMS development'],
+                    ],
+                    [
+                        'title' => 'Mobile & Software Development',
+                        'description' => 'Apps and custom systems built around the way your business actually works.',
+                        'items' => ['iOS, Android and cross-platform apps', 'Custom systems, POS and booking', 'APIs and integrations'],
+                    ],
+                    [
+                        'title' => 'UI/UX Design',
+                        'description' => 'Interfaces that are simple to understand and pleasant to use, designed before they are built.',
+                        'items' => ['Website and mobile app design', 'Dashboards and prototypes', 'Design systems'],
+                    ],
+                ],
+                'approach_tag' => 'My approach',
+                'approach_title' => 'Understand. Build. Deliver.',
+                'approach_steps' => [
+                    ['title' => 'Understand', 'description' => 'We talk first. I learn your goals, your customers and what success looks like, then agree a simple plan.'],
+                    ['title' => 'Build', 'description' => 'I design and develop in small steps and show you real progress along the way, so there are no surprises.'],
+                    ['title' => 'Deliver', 'description' => 'I launch it, make sure it works, and walk you through everything so you can use it with confidence.'],
+                ],
+                'cta_title_line1' => 'Have an idea?',
+                'cta_title_line2' => "Let's build it.",
+                'cta_description' => "Tell me what you have in mind. I'll reply with a few questions and a simple next step.",
+                'cta_primary_label' => 'Start a conversation',
+            ],
+            'km' => [
+                'hero_tag' => 'អំពីខ្ញុំ',
+                'hero_heading_lead' => 'អ្នកអភិវឌ្ឍន៍ដែលបំប្លែងគំនិតទៅជា',
+                'hero_heading_accent' => 'បទពិសោធន៍ឌីជីថល',
+                'hero_description' => 'Nexstack គឺជាម៉ាក freelance ឯករាជ្យ ផ្តោតលើការបង្កើតគេហទំព័រ កម្មវិធី និងដំណោះស្រាយឌីជីថលទំនើប ដើម្បីជួយអាជីវកម្មរបស់អ្នកឱ្យរីកចម្រើន។',
+                'hero_cta_primary_label' => 'ធ្វើការជាមួយខ្ញុំ',
+                'hero_cta_secondary_label' => 'អ្វីដែលខ្ញុំធ្វើ',
+                // Proper noun, never translated — same literal value in both
+                // locale rows (matches how product brand names are seeded).
+                'profile_name' => 'Nong Phloeut',
+                'profile_based_in' => 'ភ្នំពេញ កម្ពុជា',
+                'profile_role' => 'អ្នកអភិវឌ្ឍន៍ឯករាជ្យ',
+                'profile_availability_status' => '[បញ្ចូលស្ថានភាពទំនេររបស់អ្នកនៅទីនេះ]',
+                'services_tag' => 'អ្វីដែលខ្ញុំធ្វើ',
+                'services_title' => 'បីជំនាញសំខាន់ ដែលធ្វើបានល្អ',
+                'services_intro' => 'ខ្ញុំធ្វើការលើគម្រោងមួយចំនួនតូចក្នុងពេលតែមួយ ដើម្បីឱ្យគម្រោងនីមួយៗទទួលបានការយកចិត្តទុកដាក់ពេញលេញ។',
+                'services_rows' => [
+                    [
+                        'title' => 'អភិវឌ្ឍន៍គេហទំព័រ',
+                        'description' => 'គេហទំព័រដែលរហ័ស ច្បាស់លាស់ បង្ហាញបានត្រឹមត្រូវលើគ្រប់ទំហំអេក្រង់ និងងាយស្រួលសម្រាប់អ្នកធ្វើបច្ចុប្បន្នភាព។',
+                        'items' => ['គេហទំព័រអាជីវកម្ម និងក្រុមហ៊ុន', 'គេហទំព័រលក់ដូរអនឡាញ និងទំព័រណែនាំផលិតផល', 'អភិវឌ្ឍន៍ប្រព័ន្ធគ្រប់គ្រងមាតិកា (CMS)'],
+                    ],
+                    [
+                        'title' => 'អភិវឌ្ឍន៍កម្មវិធីទូរស័ព្ទ និងសូហ្វវែរ',
+                        'description' => 'កម្មវិធី និងប្រព័ន្ធតាមតម្រូវការ ដែលបង្កើតឡើងឱ្យសមស្របនឹងរបៀបដំណើរការអាជីវកម្មរបស់អ្នកពិតប្រាកដ។',
+                        'items' => ['កម្មវិធី iOS, Android និងប្រភេទដំណើរការលើគ្រប់វេទិកា', 'ប្រព័ន្ធតាមតម្រូវការ ប្រព័ន្ធលក់ (POS) និងប្រព័ន្ធកក់', 'API និងការភ្ជាប់ប្រព័ន្ធផ្សេងៗ'],
+                    ],
+                    [
+                        'title' => 'រចនា UI/UX',
+                        'description' => 'ចំណុចប្រទាក់ដែលងាយយល់ និងប្រើប្រាស់កក់ក្ដៅ ដោយរចនារួចជាស្រេចមុននឹងអភិវឌ្ឍន៍។',
+                        'items' => ['រចនាគេហទំព័រ និងកម្មវិធីទូរស័ព្ទ', 'ផ្ទាំងគ្រប់គ្រង និងគំរូសាកល្បង', 'ប្រព័ន្ធរចនា (Design systems)'],
+                    ],
+                ],
+                'approach_tag' => 'វិធីសាស្ត្ររបស់ខ្ញុំ',
+                'approach_title' => 'យល់ដឹង។ អភិវឌ្ឍន៍។ បញ្ជូន',
+                'approach_steps' => [
+                    ['title' => 'យល់ដឹង', 'description' => 'ចាប់ផ្តើមដោយការសន្ទនា។ ខ្ញុំសិក្សាអំពីគោលដៅ អតិថិជន និងលក្ខណៈជោគជ័យរបស់អ្នក រួចព្រមព្រៀងលើផែនការសាមញ្ញមួយ។'],
+                    ['title' => 'អភិវឌ្ឍន៍', 'description' => 'ខ្ញុំរចនា និងអភិវឌ្ឍន៍ជាជំហានៗតូចៗ ព្រមទាំងបង្ហាញអ្នកនូវដំណើរការពិតប្រាកដជាប្រចាំ ដើម្បីកុំឱ្យមានការភ្ញាក់ផ្អើល។'],
+                    ['title' => 'បញ្ជូន', 'description' => 'ខ្ញុំដាក់ឱ្យដំណើរការ ធ្វើឱ្យប្រាកដថាវាដំណើរការល្អ និងណែនាំអ្នកពីគ្រប់យ៉ាង ដើម្បីឱ្យអ្នកប្រើប្រាស់បានដោយទំនុកចិត្ត។'],
+                ],
+                'cta_title_line1' => 'មានគំនិតមួយហើយមែនទេ?',
+                'cta_title_line2' => 'តោះអភិវឌ្ឍន៍វាជាមួយគ្នា',
+                'cta_description' => 'ប្រាប់ខ្ញុំអំពីគំនិតរបស់អ្នក ខ្ញុំនឹងឆ្លើយតបជាមួយសំណួរមួយចំនួន និងជំហានបន្ទាប់ដ៏សាមញ្ញ។',
+                'cta_primary_label' => 'ចាប់ផ្តើមសន្ទនា',
+            ],
         ];
 
         $this->upsertBlock(
@@ -132,24 +248,32 @@ class SeedCmsFromFrontend extends Command
                 // placeholder, just never wired to the About page's CTA yet.
                 'email' => 'phloeutnong@gmail.com',
                 'profile_photo_url' => '',
-                'socials' => [
-                    ['name' => 'Email', 'href' => 'mailto:phloeutnong@gmail.com'],
-                    ['name' => 'Telegram', 'href' => 'https://t.me/Nong_Phloeut'],
-                    ['name' => 'Facebook', 'href' => 'https://www.facebook.com/share/18nWjqydNc/?mibextid=wwXIfr'],
-                    ['name' => 'TikTok', 'href' => 'https://www.tiktok.com/@nexstack.tech?_r=1'],
-                ],
             ],
-            $build($this->en),
-            $build($this->km)
+            $content['en'],
+            $content['km']
         );
     }
 
+    /**
+     * Hardcoded per-locale, NOT pulled from i18n — same reasoning as
+     * seedHero()/seedAbout() above: `contact.info.location_value`/
+     * `availability_value`/`availability_note` were deliberately deleted
+     * from the frontend's en.json/km.json once NxContactInfoList.vue was
+     * wired to read these straight from the CMS.
+     */
     private function seedFooter(): void
     {
-        $build = fn(array $d) => [
-            'address' => $this->t($d, 'contact.info.location_value'),
-            'availability_status' => $this->t($d, 'contact.info.availability_value'),
-            'availability_note' => $this->t($d, 'contact.info.availability_note'),
+        $content = [
+            'en' => [
+                'address' => 'Phnom Penh, Cambodia',
+                'availability_status' => '[Open for new projects: add your status]',
+                'availability_note' => 'Project inquiries welcome. [Typical reply time: add yours]',
+            ],
+            'km' => [
+                'address' => 'ភ្នំពេញ ប្រទេសកម្ពុជា',
+                'availability_status' => '[បើកទទួលគម្រោងថ្មី៖ សូមបញ្ចូលស្ថានភាពរបស់អ្នក]',
+                'availability_note' => 'ស្វាគមន៍រាល់ការសាកសួរអំពីគម្រោង។ [រយៈពេលឆ្លើយតបជាធម្មតា៖ សូមបញ្ចូលរបស់អ្នក]',
+            ],
         ];
 
         $this->upsertBlock(
@@ -165,8 +289,8 @@ class SeedCmsFromFrontend extends Command
                     ['name' => 'TikTok', 'href' => 'https://www.tiktok.com/@nexstack.tech?_r=1'],
                 ],
             ],
-            $build($this->en),
-            $build($this->km)
+            $content['en'],
+            $content['km']
         );
     }
 

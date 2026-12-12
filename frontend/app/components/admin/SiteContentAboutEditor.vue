@@ -34,35 +34,46 @@
         </div>
       </div>
 
-      <h3 class="sub-heading">Story ("Why I build these products")</h3>
-      <div class="field-grid">
-        <div class="field field--full">
-          <Label>Title</Label>
-          <Input v-model="atr.story_title" />
-        </div>
-        <div class="field field--full">
-          <Label>Content (separate paragraphs with a blank line)</Label>
-          <Textarea v-model="atr.story_content" rows="4" />
-        </div>
-      </div>
-
-      <h3 class="sub-heading">What I Build (section intro — products themselves come from the Products page)</h3>
+      <h3 class="sub-heading">Services ("What I do")</h3>
       <div class="field-grid field-grid--thirds">
         <div class="field">
           <Label>Eyebrow tag</Label>
-          <Input v-model="atr.products_tag" />
+          <Input v-model="atr.services_tag" />
         </div>
         <div class="field">
           <Label>Title</Label>
-          <Input v-model="atr.products_title" />
+          <Input v-model="atr.services_title" />
         </div>
         <div class="field">
-          <Label>Description</Label>
-          <Input v-model="atr.products_description" />
+          <Label>Intro</Label>
+          <Input v-model="atr.services_intro" />
         </div>
       </div>
+      <div v-for="(row, i) in atr.services_rows" :key="i" class="nested-card">
+        <div class="field-grid">
+          <div class="field">
+            <Label>Title</Label>
+            <Input v-model="row.title" />
+          </div>
+          <div class="field">
+            <Label>Description</Label>
+            <Input v-model="row.description" />
+          </div>
+        </div>
+        <div v-for="(item, j) in row.items" :key="j" class="repeat-row repeat-row--skill">
+          <Input v-model="row.items[j]" :placeholder="`Item ${j + 1}`" />
+          <Button size="icon-sm" variant="ghost" @click="row.items.splice(j, 1)">
+            <Icon name="mdi-close" size="16" />
+          </Button>
+        </div>
+        <Button size="sm" variant="secondary" @click="row.items.push('')">
+          <Icon name="mdi-plus" size="16" />
+          Add item
+        </Button>
+      </div>
+      <p class="hint">Rows are fixed at 3 (Web / Mobile &amp; Software / UI/UX Design) — only their text is editable here.</p>
 
-      <h3 class="sub-heading">Approach ("How I build" — 4 cards)</h3>
+      <h3 class="sub-heading">Approach ("How I build" — 3-step timeline)</h3>
       <div class="field-grid">
         <div class="field">
           <Label>Eyebrow tag</Label>
@@ -73,93 +84,19 @@
           <Input v-model="atr.approach_title" />
         </div>
       </div>
-      <div v-for="(c, i) in atr.approach_cards" :key="i" class="repeat-row repeat-row--wide">
-        <Input v-model="c.icon" placeholder="Icon (mdi-...)" />
-        <Input v-model="c.title" placeholder="Title" />
-        <Input v-model="c.description" placeholder="Description" />
-        <Button size="icon-sm" variant="ghost" @click="atr.approach_cards.splice(i, 1)">
-          <Icon name="mdi-close" size="16" />
-        </Button>
-      </div>
-      <Button
-        size="sm"
-        variant="secondary"
-        @click="atr.approach_cards.push({ icon: 'mdi-check-circle-outline', title: '', description: '' })"
-      >
-        <Icon name="mdi-plus" size="16" />
-        Add card
-      </Button>
-
-      <h3 class="sub-heading">Who I Build For</h3>
-      <div class="field-grid">
-        <div class="field">
-          <Label>Eyebrow tag</Label>
-          <Input v-model="atr.audience_tag" />
-        </div>
-        <div class="field">
-          <Label>Title</Label>
-          <Input v-model="atr.audience_title" />
-        </div>
-        <div class="field field--full">
-          <Label>Description</Label>
-          <Input v-model="atr.audience_description" />
-        </div>
-      </div>
-      <div v-for="(ex, i) in atr.audience_examples" :key="i" class="nested-card nested-card--shot">
-        <img v-if="ex.image_url" :src="ex.image_url" class="shot-preview" :alt="ex.label" />
-        <div class="field-grid grow">
-          <div class="field field--quarter">
-            <Label>Label</Label>
-            <Input v-model="ex.label" />
-          </div>
-          <div class="field field--quarter">
-            <Label>Fallback icon (mdi-...)</Label>
-            <Input v-model="ex.icon" />
-          </div>
-          <div class="field field--half">
-            <Label>Description</Label>
-            <Input v-model="ex.description" />
+      <div v-for="(step, i) in atr.approach_steps" :key="i" class="nested-card">
+        <div class="field-grid">
+          <div class="field">
+            <Label>Step {{ i + 1 }} title</Label>
+            <Input v-model="step.title" />
           </div>
           <div class="field">
-            <Label>Image URL</Label>
-            <Input v-model="ex.image_url" placeholder="https://..." />
-          </div>
-          <div class="field">
-            <Label>Or upload an image</Label>
-            <FileInput
-              accept="image/*"
-              :loading="uploadingAudienceImage === i"
-              @change="(e: Event) => handleAudienceImageUpload(e, i)"
-            />
-          </div>
-          <div class="field--full flex items-center justify-between">
-            <label class="featured-toggle">
-              <Switch v-model="ex.featured" />
-              Featured
-            </label>
-            <Button
-              type="button"
-              size="icon-sm"
-              variant="ghost"
-              class="text-destructive hover:text-destructive"
-              @click="atr.audience_examples.splice(i, 1)"
-            >
-              <Icon name="mdi-delete-outline" size="16" />
-            </Button>
+            <Label>Step {{ i + 1 }} description</Label>
+            <Input v-model="step.description" />
           </div>
         </div>
       </div>
-      <p v-if="!atr.audience_examples.length" class="nested-empty">No examples yet.</p>
-      <Button
-        size="sm"
-        variant="secondary"
-        @click="
-          atr.audience_examples.push({ icon: 'mdi-store-outline', label: '', description: '', image_url: '', featured: false })
-        "
-      >
-        <Icon name="mdi-plus" size="16" />
-        Add example
-      </Button>
+      <p class="hint">Steps are fixed at 3 (numbered 01/02/03 on the page) — only their text is editable here.</p>
 
       <h3 class="sub-heading">Personal Profile (all fields optional — hidden on the page when blank)</h3>
       <div class="field-grid">
@@ -169,16 +106,8 @@
         </div>
         <FileInput label="Upload photo" accept="image/*" :loading="uploadingPhoto" @change="handlePhotoUpload" />
         <div class="field">
-          <Label>Greeting (e.g. Hi, I'm Nong.)</Label>
-          <Input v-model="atr.profile_greeting" />
-        </div>
-        <div class="field">
           <Label>Name</Label>
           <Input v-model="atr.profile_name" />
-        </div>
-        <div class="field field--full">
-          <Label>Bio</Label>
-          <Textarea v-model="atr.profile_bio" rows="3" />
         </div>
         <div class="field">
           <Label>Contact email</Label>
@@ -197,35 +126,6 @@
           <Input v-model="atr.profile_availability_status" placeholder="e.g. Open for new projects" />
         </div>
       </div>
-
-      <h4 class="sub-heading sub-heading--sm">Skills</h4>
-      <div v-for="(skill, i) in atr.profile_skills" :key="i" class="repeat-row repeat-row--skill">
-        <Input v-model="atr.profile_skills[i]" placeholder="Skill" />
-        <Button size="icon-sm" variant="ghost" @click="atr.profile_skills.splice(i, 1)">
-          <Icon name="mdi-close" size="16" />
-        </Button>
-      </div>
-      <Button size="sm" variant="secondary" @click="atr.profile_skills.push('')">
-        <Icon name="mdi-plus" size="16" />
-        Add skill
-      </Button>
-
-      <h4 class="sub-heading sub-heading--sm">Social links (GitHub, LinkedIn, etc.)</h4>
-      <p class="hint">
-        Names "Telegram" / "Facebook" / "TikTok" / "GitHub" / "LinkedIn" get their matching icon automatically;
-        anything else gets a generic link icon.
-      </p>
-      <div v-for="(s, i) in aboutData.socials" :key="i" class="repeat-row">
-        <Input v-model="s.name" placeholder="Name" />
-        <Input v-model="s.href" placeholder="URL" />
-        <Button size="icon-sm" variant="ghost" @click="aboutData.socials.splice(i, 1)">
-          <Icon name="mdi-close" size="16" />
-        </Button>
-      </div>
-      <Button size="sm" variant="secondary" @click="aboutData.socials.push({ name: '', href: '' })">
-        <Icon name="mdi-plus" size="16" />
-        Add social link
-      </Button>
 
       <h3 class="sub-heading">CTA</h3>
       <div class="field-grid">
@@ -265,7 +165,6 @@ import { Alert, AlertDescription } from '~/components/ui/alert'
 import { Button } from '~/components/ui/button'
 import { Input } from '~/components/ui/input'
 import { Label } from '~/components/ui/label'
-import { Switch } from '~/components/ui/switch'
 import { Textarea } from '~/components/ui/textarea'
 import { getAboutForEdit, updateAboutForLocale, DATA_KEYS } from '~/services/cms/siteContent'
 import { uploadProductMedia } from '~/services/cms/adminProducts'
@@ -280,7 +179,6 @@ const notify = useNotif()
 const loading = ref(true)
 const saving = ref(false)
 const uploadingPhoto = ref(false)
-const uploadingAudienceImage = ref<number | null>(null)
 const error = ref<string | null>(null)
 
 function splitFallback() {
@@ -303,25 +201,17 @@ function blankTr() {
     hero_description: '',
     hero_cta_primary_label: '',
     hero_cta_secondary_label: '',
-    story_title: '',
-    story_content: '',
-    products_tag: '',
-    products_title: '',
-    products_description: '',
-    approach_tag: '',
-    approach_title: '',
-    approach_cards: [] as { icon: string, title: string, description: string }[],
-    audience_tag: '',
-    audience_title: '',
-    audience_description: '',
-    audience_examples: [] as { icon: string, label: string, description: string, image_url: string, featured: boolean }[],
-    profile_greeting: '',
     profile_name: '',
-    profile_bio: '',
-    profile_skills: [] as string[],
     profile_based_in: '',
     profile_role: '',
     profile_availability_status: '',
+    services_tag: '',
+    services_title: '',
+    services_intro: '',
+    services_rows: [] as { title: string, description: string, items: string[] }[],
+    approach_tag: '',
+    approach_title: '',
+    approach_steps: [] as { title: string, description: string }[],
     cta_title_line1: '',
     cta_title_line2: '',
     cta_description: '',
@@ -333,7 +223,6 @@ function blankTr() {
 const aboutData = reactive<Record<string, any>>({
   email: '',
   profile_photo_url: '',
-  socials: [] as { name: string, href: string }[],
   ...FALLBACK.data
 })
 const translationsByLocale = reactive<Record<string, ReturnType<typeof blankTr>>>(
@@ -374,19 +263,6 @@ async function handlePhotoUpload(e: Event) {
   }
 }
 
-async function handleAudienceImageUpload(e: Event, i: number) {
-  const file = (e.target as HTMLInputElement)?.files?.[0]
-  if (!file) return
-  uploadingAudienceImage.value = i
-  try {
-    atr.value.audience_examples[i]!.image_url = await uploadProductMedia(file)
-  } catch (err: any) {
-    notify(err.message || 'Failed to upload image', { type: 'error' })
-  } finally {
-    uploadingAudienceImage.value = null
-  }
-}
-
 async function save() {
   saving.value = true
   error.value = null
@@ -423,9 +299,6 @@ async function save() {
 .field--half {
   grid-column: span 2;
 }
-.field--quarter {
-  grid-column: span 1;
-}
 @media (max-width: 640px) {
   .field-grid,
   .field-grid--thirds {
@@ -461,10 +334,6 @@ async function save() {
 .sub-heading--first {
   margin-top: 0;
 }
-.sub-heading--sm {
-  font-size: 0.82rem;
-  margin: 18px 0 10px;
-}
 .hint {
   font-size: 0.8rem;
   color: color-mix(in srgb, var(--foreground) 55%, transparent);
@@ -478,25 +347,14 @@ async function save() {
   align-items: center;
   margin-bottom: 6px;
 }
-.repeat-row--wide {
-  grid-template-columns: 1fr 1fr 1.4fr auto;
-}
 .repeat-row--skill {
   grid-template-columns: 1fr auto;
 }
 @media (max-width: 640px) {
   .repeat-row,
-  .repeat-row--wide,
   .repeat-row--skill {
     grid-template-columns: 1fr;
   }
-}
-.featured-toggle {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  white-space: nowrap;
 }
 
 .nested-card {
@@ -504,23 +362,6 @@ async function save() {
   border: 1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
-}
-.nested-card--shot {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.shot-preview {
-  width: 96px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  flex-shrink: 0;
-}
-.nested-empty {
-  font-size: 0.85rem;
-  color: color-mix(in srgb, var(--foreground) 50%, transparent);
-  margin: 0 0 10px;
 }
 
 .save-row {

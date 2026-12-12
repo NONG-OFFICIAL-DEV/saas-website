@@ -312,36 +312,6 @@
       "fact_role_label": "Working as",
       "fact_status_label": "Status"
     },
-    "services": {
-      "eyebrow": "What I do",
-      "title": "Three things, done well.",
-      "intro": "I work on a small number of projects at a time, so each one gets my full attention.",
-      "web_title": "Web Development",
-      "web_description": "Fast, clear websites that look right on every screen and are easy for you to update.",
-      "web_item1": "Business and corporate websites",
-      "web_item2": "E-commerce and landing pages",
-      "web_item3": "CMS development",
-      "mobile_title": "Mobile & Software Development",
-      "mobile_description": "Apps and custom systems built around the way your business actually works.",
-      "mobile_item1": "iOS, Android and cross-platform apps",
-      "mobile_item2": "Custom systems, POS and booking",
-      "mobile_item3": "APIs and integrations",
-      "design_title": "UI/UX Design",
-      "design_description": "Interfaces that are simple to understand and pleasant to use, designed before they are built.",
-      "design_item1": "Website and mobile app design",
-      "design_item2": "Dashboards and prototypes",
-      "design_item3": "Design systems"
-    },
-    "approach": {
-      "eyebrow": "My approach",
-      "title": "Understand. Build. Deliver.",
-      "step1_title": "Understand",
-      "step1_description": "We talk first. I learn your goals, your customers and what success looks like, then agree a simple plan.",
-      "step2_title": "Build",
-      "step2_description": "I design and develop in small steps and show you real progress along the way, so there are no surprises.",
-      "step3_title": "Deliver",
-      "step3_description": "I launch it, make sure it works, and walk you through everything so you can use it with confidence."
-    },
     "cta": {
       "email_placeholder": "[Your email]"
     }

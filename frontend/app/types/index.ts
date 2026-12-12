@@ -163,18 +163,15 @@ export interface HeroContent {
   [key: string]: unknown
 }
 
-export interface AboutApproachCard {
-  icon: string
+export interface AboutServiceRow {
   title: string
   description: string
+  items: string[]
 }
 
-export interface AboutAudienceExample {
-  icon: string
-  label: string
+export interface AboutApproachStep {
+  title: string
   description: string
-  image_url: string
-  featured: boolean
 }
 
 export interface AboutContent {
@@ -186,29 +183,24 @@ export interface AboutContent {
   hero_description?: string
   hero_cta_primary_label?: string
   hero_cta_secondary_label?: string
-  story_title?: string
-  story_content?: string
-  approach_tag?: string
-  approach_title?: string
-  approach_cards?: AboutApproachCard[]
-  audience_tag?: string
-  audience_title?: string
-  audience_description?: string
-  audience_examples?: AboutAudienceExample[]
-  products_tag?: string
-  products_title?: string
-  products_description?: string
   email?: string
   profile_photo_url?: string
-  profile_greeting?: string
   profile_name?: string
-  profile_bio?: string
-  profile_skills?: string[]
   // Shown in NxAboutHero.vue's fact list.
   profile_based_in?: string
   profile_role?: string
   profile_availability_status?: string
-  socials?: SocialLink[]
+  // NxAboutServices.vue's "What I do" section — row icons stay in code
+  // (decorative, not real content), only text is CMS-editable.
+  services_tag?: string
+  services_title?: string
+  services_intro?: string
+  services_rows?: AboutServiceRow[]
+  // NxAboutApproach.vue's 3-step timeline — step numbers (01/02/03) stay
+  // in code, only the eyebrow/title/step text is CMS-editable.
+  approach_tag?: string
+  approach_title?: string
+  approach_steps?: AboutApproachStep[]
   // Split line1/line2 for the same reason as HeroContent's headline.
   cta_title_line1?: string
   cta_title_line2?: string

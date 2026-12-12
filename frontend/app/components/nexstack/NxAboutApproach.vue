@@ -1,33 +1,30 @@
 <template>
   <section class="nx-section nx-about-approach">
     <div class="nx-container">
-      <span class="nx-mono nx-mono--accent nx-reveal">{{ t('about.approach.eyebrow') }}</span>
-      <h2 class="nx-about-approach__title nx-reveal">{{ t('about.approach.title') }}</h2>
+      <span class="nx-mono nx-mono--accent nx-reveal">{{ about.approach_tag }}</span>
+      <h2 class="nx-about-approach__title nx-reveal">{{ about.approach_title }}</h2>
       <NxTimeline class="nx-about-approach__timeline nx-reveal" :steps="steps" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-  const { t } = useI18n()
+  // Own useAsyncData key — see the comment in NxAboutCta.vue for why this
+  // can't share a key with the other About components also calling
+  // fetchAbout().
+  const siteContent = useSiteContentStore()
+  await useAsyncData('about-approach-content', () => siteContent.fetchAbout())
+  const about = computed(() => siteContent.about)
 
-  const steps = [
-    {
-      number: '01',
-      title: t('about.approach.step1_title'),
-      description: t('about.approach.step1_description')
-    },
-    {
-      number: '02',
-      title: t('about.approach.step2_title'),
-      description: t('about.approach.step2_description')
-    },
-    {
-      number: '03',
-      title: t('about.approach.step3_title'),
-      description: t('about.approach.step3_description')
-    }
-  ]
+  // Step numbers (01/02/03) stay in code — they're just sequential
+  // position labels, not real content.
+  const steps = computed(() =>
+    (about.value.approach_steps ?? []).map((step, index) => ({
+      number: String(index + 1).padStart(2, '0'),
+      title: step.title,
+      description: step.description
+    }))
+  )
 </script>
 
 <style scoped>
